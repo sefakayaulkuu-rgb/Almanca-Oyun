@@ -1244,6 +1244,7 @@
       };
 
       const TOTAL_ROUNDS = 10;
+      const FIREBASE_DB_URL = 'https://almanca-oyunu-default-rtdb.europe-west1.firebasedatabase.app';
       const STORAGE_NICK = 'og_nickname_v2';
       const STORAGE_SCORES = 'og_local_scores_v2';
 
@@ -1431,7 +1432,7 @@
         try { localStorage.setItem(STORAGE_SCORES, JSON.stringify(list.slice(0, 100))); } catch (e) {}
       }
 
-      // Shared API score submission (works with server.py in Termux)
+      // Live 24/7 Firebase Realtime Database score submission
       async function submitScore(game, score, accuracy) {
         const entry = {
           name: state.nick || 'Oyuncu',
@@ -1441,19 +1442,19 @@
           ts: Date.now()
         };
         writeLocalScore(entry);
-        resultSaveNote.textContent = 'Skorun kaydediliyor...';
+        resultSaveNote.textContent = 'Skorun çevrim içi tabloya kaydediliyor...';
         try {
-          const res = await fetch('/api/scores', {
+          const res = await fetch(FIREBASE_DB_URL + '/scores.json', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(entry)
           });
           if (res.ok) {
-            resultSaveNote.textContent = '✅ Skorun herkese açık tabloya eklendi!';
+            resultSaveNote.textContent = '✅ Skorun herkese açık canlı tabloya eklendi!';
             return;
           }
         } catch (e) {}
-        resultSaveNote.textContent = '📱 Skorun bu cihazda kaydedildi.';
+        resultSaveNote.textContent = '📱 Çevrim içi bağlantı kurulamadı; skorun bu cihazda kaydedildi.';
       }
 
       async function loadLeaderboard(filter) {
@@ -1467,12 +1468,22 @@
         let scores = [];
         let isShared = false;
         try {
-          const url = '/api/scores' + (state.lbFilter !== 'all' ? '?game=' + encodeURIComponent(state.lbFilter) : '');
-          const res = await fetch(url, { cache: 'no-store' });
+          const res = await fetch(FIREBASE_DB_URL + '/scores.json', { cache: 'no-store' });
           if (res.ok) {
             const data = await res.json();
-            if (Array.isArray(data)) {
-              scores = data;
+            if (data === null) {
+              scores = [];
+              isShared = true;
+            } else if (typeof data === 'object') {
+              scores = Object.values(data).filter(function (item) {
+                return item && typeof item.name === 'string' && typeof item.score === 'number';
+              });
+              if (state.lbFilter !== 'all') {
+                scores = scores.filter(function (s) { return s.game === state.lbFilter; });
+              }
+              scores.sort(function (a, b) {
+                return (b.score - a.score) || ((a.ts || 0) - (b.ts || 0));
+              });
               isShared = true;
             }
           }
