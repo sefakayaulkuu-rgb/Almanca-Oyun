@@ -437,7 +437,10 @@
     /* Credits & Results */
     .credits-card { text-align: center; padding: 28px 20px; }
     .credits-badge { display: inline-block; background: var(--gold-bg); color: var(--gold); font-size: 0.76rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; padding: 5px 12px; border-radius: 999px; margin-bottom: 10px; }
-    .credits-lead { font-size: 1.55rem; font-weight: 900; color: var(--text); margin: 0 0 22px; }
+    .credits-lead { font-size: 1.55rem; font-weight: 900; color: var(--text); margin: 0 0 18px; }
+    .credits-divider { height: 1px; background: rgba(15, 23, 42, 0.08); margin: 14px 0 18px; }
+    .contrib-list { display: flex; flex-direction: column; gap: 9px; margin-bottom: 22px; }
+    .contrib-item { background: var(--surface-soft); padding: 11px 14px; border-radius: 14px; font-weight: 800; font-size: 0.98rem; color: var(--text); }
     .result-card { text-align: center; }
     .result-trophy { font-size: 3.5rem; line-height: 1; margin-bottom: 8px; }
     .result-title { font-size: 1.55rem; font-weight: 900; margin: 0 0 4px; }
@@ -717,12 +720,20 @@
     <!-- 10. CREDITS -->
     <main class="screen" id="screen-credits">
       <div class="card credits-card">
-        <div style="display:flex;justify-content:flex-start;margin-bottom:14px;">
+        <div style="display:flex;justify-content:flex-start;margin-bottom:10px;">
           <button class="hud-back" id="credits-back" type="button">← Menü</button>
         </div>
-        <div style="font-size:3rem;margin-bottom:10px;">🎬</div>
+        <div style="font-size:2.8rem;margin-bottom:8px;">🎬</div>
         <div class="credits-badge">Baş Yapımcı</div>
         <h2 class="credits-lead">Sefa Kaya Ülkü</h2>
+        <div class="credits-divider"></div>
+        <div class="credits-badge" style="background:var(--gemuese-bg);color:var(--gemuese-dark);">Emeği Geçenler</div>
+        <div class="contrib-list">
+          <div class="contrib-item">Yusuf Ürer</div>
+          <div class="contrib-item">Berkay Gül</div>
+          <div class="contrib-item">Sadık Çınar Gül</div>
+          <div class="contrib-item">Sabahattin Efe Kurtbay</div>
+        </div>
         <button class="primary-btn" id="credits-home-btn" type="button">Ana Menüye Dön</button>
       </div>
     </main>
