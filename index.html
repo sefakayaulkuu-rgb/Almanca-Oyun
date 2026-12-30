@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="Obst & Gemüse">
-  <meta name="theme-color" content="#FAF7F0">
+  <meta name="apple-mobile-web-app-title" content="Dil Oyunları">
+  <meta name="theme-color" content="#FAF7F0" id="meta-theme-color">
   <meta name="format-detection" content="telephone=no">
-  <title>Obst &amp; Gemüse – Almanca Meyve Sebze Oyunları</title>
+  <title>Almanca &amp; İngilizce Oyun Portalı</title>
   <style>
     :root {
       --bg: #FAF7F0;
@@ -18,16 +18,19 @@
       --surface-soft: #F3EFE6;
       --text: #1B2E22;
       --text-muted: #5C6E63;
+      --accent: #16A34A;
+      --accent-dark: #15803D;
+      --accent-soft: #F0FDF4;
       --obst: #EA580C;
-      --obst-dark: #C2410C;
       --obst-bg: #FFF7ED;
       --obst-border: #FDBA74;
       --gemuese: #16A34A;
-      --gemuese-dark: #15803D;
       --gemuese-bg: #F0FDF4;
       --gemuese-border: #86EFAC;
       --blue: #2563EB;
       --blue-bg: #EFF6FF;
+      --indigo: #4F46E5;
+      --indigo-bg: #EEF2FF;
       --purple: #7C3AED;
       --purple-bg: #F5F3FF;
       --gold: #D97706;
@@ -44,38 +47,37 @@
       --radius-sm: 13px;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
+    body.theme-en {
+      --bg: #EFF6FF;
+      --bg-accent-1: #DBEAFE;
+      --bg-accent-2: #E0E7FF;
+      --surface: #FFFFFF;
+      --surface-soft: #EEF2FF;
+      --text: #172554;
+      --text-muted: #475569;
+      --accent: #2563EB;
+      --accent-dark: #1D4ED8;
+      --accent-soft: #EFF6FF;
+      --shadow-sm: 0 2px 10px rgba(30, 58, 138, 0.07);
+      --shadow-md: 0 10px 30px rgba(30, 58, 138, 0.10);
+      --shadow-lg: 0 18px 42px rgba(30, 58, 138, 0.14);
     }
 
-    body, button, .card, .mem-card {
-      user-select: none;
-      -webkit-user-select: none;
-    }
-
-    input {
-      user-select: text;
-      -webkit-user-select: text;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body, button, .card, .mem-card, .letter-tile, .slot-box { user-select: none; -webkit-user-select: none; }
+    input { user-select: text; -webkit-user-select: text; }
 
     html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      min-height: 100vh;
-      min-height: 100dvh;
-      background-color: var(--bg);
-      color: var(--text);
+      margin: 0; padding: 0; width: 100%;
+      min-height: 100vh; min-height: 100dvh;
+      background-color: var(--bg); color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden; -webkit-font-smoothing: antialiased;
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
 
     body {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      display: flex; flex-direction: column; align-items: center;
       padding-top: max(12px, env(safe-area-inset-top));
       padding-bottom: max(18px, env(safe-area-inset-bottom));
       padding-left: max(14px, env(safe-area-inset-left));
@@ -86,897 +88,367 @@
       background-attachment: fixed;
     }
 
-    #confetti-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 60;
-    }
+    #confetti-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; }
 
     .app-shell {
-      width: 100%;
-      max-width: 500px;
+      width: 100%; max-width: 500px;
       min-height: calc(100dvh - max(12px, env(safe-area-inset-top)) - max(18px, env(safe-area-inset-bottom)));
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      z-index: 1;
+      display: flex; flex-direction: column; position: relative; z-index: 1;
     }
 
     /* Topbar */
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 900;
-      font-size: 1rem;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      cursor: pointer;
-    }
-
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 1rem; letter-spacing: -0.02em; color: var(--text); cursor: pointer; }
     .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
+      width: 34px; height: 34px; border-radius: 11px;
       background: linear-gradient(135deg, #FDBA74, #86EFAC);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.15rem;
-      box-shadow: var(--shadow-sm);
+      display: flex; align-items: center; justify-content: center; font-size: 1.15rem; box-shadow: var(--shadow-sm);
     }
+    body.theme-en .brand-icon { background: linear-gradient(135deg, #60A5FA, #818CF8); }
 
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
+    .topbar-right { display: flex; align-items: center; gap: 6px; }
     .nick-chip {
-      background: var(--surface);
-      border: 1.5px solid rgba(27, 46, 34, 0.08);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      cursor: pointer;
-      box-shadow: var(--shadow-sm);
-      max-width: 140px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      touch-action: manipulation;
+      background: var(--surface); border: 1.5px solid rgba(15, 23, 42, 0.08);
+      border-radius: 999px; padding: 6px 10px; font-size: 0.78rem; font-weight: 800; color: var(--text);
+      display: flex; align-items: center; gap: 4px; cursor: pointer; box-shadow: var(--shadow-sm);
+      max-width: 116px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; touch-action: manipulation;
     }
-
     .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(27, 46, 34, 0.08);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 1.05rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: var(--shadow-sm);
-      touch-action: manipulation;
-      transition: transform 0.14s ease;
-      flex-shrink: 0;
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1.5px solid rgba(15, 23, 42, 0.08); background: var(--surface); color: var(--text);
+      font-size: 1rem; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; box-shadow: var(--shadow-sm); touch-action: manipulation; flex-shrink: 0;
     }
-
     .icon-btn:active { transform: scale(0.92); }
-    .icon-btn.muted { opacity: 0.52; }
+    .icon-btn.muted { opacity: 0.5; }
+
+    /* Circular A Admin Button */
+    .admin-orb {
+      width: 36px; height: 36px; border-radius: 50%; border: none;
+      background: linear-gradient(135deg, #1E293B, #0F172A); color: #FFFFFF;
+      font-weight: 900; font-size: 0.96rem; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.25); touch-action: manipulation; flex-shrink: 0;
+    }
+    .admin-orb:active { transform: scale(0.9); }
 
     /* Screens */
-    .screen {
-      display: none;
-      flex-direction: column;
-      flex: 1;
-    }
+    .screen { display: none; flex-direction: column; flex: 1; }
+    .screen.active { display: flex; animation: fadeSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-    .screen.active {
-      display: flex;
-      animation: fadeSlideUp 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Card */
     .card {
-      background: var(--surface);
-      border-radius: var(--radius-lg);
-      padding: 22px 18px;
-      box-shadow: var(--shadow-md);
-      border: 1.5px solid rgba(27, 46, 34, 0.05);
+      background: var(--surface); border-radius: var(--radius-lg);
+      padding: 20px 18px; box-shadow: var(--shadow-md); border: 1.5px solid rgba(15, 23, 42, 0.05);
     }
+
+    /* Language Switcher */
+    .lang-switch {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      background: var(--surface); padding: 6px; border-radius: 18px;
+      box-shadow: var(--shadow-sm); border: 1.5px solid rgba(15, 23, 42, 0.05); margin-bottom: 12px;
+    }
+    .lang-btn {
+      border: none; border-radius: 13px; padding: 11px 10px; background: transparent;
+      color: var(--text-muted); font-weight: 900; font-size: 0.93rem; cursor: pointer;
+      font-family: inherit; display: flex; align-items: center; justify-content: center; gap: 6px;
+      touch-action: manipulation; transition: all 0.2s ease;
+    }
+    .lang-btn.active-de { background: linear-gradient(135deg, #F97316, #16A34A); color: #FFFFFF; box-shadow: 0 5px 14px rgba(22, 163, 74, 0.24); }
+    .lang-btn.active-en { background: linear-gradient(135deg, #2563EB, #4F46E5); color: #FFFFFF; box-shadow: 0 5px 14px rgba(37, 99, 235, 0.26); }
+
+    /* Question Count Picker (for English) */
+    .count-picker {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      margin-bottom: 12px; flex-wrap: wrap;
+    }
+    .count-pill {
+      padding: 6px 12px; border-radius: 999px; border: 1.5px solid rgba(37, 99, 235, 0.2);
+      background: var(--surface); color: var(--text-muted); font-size: 0.78rem; font-weight: 800;
+      cursor: pointer; font-family: inherit; touch-action: manipulation;
+    }
+    .count-pill.active { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
 
     /* Nickname Screen */
-    .nick-card {
-      text-align: center;
-      margin-top: auto;
-      margin-bottom: auto;
-      padding: 28px 22px;
-    }
-
-    .hero-emojis {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
+    .nick-card { text-align: center; margin-top: auto; margin-bottom: auto; padding: 28px 22px; }
+    .hero-emojis { display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 16px; }
     .hero-bubble {
-      width: 58px;
-      height: 58px;
-      border-radius: 19px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2rem;
-      box-shadow: var(--shadow-sm);
-      animation: floatBob 3.2s ease-in-out infinite;
+      width: 58px; height: 58px; border-radius: 19px; display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; box-shadow: var(--shadow-sm); animation: floatBob 3.2s ease-in-out infinite;
     }
-
     .hero-bubble:nth-child(1) { background: var(--obst-bg); border: 2px solid var(--obst-border); }
-    .hero-bubble:nth-child(2) { width: 70px; height: 70px; font-size: 2.5rem; background: #FEFCE8; border: 2px solid #FDE047; animation-delay: 0.4s; }
+    .hero-bubble:nth-child(2) { width: 70px; height: 70px; font-size: 2.5rem; background: #EFF6FF; border: 2px solid #93C5FD; animation-delay: 0.4s; }
     .hero-bubble:nth-child(3) { background: var(--gemuese-bg); border: 2px solid var(--gemuese-border); animation-delay: 0.8s; }
+    @keyframes floatBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 
-    @keyframes floatBob {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
+    .nick-title { font-size: 1.65rem; font-weight: 900; margin: 0 0 8px; letter-spacing: -0.025em; }
+    .nick-sub { font-size: 0.92rem; color: var(--text-muted); margin: 0 0 18px; line-height: 1.45; }
+    .text-input {
+      width: 100%; padding: 13px 15px; font-size: 1.02rem; font-weight: 700; text-align: center;
+      border-radius: 15px; border: 2px solid rgba(15, 23, 42, 0.14); background: var(--surface-soft);
+      color: var(--text); outline: none; margin-bottom: 8px; font-family: inherit;
     }
-
-    .nick-title {
-      font-size: 1.65rem;
-      font-weight: 900;
-      margin: 0 0 8px;
-      letter-spacing: -0.025em;
-    }
-
-    .nick-sub {
-      font-size: 0.94rem;
-      color: var(--text-muted);
-      margin: 0 0 18px;
-      line-height: 1.45;
-    }
-
-    .nick-input {
-      width: 100%;
-      padding: 14px 16px;
-      font-size: 1.08rem;
-      font-weight: 700;
-      text-align: center;
-      border-radius: 16px;
-      border: 2px solid rgba(27, 46, 34, 0.14);
-      background: var(--surface-soft);
-      color: var(--text);
-      outline: none;
-      margin-bottom: 8px;
-      font-family: inherit;
-      transition: border-color 0.18s ease, background-color 0.18s ease;
-    }
-
-    .nick-input:focus {
-      border-color: var(--gemuese);
-      background: #FFFFFF;
-    }
-
-    .nick-error {
-      min-height: 18px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--wrong);
-      margin-bottom: 10px;
-    }
+    .text-input:focus { border-color: var(--accent); background: #FFFFFF; }
+    .form-error { min-height: 18px; font-size: 0.82rem; font-weight: 700; color: var(--wrong); margin-bottom: 10px; }
 
     /* Buttons */
     .primary-btn {
-      width: 100%;
-      padding: 15px 22px;
-      border-radius: 17px;
-      border: none;
-      background: linear-gradient(135deg, #16A34A, #15803D);
-      color: #FFFFFF;
-      font-size: 1.08rem;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.28);
-      touch-action: manipulation;
-      font-family: inherit;
+      width: 100%; padding: 15px 22px; border-radius: 17px; border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: #FFFFFF;
+      font-size: 1.05rem; font-weight: 800; cursor: pointer;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.24); touch-action: manipulation; font-family: inherit;
+    }
+    body.theme-en .primary-btn { box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28); }
+    .primary-btn:active { transform: scale(0.97); }
+    .secondary-btn {
+      width: 100%; padding: 13px 18px; border-radius: 15px; border: 2px solid rgba(15, 23, 42, 0.1);
+      background: var(--surface); color: var(--text); font-size: 0.95rem; font-weight: 800;
+      cursor: pointer; touch-action: manipulation; font-family: inherit;
+    }
+
+    /* Menu */
+    .menu-greeting { text-align: center; margin-bottom: 10px; }
+    .menu-greeting h1 { font-size: 1.52rem; font-weight: 900; margin: 0 0 3px; letter-spacing: -0.025em; }
+    .menu-greeting p { font-size: 0.88rem; color: var(--text-muted); margin: 0; font-weight: 600; }
+
+    .games-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-bottom: 13px; }
+    .game-tile {
+      background: var(--surface); border-radius: 22px; padding: 15px 11px;
+      border: 2px solid rgba(15, 23, 42, 0.06); box-shadow: var(--shadow-sm);
+      cursor: pointer; touch-action: manipulation;
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px;
       transition: transform 0.14s ease;
     }
-
-    .primary-btn:active { transform: scale(0.97); }
-
-    .secondary-btn {
-      width: 100%;
-      padding: 13px 18px;
-      border-radius: 15px;
-      border: 2px solid rgba(27, 46, 34, 0.1);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.96rem;
-      font-weight: 800;
-      cursor: pointer;
-      touch-action: manipulation;
-      font-family: inherit;
-    }
-
-    .secondary-btn:active { background: var(--surface-soft); }
-
-    /* Menu Screen */
-    .menu-greeting {
-      text-align: center;
-      margin-bottom: 14px;
-    }
-
-    .menu-greeting h1 {
-      font-size: 1.65rem;
-      font-weight: 900;
-      margin: 0 0 4px;
-      letter-spacing: -0.025em;
-    }
-
-    .menu-greeting p {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      margin: 0;
-      font-weight: 600;
-    }
-
-    .games-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 11px;
-      margin-bottom: 14px;
-    }
-
-    .game-tile {
-      background: var(--surface);
-      border-radius: 22px;
-      padding: 16px 12px;
-      border: 2px solid rgba(27, 46, 34, 0.06);
-      box-shadow: var(--shadow-sm);
-      cursor: pointer;
-      touch-action: manipulation;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 6px;
-      transition: transform 0.14s ease, border-color 0.14s ease;
-    }
-
     .game-tile:active { transform: scale(0.95); }
-
     .game-tile-icon {
-      width: 54px;
-      height: 54px;
-      border-radius: 17px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.8rem;
-      margin-bottom: 2px;
+      width: 52px; height: 52px; border-radius: 16px;
+      display: flex; align-items: center; justify-content: center; font-size: 1.75rem; margin-bottom: 2px;
     }
-
     .tile-classic .game-tile-icon { background: var(--obst-bg); }
     .tile-classic { border-color: rgba(234, 88, 12, 0.18); }
-
     .tile-artikel .game-tile-icon { background: var(--blue-bg); }
     .tile-artikel { border-color: rgba(37, 99, 235, 0.18); }
-
     .tile-wort .game-tile-icon { background: var(--purple-bg); }
     .tile-wort { border-color: rgba(124, 58, 237, 0.18); }
-
     .tile-memory .game-tile-icon { background: var(--gold-bg); }
     .tile-memory { border-color: rgba(217, 119, 6, 0.18); }
+    .tile-should .game-tile-icon { background: var(--blue-bg); }
+    .tile-should { border-color: rgba(37, 99, 235, 0.25); }
+    .tile-envocab .game-tile-icon { background: var(--indigo-bg); }
+    .tile-envocab { border-color: rgba(79, 70, 229, 0.25); }
+    .tile-enmem .game-tile-icon { background: var(--gold-bg); }
+    .tile-enmem { border-color: rgba(217, 119, 6, 0.25); }
+    .tile-puzzle .game-tile-icon { background: #DCFCE7; }
+    .tile-puzzle { border-color: rgba(22, 163, 74, 0.25); }
 
-    .game-tile-title {
-      font-size: 0.96rem;
-      font-weight: 900;
-      color: var(--text);
-      line-height: 1.2;
-    }
+    .game-tile-title { font-size: 0.94rem; font-weight: 900; color: var(--text); line-height: 1.2; }
+    .game-tile-desc { font-size: 0.74rem; font-weight: 600; color: var(--text-muted); line-height: 1.3; }
 
-    .game-tile-desc {
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      line-height: 1.3;
-    }
-
-    .menu-nav-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
+    .menu-nav-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
     .menu-nav-btn {
-      background: var(--surface);
-      border: 1.5px solid rgba(27, 46, 34, 0.08);
-      border-radius: 16px;
-      padding: 13px 10px;
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: var(--text);
-      box-shadow: var(--shadow-sm);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      touch-action: manipulation;
-      font-family: inherit;
+      background: var(--surface); border: 1.5px solid rgba(15, 23, 42, 0.08);
+      border-radius: 16px; padding: 12px 10px; font-size: 0.92rem; font-weight: 800; color: var(--text);
+      box-shadow: var(--shadow-sm); cursor: pointer; display: flex; align-items: center; justify-content: center;
+      gap: 6px; touch-action: manipulation; font-family: inherit;
     }
-
-    .menu-nav-btn:active { transform: scale(0.96); }
-
-    .mini-footer {
-      margin-top: auto;
-      text-align: center;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      padding-top: 8px;
-    }
+    .mini-footer { margin-top: auto; text-align: center; font-size: 0.78rem; font-weight: 600; color: var(--text-muted); padding-top: 8px; }
 
     /* HUD */
-    .hud {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 9px;
-    }
-
+    .hud { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 9px; }
     .hud-chip {
-      background: var(--surface);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 0.86rem;
-      box-shadow: var(--shadow-sm);
-      border: 1px solid rgba(27, 46, 34, 0.05);
-      display: flex;
-      align-items: center;
-      gap: 4px;
+      background: var(--surface); padding: 6px 11px; border-radius: 999px;
+      font-weight: 800; font-size: 0.83rem; box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(15, 23, 42, 0.05); display: flex; align-items: center; gap: 4px;
     }
-
     .hud-back {
-      background: var(--surface);
-      border: 1px solid rgba(27, 46, 34, 0.08);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: var(--text);
-      cursor: pointer;
-      box-shadow: var(--shadow-sm);
-      font-family: inherit;
-      touch-action: manipulation;
+      background: var(--surface); border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 999px; padding: 6px 11px; font-size: 0.82rem; font-weight: 800; color: var(--text);
+      cursor: pointer; box-shadow: var(--shadow-sm); font-family: inherit; touch-action: manipulation;
     }
+    .progress-track { width: 100%; height: 8px; background: rgba(15, 23, 42, 0.08); border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--obst), #EAB308, var(--gemuese)); border-radius: 999px; transition: width 0.3s ease; }
+    body.theme-en .progress-fill { background: linear-gradient(90deg, #38BDF8, #2563EB, #4F46E5); }
+    .question-banner { text-align: center; font-size: 1.2rem; font-weight: 900; letter-spacing: -0.02em; margin: 0 0 11px; color: var(--text); }
 
-    .progress-track {
-      width: 100%;
-      height: 8px;
-      background: rgba(27, 46, 34, 0.08);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 13px;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--obst), #EAB308, var(--gemuese));
-      border-radius: 999px;
-      transition: width 0.3s ease;
-    }
-
-    .question-banner {
-      text-align: center;
-      font-size: 1.28rem;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      margin: 0 0 12px;
-      color: var(--text);
-    }
-
-    /* Quiz Item Card */
+    /* Quiz Card */
     .item-card {
-      background: var(--surface);
-      border-radius: var(--radius-lg);
-      padding: 20px 18px 18px;
-      box-shadow: var(--shadow-lg);
-      border: 2.5px solid rgba(27, 46, 34, 0.05);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      position: relative;
-      margin-bottom: 14px;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
+      background: var(--surface); border-radius: var(--radius-lg);
+      padding: 20px 18px 18px; box-shadow: var(--shadow-lg);
+      border: 2.5px solid rgba(15, 23, 42, 0.05);
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      position: relative; margin-bottom: 14px;
     }
-
-    .item-card.state-correct {
-      border-color: var(--correct);
-      background: #F0FDF4;
-      animation: popSuccess 0.34s ease;
-    }
-
-    .item-card.state-wrong {
-      border-color: var(--wrong);
-      background: #FEF2F2;
-      animation: shakeWrong 0.35s ease;
-    }
-
-    @keyframes popSuccess {
-      0% { transform: scale(1); }
-      45% { transform: scale(1.03); }
-      100% { transform: scale(1); }
-    }
-
-    @keyframes shakeWrong {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-8px); }
-      45% { transform: translateX(8px); }
-      70% { transform: translateX(-4px); }
-      90% { transform: translateX(4px); }
-    }
+    .item-card.state-correct { border-color: var(--correct); background: #F0FDF4; animation: popSuccess 0.3s ease; }
+    .item-card.state-wrong { border-color: var(--wrong); background: #FEF2F2; animation: shakeWrong 0.35s ease; }
+    @keyframes popSuccess { 0% { transform: scale(1); } 45% { transform: scale(1.03); } 100% { transform: scale(1); } }
+    @keyframes shakeWrong { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-8px); } 45% { transform: translateX(8px); } 75% { transform: translateX(-4px); } }
 
     .visual-stage {
-      width: 152px;
-      height: 152px;
-      border-radius: 50%;
+      width: 144px; height: 144px; border-radius: 50%;
       background: radial-gradient(circle at 35% 30%, #FFFFFF, var(--bg-color, #FEF9C3));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 12px;
-      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.04), 0 8px 20px rgba(27, 46, 34, 0.08);
+      display: flex; align-items: center; justify-content: center; margin-bottom: 12px;
+      box-shadow: inset 0 2px 10px rgba(0,0,0,0.04), 0 8px 20px rgba(15,23,42,0.08);
     }
-
-    .item-emoji {
-      font-size: 5.7rem;
-      line-height: 1;
-      font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
-      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.12));
-    }
-
+    .item-emoji { font-size: 5.3rem; line-height: 1; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+    .en-unit-badge { display: inline-block; font-size: 0.75rem; font-weight: 800; padding: 4px 11px; border-radius: 999px; background: var(--indigo-bg); color: var(--indigo); margin-bottom: 12px; }
+    .en-prompt { font-size: 1.26rem; font-weight: 900; line-height: 1.42; color: var(--text); margin: 4px 0 8px; }
+    .en-prompt .blank { display: inline-block; padding: 0 10px; border-bottom: 3px solid var(--blue); color: var(--blue); min-width: 72px; }
+    .en-hint { font-size: 0.84rem; font-weight: 600; color: var(--text-muted); margin-top: 2px; }
     .audio-btn {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(27, 46, 34, 0.09);
-      background: var(--surface-soft);
-      font-size: 1.05rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      touch-action: manipulation;
+      position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border-radius: 50%;
+      border: 1.5px solid rgba(15,23,42,0.09); background: var(--surface-soft); font-size: 1.05rem;
+      display: flex; align-items: center; justify-content: center; cursor: pointer; touch-action: manipulation;
     }
 
-    .item-name-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: center;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-
-    .item-article {
-      font-size: 1.05rem;
-      font-weight: 800;
-      padding: 2px 9px;
-      border-radius: 8px;
-    }
-
+    .item-name-row { display: flex; align-items: baseline; justify-content: center; gap: 7px; flex-wrap: wrap; }
+    .item-article { font-size: 1.04rem; font-weight: 800; padding: 2px 9px; border-radius: 8px; }
     .art-der { background: #DBEAFE; color: #1D4ED8; }
     .art-die { background: #FCE7F3; color: #BE185D; }
     .art-das { background: #DCFCE7; color: #15803D; }
     .art-hidden { background: #E5E7EB; color: #4B5563; }
+    .item-name { font-size: 1.56rem; font-weight: 900; margin: 0; }
+    .item-plural { font-size: 0.84rem; font-weight: 600; color: var(--text-muted); margin-top: 3px; }
 
-    .item-name {
-      font-size: 1.62rem;
-      font-weight: 900;
-      margin: 0;
-      letter-spacing: -0.02em;
-    }
-
-    .item-plural {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-top: 3px;
-    }
-
-    .feedback-box {
-      display: none;
-      margin-top: 12px;
-      padding: 9px 12px;
-      border-radius: var(--radius-sm);
-      width: 100%;
-      font-size: 0.88rem;
-      line-height: 1.4;
-      font-weight: 600;
-    }
-
+    .feedback-box { display: none; margin-top: 12px; padding: 9px 12px; border-radius: var(--radius-sm); width: 100%; font-size: 0.86rem; line-height: 1.4; font-weight: 600; }
     .feedback-box.show { display: block; }
     .feedback-box.fb-correct { background: var(--correct-bg); color: #14532D; }
     .feedback-box.fb-wrong { background: var(--wrong-bg); color: #7F1D1D; }
     .feedback-title { font-weight: 900; display: block; margin-bottom: 2px; }
 
-    /* Answer Choices */
-    .choices-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 11px;
-      margin-bottom: 12px;
-    }
-
-    .choices-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .choices-4 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
+    /* Answer Buttons */
+    .choices-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-bottom: 12px; }
+    .choices-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+    .choices-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
     .choice-btn {
-      border: none;
-      border-radius: 19px;
-      padding: 16px 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      cursor: pointer;
-      touch-action: manipulation;
-      font-family: inherit;
-      color: #FFFFFF;
-      font-weight: 900;
-      font-size: 1.12rem;
-      transition: transform 0.14s ease, opacity 0.2s ease;
+      border: none; border-radius: 19px; padding: 15px 10px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      cursor: pointer; touch-action: manipulation; font-family: inherit; color: #FFFFFF; font-weight: 900; font-size: 1.06rem;
     }
-
-    .choice-btn .choice-emoji {
-      font-size: 1.85rem;
-      line-height: 1;
-      font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
-    }
-
-    .btn-obst { background: linear-gradient(155deg, #FB923C, #EA580C); box-shadow: 0 7px 18px rgba(234, 88, 12, 0.28); }
-    .btn-gemuese { background: linear-gradient(155deg, #22C55E, #15803D); box-shadow: 0 7px 18px rgba(22, 163, 74, 0.28); }
-    .btn-der { background: linear-gradient(155deg, #3B82F6, #1D4ED8); box-shadow: 0 7px 16px rgba(37, 99, 235, 0.26); }
-    .btn-die { background: linear-gradient(155deg, #EC4899, #BE185D); box-shadow: 0 7px 16px rgba(219, 39, 119, 0.26); }
-    .btn-das { background: linear-gradient(155deg, #10B981, #047857); box-shadow: 0 7px 16px rgba(5, 150, 105, 0.26); }
-    .btn-word {
-      background: var(--surface);
-      color: var(--text);
-      border: 2px solid rgba(27, 46, 34, 0.12);
-      box-shadow: var(--shadow-sm);
-      font-size: 0.98rem;
-      padding: 15px 10px;
-    }
+    .choice-btn .choice-emoji { font-size: 1.8rem; line-height: 1; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+    .btn-obst { background: linear-gradient(155deg, #FB923C, #EA580C); }
+    .btn-gemuese { background: linear-gradient(155deg, #22C55E, #15803D); }
+    .btn-der { background: linear-gradient(155deg, #3B82F6, #1D4ED8); }
+    .btn-die { background: linear-gradient(155deg, #EC4899, #BE185D); }
+    .btn-das { background: linear-gradient(155deg, #10B981, #047857); }
+    .btn-word { background: var(--surface); color: var(--text); border: 2px solid rgba(15,23,42,0.12); box-shadow: var(--shadow-sm); font-size: 0.93rem; }
     .btn-word.word-correct { background: var(--correct); color: #FFFFFF; border-color: var(--correct); }
     .btn-word.word-wrong { background: var(--wrong); color: #FFFFFF; border-color: var(--wrong); }
-
-    .choice-btn:active:not(:disabled) { transform: scale(0.95); }
-    .choice-btn.dimmed { opacity: 0.36; box-shadow: none; }
+    .choice-btn.dimmed { opacity: 0.36; }
     .choice-btn.highlighted { outline: 3px solid var(--text); outline-offset: 2px; transform: scale(1.03); }
 
     .next-btn {
-      width: 100%;
-      padding: 14px 20px;
-      border-radius: 17px;
-      border: none;
-      background: var(--text);
-      color: #FFFFFF;
-      font-size: 1.04rem;
-      font-weight: 800;
-      cursor: pointer;
-      touch-action: manipulation;
-      box-shadow: var(--shadow-md);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      font-family: inherit;
+      width: 100%; padding: 14px 20px; border-radius: 17px; border: none; background: var(--text); color: #FFFFFF;
+      font-size: 1.04rem; font-weight: 800; cursor: pointer; touch-action: manipulation; display: none;
+      align-items: center; justify-content: center; font-family: inherit;
     }
-
     .next-btn.show { display: flex; }
 
-    /* Memory Game */
-    .memory-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
+    /* Memory Grid */
+    .memory-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
     .mem-card {
-      aspect-ratio: 1 / 1.08;
-      border-radius: 16px;
-      border: 2px solid rgba(27, 46, 34, 0.08);
-      background: linear-gradient(145deg, #16A34A, #15803D);
-      color: #FFFFFF;
-      font-weight: 900;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 6px;
-      cursor: pointer;
-      box-shadow: var(--shadow-sm);
-      touch-action: manipulation;
-      transition: transform 0.18s ease, background-color 0.18s ease;
+      aspect-ratio: 1 / 1.08; border-radius: 16px; border: 2px solid rgba(15,23,42,0.08);
+      background: linear-gradient(145deg, var(--accent), var(--accent-dark)); color: #FFFFFF; font-weight: 900;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+      padding: 5px; cursor: pointer; box-shadow: var(--shadow-sm); touch-action: manipulation;
     }
-
-    .mem-card .mem-back { font-size: 1.5rem; }
+    .mem-card .mem-back { font-size: 1.4rem; }
     .mem-card .mem-front { display: none; width: 100%; word-break: break-word; }
-
-    .mem-card.flipped, .mem-card.matched {
-      background: var(--surface);
-      color: var(--text);
-      border-color: var(--gemuese);
-      transform: scale(1.02);
-    }
-
-    .mem-card.matched {
-      background: #DCFCE7;
-      border-color: var(--correct);
-      opacity: 0.92;
-      cursor: default;
-    }
-
+    .mem-card.flipped, .mem-card.matched { background: var(--surface); color: var(--text); border-color: var(--accent); }
+    .mem-card.matched { background: #DCFCE7; border-color: var(--correct); opacity: 0.92; cursor: default; }
     .mem-card.flipped .mem-back, .mem-card.matched .mem-back { display: none; }
     .mem-card.flipped .mem-front, .mem-card.matched .mem-front { display: block; }
-
-    .mem-emoji { font-size: 2.2rem; line-height: 1; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+    .mem-emoji { font-size: 2.05rem; line-height: 1; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
     .mem-word { font-size: 0.72rem; font-weight: 800; line-height: 1.15; }
-    .mem-art { font-size: 0.65rem; font-weight: 700; color: var(--text-muted); display: block; }
+    .mem-art { font-size: 0.63rem; font-weight: 700; color: var(--text-muted); display: block; }
 
-    /* Leaderboard */
-    .filter-tabs {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      padding-bottom: 6px;
-      margin-bottom: 12px;
+    /* Word Puzzle (Kelime Bilmece - Drag & Tap) */
+    .puzzle-slots {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 7px;
+      margin: 16px 0 8px;
+    }
+    .slot-box {
+      width: 42px; height: 48px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.35rem; font-weight: 900; text-transform: uppercase;
+      transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+    .slot-fixed {
+      background: #E2E8F0; color: var(--text); border: 2px solid #CBD5E1;
+    }
+    .slot-empty {
+      background: #EFF6FF; color: var(--blue); border: 2.5px dashed #60A5FA; cursor: pointer;
+    }
+    .slot-empty.filled {
+      background: #2563EB; color: #FFFFFF; border-style: solid; border-color: #1D4ED8;
+    }
+    .slot-empty.drag-over {
+      transform: scale(1.1); background: #DBEAFE; border-color: #1D4ED8;
+    }
+    .slot-empty.correct { background: var(--correct); border-color: var(--correct); color: #FFFFFF; }
+    .slot-empty.wrong { background: var(--wrong); border-color: var(--wrong); color: #FFFFFF; }
+
+    .letter-pool {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 9px;
+      margin: 16px 0 12px; min-height: 54px;
+    }
+    .letter-tile {
+      width: 46px; height: 50px; border-radius: 14px; border: none;
+      background: linear-gradient(155deg, #3B82F6, #1D4ED8); color: #FFFFFF;
+      font-size: 1.35rem; font-weight: 900; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 5px 12px rgba(37, 99, 235, 0.28); cursor: grab; touch-action: none;
+    }
+    .letter-tile.used { opacity: 0.25; pointer-events: none; box-shadow: none; }
+    .letter-tile.dragging {
+      position: fixed; z-index: 100; pointer-events: none; transform: scale(1.15);
+      box-shadow: 0 12px 24px rgba(29, 78, 216, 0.4);
     }
 
+    /* Leaderboard & Admin */
+    .filter-tabs { display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 6px; margin-bottom: 10px; }
     .filter-tab {
-      white-space: nowrap;
-      padding: 7px 12px;
-      border-radius: 999px;
-      border: 1.5px solid rgba(27, 46, 34, 0.1);
-      background: var(--surface);
-      color: var(--text-muted);
-      font-size: 0.8rem;
-      font-weight: 800;
-      cursor: pointer;
-      touch-action: manipulation;
-      font-family: inherit;
+      white-space: nowrap; padding: 6px 11px; border-radius: 999px;
+      border: 1.5px solid rgba(15,23,42,0.1); background: var(--surface); color: var(--text-muted);
+      font-size: 0.76rem; font-weight: 800; cursor: pointer; touch-action: manipulation; font-family: inherit;
     }
-
-    .filter-tab.active {
-      background: var(--text);
-      color: #FFFFFF;
-      border-color: var(--text);
-    }
-
-    .lb-status {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-      text-align: center;
-    }
-
-    .lb-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 55vh;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      margin-bottom: 14px;
-    }
-
-    .lb-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 11px 13px;
-      border-radius: 15px;
-      background: var(--surface-soft);
-      font-size: 0.9rem;
-    }
-
+    .filter-tab.active { background: var(--text); color: #FFFFFF; border-color: var(--text); }
+    .lb-status { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); margin-bottom: 10px; text-align: center; }
+    .lb-list { display: flex; flex-direction: column; gap: 8px; max-height: 52vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .lb-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border-radius: 15px; background: var(--surface-soft); font-size: 0.87rem; }
     .lb-row.rank-1 { background: #FEF3C7; border: 1.5px solid #F59E0B; }
     .lb-row.rank-2 { background: #F1F5F9; border: 1.5px solid #94A3B8; }
     .lb-row.rank-3 { background: #FFEDD5; border: 1.5px solid #FB923C; }
-    .lb-row.me { box-shadow: inset 0 0 0 2px var(--gemuese); }
+    .lb-row.me { box-shadow: inset 0 0 0 2px var(--accent); }
+    .lb-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .lb-rank { font-size: 1rem; font-weight: 900; min-width: 24px; text-align: center; }
+    .lb-meta { min-width: 0; }
+    .lb-name { font-weight: 900; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 170px; }
+    .lb-game { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); }
+    .lb-score { font-size: 1rem; font-weight: 900; color: var(--accent-dark); white-space: nowrap; }
 
-    .lb-left {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
+    .admin-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .admin-stat { background: var(--surface-soft); border-radius: 12px; padding: 9px 6px; text-align: center; }
+    .admin-stat-val { font-size: 1.2rem; font-weight: 900; }
+    .admin-stat-lbl { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); }
+
+    .del-btn {
+      border: none; background: #FEE2E2; color: #B91C1C; font-weight: 800; font-size: 0.76rem;
+      padding: 7px 10px; border-radius: 10px; cursor: pointer; white-space: nowrap; touch-action: manipulation; font-family: inherit;
     }
 
-    .lb-rank {
-      font-size: 1rem;
-      font-weight: 900;
-      min-width: 24px;
-      text-align: center;
-    }
-
-    .lb-meta {
-      min-width: 0;
-    }
-
-    .lb-name {
-      font-weight: 900;
-      color: var(--text);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      max-width: 170px;
-    }
-
-    .lb-game {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .lb-score {
-      font-size: 1.05rem;
-      font-weight: 900;
-      color: var(--gemuese-dark);
-      white-space: nowrap;
-    }
-
-    /* Credits */
-    .credits-card {
-      text-align: center;
-      padding: 26px 20px;
-    }
-
-    .credits-badge {
-      display: inline-block;
-      background: var(--gold-bg);
-      color: var(--gold);
-      font-size: 0.76rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
-    .credits-lead {
-      font-size: 1.45rem;
-      font-weight: 900;
-      color: var(--text);
-      margin: 0 0 22px;
-      letter-spacing: -0.02em;
-    }
-
-    .credits-divider {
-      height: 1px;
-      background: rgba(27, 46, 34, 0.08);
-      margin: 14px 0 18px;
-    }
-
-    .contrib-list {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      margin-bottom: 22px;
-    }
-
-    .contrib-item {
-      background: var(--surface-soft);
-      padding: 11px 14px;
-      border-radius: 14px;
-      font-weight: 800;
-      font-size: 0.98rem;
-      color: var(--text);
-    }
-
-    /* Result Screen */
-    .result-card {
-      text-align: center;
-    }
-
-    .result-trophy { font-size: 3.6rem; line-height: 1; margin-bottom: 8px; }
+    /* Credits & Results */
+    .credits-card { text-align: center; padding: 28px 20px; }
+    .credits-badge { display: inline-block; background: var(--gold-bg); color: var(--gold); font-size: 0.76rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; padding: 5px 12px; border-radius: 999px; margin-bottom: 10px; }
+    .credits-lead { font-size: 1.55rem; font-weight: 900; color: var(--text); margin: 0 0 22px; }
+    .result-card { text-align: center; }
+    .result-trophy { font-size: 3.5rem; line-height: 1; margin-bottom: 8px; }
     .result-title { font-size: 1.55rem; font-weight: 900; margin: 0 0 4px; }
     .result-sub { font-size: 0.92rem; color: var(--text-muted); margin: 0 0 16px; }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 9px;
-      margin-bottom: 16px;
-    }
-
-    .stat-box {
-      background: var(--surface-soft);
-      border-radius: 13px;
-      padding: 10px 6px;
-    }
-
-    .stat-value { font-size: 1.35rem; font-weight: 900; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 14px; }
+    .stat-box { background: var(--surface-soft); border-radius: 13px; padding: 10px 6px; }
+    .stat-value { font-size: 1.32rem; font-weight: 900; }
     .stat-label { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); margin-top: 2px; }
-
-    .result-save-note {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--gemuese-dark);
-      background: var(--gemuese-bg);
-      padding: 8px 12px;
-      border-radius: 11px;
-      margin-bottom: 14px;
-    }
-
-    .result-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .empty-msg {
-      text-align: center;
-      color: var(--text-muted);
-      font-weight: 700;
-      font-size: 0.9rem;
-      padding: 28px 12px;
-    }
-
-    @media (max-height: 700px) {
-      .visual-stage { width: 124px; height: 124px; }
-      .item-emoji { font-size: 4.5rem; }
-      .item-card { padding: 14px 14px 12px; }
-    }
+    .result-save-note { font-size: 0.82rem; font-weight: 700; color: var(--accent-dark); background: var(--accent-soft); padding: 8px 12px; border-radius: 11px; margin-bottom: 14px; }
+    .result-actions { display: flex; flex-direction: column; gap: 9px; }
+    .empty-msg { text-align: center; color: var(--text-muted); font-weight: 700; font-size: 0.9rem; padding: 24px 12px; }
   </style>
 </head>
 <body>
@@ -985,71 +457,67 @@
   <div class="app-shell">
     <header class="topbar">
       <div class="brand" id="brand-home" role="button" tabindex="0">
-        <div class="brand-icon">🍎</div>
-        <span>Obst &amp; Gemüse</span>
+        <div class="brand-icon" id="brand-icon">🍎</div>
+        <span id="brand-title">Obst &amp; Gemüse</span>
       </div>
       <div class="topbar-right">
         <button class="nick-chip" id="btn-change-nick" type="button" style="display:none;" title="Kullanıcı adını değiştir">
           <span>👤</span><span id="header-nick">Oyuncu</span>
         </button>
         <button class="icon-btn" id="btn-sound" type="button" aria-label="Sesi aç veya kapat">🔊</button>
+        <button class="admin-orb" id="btn-admin-orb" type="button" aria-label="Admin Paneli" title="Admin">A</button>
       </div>
     </header>
 
-    <!-- 1. NICKNAME SCREEN (Mandatory before entering) -->
+    <!-- 1. NICKNAME SCREEN -->
     <main class="screen active" id="screen-nick">
       <div class="card nick-card">
         <div class="hero-emojis">
           <div class="hero-bubble">🍓</div>
-          <div class="hero-bubble">🥕</div>
+          <div class="hero-bubble">📘</div>
           <div class="hero-bubble">🥦</div>
         </div>
         <h1 class="nick-title">Hoş Geldin!</h1>
         <p class="nick-sub">
-          Almanca meyve &amp; sebze oyunlarına başlamak ve herkese açık skor tablosunda yer almak için takma adını (nickname) yaz.
+          Almanca (52 öğe) ve İngilizce (250 soru) oyunlarına başlamak ve canlı skor tablosuna girmek için takma adını yaz.
         </p>
         <form id="nick-form" novalidate>
-          <input
-            type="text"
-            id="nick-input"
-            class="nick-input"
-            placeholder="Takma adın (örn. Sefa55)"
-            maxlength="20"
-            autocomplete="off"
-            autocapitalize="words"
-          >
-          <div class="nick-error" id="nick-error"></div>
+          <input type="text" id="nick-input" class="text-input" placeholder="Takma adın (örn. Sefa)" maxlength="20" autocomplete="off">
+          <div class="form-error" id="nick-error"></div>
           <button type="submit" class="primary-btn">Oyuna Giriş Yap →</button>
         </form>
       </div>
     </main>
 
-    <!-- 2. MAIN MENU (Turkish) -->
+    <!-- 2. MAIN MENU -->
     <main class="screen" id="screen-menu">
-      <div class="menu-greeting">
-        <h1>Merhaba, <span id="menu-nick">Oyuncu</span>!</h1>
-        <p>Bir oyun seç • Sorular ve cevaplar Almanca</p>
+      <div class="lang-switch" role="tablist">
+        <button class="lang-btn active-de" id="lang-de" type="button">🇩🇪 Almanca</button>
+        <button class="lang-btn" id="lang-en" type="button">🇬🇧 İngilizce</button>
       </div>
 
-      <div class="games-grid">
+      <div class="menu-greeting">
+        <h1>Merhaba, <span id="menu-nick">Oyuncu</span>!</h1>
+        <p id="menu-sub">Bir oyun seç • Sorular ve cevaplar Almanca</p>
+      </div>
+
+      <!-- German Games -->
+      <div class="games-grid" id="grid-de">
         <button class="game-tile tile-classic" type="button" data-start="classic">
           <div class="game-tile-icon">🍎</div>
           <div class="game-tile-title">Obst oder Gemüse?</div>
-          <div class="game-tile-desc">Meyve mi, sebze mi?<br>10 Soru</div>
+          <div class="game-tile-desc">52 meyve &amp; sebze<br>3 Can ❤️❤️❤️</div>
         </button>
-
         <button class="game-tile tile-artikel" type="button" data-start="artikel">
           <div class="game-tile-icon">📘</div>
           <div class="game-tile-title">Artikel-Quiz</div>
-          <div class="game-tile-desc">Doğru artikeli bul:<br>der / die / das</div>
+          <div class="game-tile-desc">der / die / das<br>3 Can ❤️❤️❤️</div>
         </button>
-
         <button class="game-tile tile-wort" type="button" data-start="wort">
           <div class="game-tile-icon">🔤</div>
           <div class="game-tile-title">Wort-Quiz</div>
-          <div class="game-tile-desc">Görsele göre doğru<br>Almanca kelimeyi seç</div>
+          <div class="game-tile-desc">52 kelime • 3 Can<br>❤️❤️❤️</div>
         </button>
-
         <button class="game-tile tile-memory" type="button" data-start="memory">
           <div class="game-tile-icon">🃏</div>
           <div class="game-tile-title">Hafıza Oyunu</div>
@@ -1057,56 +525,83 @@
         </button>
       </div>
 
+      <!-- English Games -->
+      <div id="wrap-en" style="display:none;">
+        <div class="count-picker" aria-label="Soru sayısı">
+          <span style="font-size:0.78rem;font-weight:800;color:var(--text-muted);">Soru:</span>
+          <button class="count-pill active" type="button" data-qcount="10">10</button>
+          <button class="count-pill" type="button" data-qcount="20">20</button>
+          <button class="count-pill" type="button" data-qcount="50">50</button>
+          <button class="count-pill" type="button" data-qcount="999">Tümü</button>
+        </div>
+        <div class="games-grid">
+          <button class="game-tile tile-should" type="button" data-start="should_must">
+            <div class="game-tile-icon">⚖️</div>
+            <div class="game-tile-title">Should / Must</div>
+            <div class="game-tile-desc">100 soru • Tavsiye &amp;<br>Zorunluluk testi</div>
+          </button>
+          <button class="game-tile tile-envocab" type="button" data-start="en_vocab">
+            <div class="game-tile-icon">📚</div>
+            <div class="game-tile-title">Kelime Quiz</div>
+            <div class="game-tile-desc">150 kelime • Anlam<br>tahmin oyunu</div>
+          </button>
+          <button class="game-tile tile-enmem" type="button" data-start="en_memory">
+            <div class="game-tile-icon">🃏</div>
+            <div class="game-tile-title">Hafıza Oyunu</div>
+            <div class="game-tile-desc">İngilizce – Türkçe<br>kelime eşleştirme</div>
+          </button>
+          <button class="game-tile tile-puzzle" type="button" data-start="en_puzzle">
+            <div class="game-tile-icon">🧩</div>
+            <div class="game-tile-title">Kelime Bilmece</div>
+            <div class="game-tile-desc">Harfleri sürükle veya<br>dokun, kelimeyi kur!</div>
+          </button>
+        </div>
+      </div>
+
       <div class="menu-nav-row">
         <button class="menu-nav-btn" id="btn-open-lb" type="button">🏆 Skor Tablosu</button>
         <button class="menu-nav-btn" id="btn-open-credits" type="button">🎬 Yapımcılar</button>
       </div>
-
-      <div class="mini-footer">
-        Baş Yapımcı: <strong>Sefa Kaya Ülkü</strong>
-      </div>
+      <div class="mini-footer">Baş Yapımcı: <strong>Sefa Kaya Ülkü</strong></div>
     </main>
 
-    <!-- 3. QUIZ GAME SCREEN (German Q&A) -->
+    <!-- 3. QUIZ SCREEN -->
     <main class="screen" id="screen-quiz">
       <div class="hud">
         <button class="hud-back" id="quiz-back" type="button">← Menü</button>
         <div class="hud-chip" id="hud-progress">1 / 10</div>
         <div class="hud-chip">⭐ <span id="hud-score">0</span></div>
-        <div class="hud-chip">🔥 <span id="hud-streak">0</span></div>
+        <div class="hud-chip" id="hud-lives">❤️❤️❤️</div>
       </div>
-
-      <div class="progress-track">
-        <div class="progress-fill" id="progress-fill"></div>
-      </div>
-
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
       <h2 class="question-banner" id="quiz-question">Obst oder Gemüse?</h2>
 
       <section class="item-card" id="item-card">
         <button class="audio-btn" id="btn-speak" type="button" aria-label="Vorlesen">🔈</button>
-
-        <div class="visual-stage" id="visual-stage">
-          <div class="item-emoji" id="item-emoji">🍎</div>
+        <div id="de-visual-wrap">
+          <div class="visual-stage" id="visual-stage"><div class="item-emoji" id="item-emoji">🍎</div></div>
+          <div class="item-name-row" id="item-name-row">
+            <span class="item-article art-der" id="item-article">der</span>
+            <h3 class="item-name" id="item-name">Apfel</h3>
+          </div>
+          <div class="item-plural" id="item-plural">Plural: die Äpfel</div>
         </div>
-
-        <div class="item-name-row" id="item-name-row">
-          <span class="item-article art-der" id="item-article">der</span>
-          <h3 class="item-name" id="item-name">Apfel</h3>
+        <div id="en-visual-wrap" style="display:none;width:100%;">
+          <span class="en-unit-badge" id="en-unit-badge">Unit</span>
+          <div class="en-prompt" id="en-prompt"></div>
+          <div class="en-hint" id="en-hint"></div>
         </div>
-        <div class="item-plural" id="item-plural">Plural: die Äpfel</div>
-
-        <div class="feedback-box" id="feedback-box" role="status" aria-live="polite">
-          <span class="feedback-title" id="feedback-title">Richtig!</span>
+        <div class="feedback-box" id="feedback-box" role="status">
+          <span class="feedback-title" id="feedback-title"></span>
           <span id="feedback-fact"></span>
         </div>
       </section>
 
       <div id="choices-container"></div>
-
       <button class="next-btn" id="btn-next" type="button">Weiter →</button>
     </main>
 
-    <!-- 4. MEMORY GAME SCREEN -->
+    <!-- 4. MEMORY SCREEN (German & English) -->
     <main class="screen" id="screen-memory">
       <div class="hud">
         <button class="hud-back" id="mem-back" type="button">← Menü</button>
@@ -1114,36 +609,49 @@
         <div class="hud-chip">✅ <span id="mem-pairs">0</span>/6</div>
         <div class="hud-chip">⏱️ <span id="mem-time">0s</span></div>
       </div>
-
-      <h2 class="question-banner">Finde die Paare!</h2>
+      <h2 class="question-banner" id="mem-title">Finde die Paare!</h2>
       <div class="memory-grid" id="memory-grid"></div>
-      <div class="mini-footer">Ein Bild und das passende deutsche Wort ergeben ein Paar.</div>
+      <div class="mini-footer" id="mem-hint">Eşleşen çiftleri bul!</div>
     </main>
 
-    <!-- 5. RESULT SCREEN -->
+    <!-- 5. WORD PUZZLE SCREEN (Drag & Drop + Tap) -->
+    <main class="screen" id="screen-puzzle">
+      <div class="hud">
+        <button class="hud-back" id="puz-back" type="button">← Menü</button>
+        <div class="hud-chip" id="puz-progress">1 / 10</div>
+        <div class="hud-chip" id="puz-lives">❤️❤️❤️</div>
+        <div class="hud-chip">⭐ <span id="puz-score">0</span></div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="puz-fill"></div></div>
+      <h2 class="question-banner">Kelime Bilmece</h2>
+
+      <section class="item-card" id="puz-card">
+        <span class="en-unit-badge" id="puz-unit">Unit</span>
+        <div class="en-prompt" id="puz-tr" style="font-size:1.35rem;">ders çalışmak</div>
+        <div class="en-hint">Eksik harfleri yukarı sürükle veya dokun!</div>
+        <div class="puzzle-slots" id="puz-slots"></div>
+        <div class="letter-pool" id="puz-pool"></div>
+        <div class="feedback-box" id="puz-feedback">
+          <span class="feedback-title" id="puz-fb-title"></span>
+          <span id="puz-fb-text"></span>
+        </div>
+      </section>
+
+      <button class="next-btn" id="puz-next" type="button">Sonraki Kelime →</button>
+    </main>
+
+    <!-- 6. RESULT SCREEN -->
     <main class="screen" id="screen-result">
       <div class="card result-card">
         <div class="result-trophy" id="result-trophy">🏆</div>
         <h2 class="result-title" id="result-title">Tebrikler!</h2>
-        <p class="result-sub" id="result-sub">Harika bir tur tamamladın!</p>
-
+        <p class="result-sub" id="result-sub"></p>
         <div class="stats-grid">
-          <div class="stat-box">
-            <div class="stat-value" id="stat-points">100</div>
-            <div class="stat-label">Toplam Puan</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-value" id="stat-accuracy">80%</div>
-            <div class="stat-label">Başarı</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-value" id="stat-streak">5</div>
-            <div class="stat-label">En İyi Seri</div>
-          </div>
+          <div class="stat-box"><div class="stat-value" id="stat-points">0</div><div class="stat-label">Puan</div></div>
+          <div class="stat-box"><div class="stat-value" id="stat-accuracy">%0</div><div class="stat-label">Başarı</div></div>
+          <div class="stat-box"><div class="stat-value" id="stat-streak">0</div><div class="stat-label">En İyi Seri</div></div>
         </div>
-
-        <div class="result-save-note" id="result-save-note">Skorun herkese açık tabloya kaydediliyor...</div>
-
+        <div class="result-save-note" id="result-save-note">Skorun kaydediliyor...</div>
         <div class="result-actions">
           <button class="primary-btn" id="btn-replay" type="button">Tekrar Oyna ↻</button>
           <button class="secondary-btn" id="btn-result-lb" type="button">🏆 Skor Tablosunu Gör</button>
@@ -1152,49 +660,69 @@
       </div>
     </main>
 
-    <!-- 6. LEADERBOARD SCREEN -->
+    <!-- 7. LEADERBOARD -->
     <main class="screen" id="screen-lb">
       <div class="card">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
           <button class="hud-back" id="lb-back" type="button">← Menü</button>
-          <h2 style="margin:0;font-size:1.2rem;font-weight:900;">🏆 Skor Tablosu</h2>
+          <h2 style="margin:0;font-size:1.12rem;font-weight:900;">🏆 Liderlik Tablosu</h2>
           <button class="icon-btn" id="lb-refresh" type="button" title="Yenile">🔄</button>
         </div>
-
-        <div class="filter-tabs" id="lb-filters">
-          <button class="filter-tab active" type="button" data-filter="all">Tümü</button>
-          <button class="filter-tab" type="button" data-filter="classic">Obst/Gemüse</button>
-          <button class="filter-tab" type="button" data-filter="artikel">Artikel</button>
-          <button class="filter-tab" type="button" data-filter="wort">Wort-Quiz</button>
-          <button class="filter-tab" type="button" data-filter="memory">Hafıza</button>
+        <div class="lang-switch" style="margin-bottom:10px;padding:4px;">
+          <button class="lang-btn active-de" id="lb-lang-de" type="button" style="padding:8px;">🇩🇪 Almanca</button>
+          <button class="lang-btn" id="lb-lang-en" type="button" style="padding:8px;">🇬🇧 İngilizce</button>
         </div>
-
+        <div class="filter-tabs" id="lb-filters"></div>
         <div class="lb-status" id="lb-status">Yükleniyor...</div>
         <div class="lb-list" id="lb-list"></div>
       </div>
     </main>
 
-    <!-- 7. CREDITS SCREEN -->
+    <!-- 8. ADMIN LOGIN -->
+    <main class="screen" id="screen-admin-login">
+      <div class="card" style="text-align:center;margin-top:auto;margin-bottom:auto;padding:26px 20px;">
+        <div style="font-size:2.6rem;margin-bottom:8px;">🔐</div>
+        <h2 style="margin:0 0 6px;font-size:1.45rem;font-weight:900;">Admin Girişi</h2>
+        <p style="margin:0 0 16px;font-size:0.88rem;color:var(--text-muted);">Tüm skorları görmek ve yönetmek için şifreni gir.</p>
+        <form id="admin-login-form" novalidate>
+          <input type="password" id="admin-pass-input" class="text-input" placeholder="Şifre" autocomplete="off">
+          <div class="form-error" id="admin-pass-error"></div>
+          <button type="submit" class="primary-btn" style="margin-bottom:10px;">Giriş Yap</button>
+        </form>
+        <button class="secondary-btn" id="admin-login-back" type="button">← Menüye Dön</button>
+      </div>
+    </main>
+
+    <!-- 9. ADMIN PANEL (Full overview + search + filter + delete) -->
+    <main class="screen" id="screen-admin">
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+          <button class="hud-back" id="admin-back" type="button">← Menü</button>
+          <h2 style="margin:0;font-size:1.08rem;font-weight:900;">⚙️ Admin Paneli</h2>
+          <button class="icon-btn" id="admin-refresh" type="button" title="Yenile">🔄</button>
+        </div>
+
+        <div class="admin-stats">
+          <div class="admin-stat"><div class="admin-stat-val" id="adm-total">0</div><div class="admin-stat-lbl">Toplam Kayıt</div></div>
+          <div class="admin-stat"><div class="admin-stat-val" id="adm-players">0</div><div class="admin-stat-lbl">Oyuncu</div></div>
+          <div class="admin-stat"><div class="admin-stat-val" id="adm-top">0</div><div class="admin-stat-lbl">En Yüksek</div></div>
+        </div>
+
+        <input type="text" id="admin-search" class="text-input" placeholder="Oyuncu adı ara..." style="padding:10px 12px;font-size:0.9rem;margin-bottom:10px;">
+        <div class="lb-status" id="admin-status">Yükleniyor...</div>
+        <div class="lb-list" id="admin-list"></div>
+      </div>
+    </main>
+
+    <!-- 10. CREDITS -->
     <main class="screen" id="screen-credits">
       <div class="card credits-card">
-        <div style="display:flex;justify-content:flex-start;margin-bottom:10px;">
+        <div style="display:flex;justify-content:flex-start;margin-bottom:14px;">
           <button class="hud-back" id="credits-back" type="button">← Menü</button>
         </div>
-
-        <div style="font-size:2.8rem;margin-bottom:8px;">🎬</div>
+        <div style="font-size:3rem;margin-bottom:10px;">🎬</div>
         <div class="credits-badge">Baş Yapımcı</div>
         <h2 class="credits-lead">Sefa Kaya Ülkü</h2>
-
-        <div class="credits-divider"></div>
-
-        <div class="credits-badge" style="background:var(--gemuese-bg);color:var(--gemuese-dark);">Emeği Geçenler</div>
-        <div class="contrib-list">
-          <div class="contrib-item">Yusuf Ürer</div>
-          <div class="contrib-item">Berkay Gül</div>
-          <div class="contrib-item">Sadık Çınar Gül</div>
-          <div class="contrib-item">Sabahattin Efe Kurtbay</div>
-        </div>
-
         <button class="primary-btn" id="credits-home-btn" type="button">Ana Menüye Dön</button>
       </div>
     </main>
@@ -1204,23 +732,41 @@
     (function () {
       'use strict';
 
-      const ITEMS = [
-        // OBST (13)
+      const FIREBASE_DB_URL = 'https://almanca-oyunu-default-rtdb.europe-west1.firebasedatabase.app';
+      const ADMIN_PASS = '123ÜLKÜ123';
+      const STORAGE_NICK = 'og_nickname_v2';
+      const STORAGE_SCORES = 'og_local_scores_v2';
+
+      const DE_ITEMS = [
+        // OBST (26)
         { id: 'apfel', article: 'der', name: 'Apfel', plural: 'die Äpfel', emoji: '🍎', type: 'obst', bg: '#FEE2E2', fact: 'Der Apfel ist ein knackiges Obst und wächst an Bäumen.' },
+        { id: 'gruenerapfel', article: 'der', name: 'Grüner Apfel', plural: 'die grünen Äpfel', emoji: '🍏', type: 'obst', bg: '#DCFCE7', fact: 'Der grüne Apfel schmeckt frisch und leicht säuerlich.' },
         { id: 'banane', article: 'die', name: 'Banane', plural: 'die Bananen', emoji: '🍌', type: 'obst', bg: '#FEF9C3', fact: 'Die Banane ist süß, gelb und gibt schnell Energie.' },
         { id: 'erdbeere', article: 'die', name: 'Erdbeere', plural: 'die Erdbeeren', emoji: '🍓', type: 'obst', bg: '#FFE4E6', fact: 'Die Erdbeere ist rot, süß und im Sommer sehr beliebt.' },
         { id: 'orange', article: 'die', name: 'Orange', plural: 'die Orangen', emoji: '🍊', type: 'obst', bg: '#FFEDD5', fact: 'Die Orange ist eine saftige Zitrusfrucht mit viel Vitamin C.' },
+        { id: 'mandarine', article: 'die', name: 'Mandarine', plural: 'die Mandarinen', emoji: '🍊', type: 'obst', bg: '#FFEDD5', fact: 'Die Mandarine ist kleiner als die Orange und leicht zu schälen.' },
         { id: 'traube', article: 'die', name: 'Traube', plural: 'die Trauben', emoji: '🍇', type: 'obst', bg: '#F3E8FF', fact: 'Trauben sind kleine, süße Früchte, die in Büscheln wachsen.' },
         { id: 'birne', article: 'die', name: 'Birne', plural: 'die Birnen', emoji: '🍐', type: 'obst', bg: '#ECFCCB', fact: 'Die Birne ist weich, saftig und oft grün oder gelb.' },
         { id: 'kirsche', article: 'die', name: 'Kirsche', plural: 'die Kirschen', emoji: '🍒', type: 'obst', bg: '#FEE2E2', fact: 'Kirschen sind klein, rot und wachsen oft paarweise am Baum.' },
         { id: 'wassermelone', article: 'die', name: 'Wassermelone', plural: 'die Wassermelonen', emoji: '🍉', type: 'obst', bg: '#FCE7F3', fact: 'Die Wassermelone ist innen rot und im Sommer herrlich erfrischend.' },
+        { id: 'honigmelone', article: 'die', name: 'Melone', plural: 'die Melonen', emoji: '🍈', type: 'obst', bg: '#DCFCE7', fact: 'Die Melone ist süß, saftig und perfekt als Sommerdessert.' },
         { id: 'zitrone', article: 'die', name: 'Zitrone', plural: 'die Zitronen', emoji: '🍋', type: 'obst', bg: '#FEF08A', fact: 'Die Zitrone ist eine gelbe Zitrusfrucht und sehr sauer.' },
         { id: 'ananas', article: 'die', name: 'Ananas', plural: 'die Ananas', emoji: '🍍', type: 'obst', bg: '#FEF3C7', fact: 'Die Ananas ist eine süße, tropische Frucht mit stacheliger Schale.' },
         { id: 'pfirsich', article: 'der', name: 'Pfirsich', plural: 'die Pfirsiche', emoji: '🍑', type: 'obst', bg: '#FFEDD5', fact: 'Der Pfirsich hat eine samtige Schale und süßes Fruchtfleisch.' },
         { id: 'kiwi', article: 'die', name: 'Kiwi', plural: 'die Kiwis', emoji: '🥝', type: 'obst', bg: '#DCFCE7', fact: 'Die Kiwi ist außen braun und innen leuchtend grün.' },
         { id: 'mango', article: 'die', name: 'Mango', plural: 'die Mangos', emoji: '🥭', type: 'obst', bg: '#FEF3C7', fact: 'Die Mango ist eine tropische Frucht mit einem großen Kern.' },
+        { id: 'blaubeere', article: 'die', name: 'Blaubeere', plural: 'die Blaubeeren', emoji: '🫐', type: 'obst', bg: '#DBEAFE', fact: 'Die Blaubeere (Heidelbeere) ist klein, blau und gesund.' },
+        { id: 'kokosnuss', article: 'die', name: 'Kokosnuss', plural: 'die Kokosnüsse', emoji: '🥥', type: 'obst', bg: '#F3F4F6', fact: 'Die Kokosnuss hat eine harte Schale und süßes Wasser.' },
+        { id: 'aprikose', article: 'die', name: 'Aprikose', plural: 'die Aprikosen', emoji: '🍑', type: 'obst', bg: '#FFEDD5', fact: 'Die Aprikose ist orange, süß und im Sommer reif.' },
+        { id: 'himbeere', article: 'die', name: 'Himbeere', plural: 'die Himbeeren', emoji: '🍓', type: 'obst', bg: '#FFE4E6', fact: 'Die Himbeere ist eine weiche, rosa-rote Beere.' },
+        { id: 'brombeere', article: 'die', name: 'Brombeere', plural: 'die Brombeeren', emoji: '🫐', type: 'obst', bg: '#EDE9FE', fact: 'Die Brombeere ist dunkelviolett und wächst an Dornensträuchern.' },
+        { id: 'pflaume', article: 'die', name: 'Pflaume', plural: 'die Pflaumen', emoji: '🍇', type: 'obst', bg: '#EDE9FE', fact: 'Die Pflaume ist violett und wird oft für Kuchen benutzt.' },
+        { id: 'granatapfel', article: 'der', name: 'Granatapfel', plural: 'die Granatäpfel', emoji: '🍎', type: 'obst', bg: '#FFE4E6', fact: 'Der Granatapfel ist voll mit kleinen, rubinroten Kernen.' },
+        { id: 'feige', article: 'die', name: 'Feige', plural: 'die Feigen', emoji: '🍇', type: 'obst', bg: '#F3E8FF', fact: 'Die Feige ist sehr süß und stammt aus dem Mittelmeerraum.' },
+        { id: 'limette', article: 'die', name: 'Limette', plural: 'die Limetten', emoji: '🍋', type: 'obst', bg: '#DCFCE7', fact: 'Die Limette ist grün und saurer als viele andere Früchte.' },
+        { id: 'quitte', article: 'die', name: 'Quitte', plural: 'die Quitten', emoji: '🍐', type: 'obst', bg: '#FEF9C3', fact: 'Die Quitte ist gelb, fest und perfekt für Marmelade.' },
 
-        // GEMÜSE (13)
+        // GEMÜSE (26)
         { id: 'karotte', article: 'die', name: 'Karotte', plural: 'die Karotten', emoji: '🥕', type: 'gemuese', bg: '#FFEDD5', fact: 'Die Karotte (auch Möhre) ist ein orangefarbenes Wurzelgemüse.' },
         { id: 'brokkoli', article: 'der', name: 'Brokkoli', plural: 'die Brokkoli', emoji: '🥦', type: 'gemuese', bg: '#DCFCE7', fact: 'Brokkoli ist ein gesundes grünes Gemüse, das wie ein kleiner Baum aussieht.' },
         { id: 'gurke', article: 'die', name: 'Gurke', plural: 'die Gurken', emoji: '🥒', type: 'gemuese', bg: '#D1FAE5', fact: 'Die Gurke ist grün, knackig und besteht fast vollständig aus Wasser.' },
@@ -1233,41 +779,46 @@
         { id: 'salat', article: 'der', name: 'Salat', plural: 'die Salate', emoji: '🥬', type: 'gemuese', bg: '#DCFCE7', fact: 'Blattsalat ist leicht, frisch und Basis vieler Gemüsesalate.' },
         { id: 'chili', article: 'die', name: 'Chili', plural: 'die Chilis', emoji: '🌶️', type: 'gemuese', bg: '#FEE2E2', fact: 'Die Chili ist ein kleines rotes Gemüse – Vorsicht, scharf!' },
         { id: 'kuerbis', article: 'der', name: 'Kürbis', plural: 'die Kürbisse', emoji: '🎃', type: 'gemuese', bg: '#FFEDD5', fact: 'Der Kürbis ist ein großes Herbstgemüse, perfekt für Suppen.' },
-        { id: 'suesskartoffel', article: 'die', name: 'Süßkartoffel', plural: 'die Süßkartoffeln', emoji: '🍠', type: 'gemuese', bg: '#FCE7F3', fact: 'Die Süßkartoffel schmeckt mild-süß, ist aber eindeutig ein Gemüse.' }
+        { id: 'suesskartoffel', article: 'die', name: 'Süßkartoffel', plural: 'die Süßkartoffeln', emoji: '🍠', type: 'gemuese', bg: '#FCE7F3', fact: 'Die Süßkartoffel schmeckt mild-süß, ist aber eindeutig ein Gemüse.' },
+        { id: 'blumenkohl', article: 'der', name: 'Blumenkohl', plural: 'die Blumenkohle', emoji: '🥦', type: 'gemuese', bg: '#F3F4F6', fact: 'Der Blumenkohl ist weiß und gehört zur Kohlfamilie.' },
+        { id: 'kohl', article: 'der', name: 'Kohl', plural: 'die Kohle', emoji: '🥬', type: 'gemuese', bg: '#DCFCE7', fact: 'Kohl ist ein klassisches Wintergemüse mit viel Vitamin C.' },
+        { id: 'spinat', article: 'der', name: 'Spinat', plural: 'die Spinatblätter', emoji: '🥬', type: 'gemuese', bg: '#D1FAE5', fact: 'Spinat ist grünes Blattgemüse und reich an Eisen.' },
+        { id: 'zucchini', article: 'die', name: 'Zucchini', plural: 'die Zucchinis', emoji: '🥒', type: 'gemuese', bg: '#DCFCE7', fact: 'Die Zucchini ist grün und passt gut in Pfannengerichte.' },
+        { id: 'erbse', article: 'die', name: 'Erbse', plural: 'die Erbsen', emoji: '🫛', type: 'gemuese', bg: '#DCFCE7', fact: 'Erbsen sind kleine grüne Kugeln in einer Schote.' },
+        { id: 'bohne', article: 'die', name: 'Bohne', plural: 'die Bohnen', emoji: '🫘', type: 'gemuese', bg: '#FEE2E2', fact: 'Bohnen sind sehr gesund und enthalten viel Eiweiß.' },
+        { id: 'lauch', article: 'der', name: 'Lauch', plural: 'die Lauche', emoji: '🥬', type: 'gemuese', bg: '#ECFCCB', fact: 'Lauch (Porree) ist ein mildes Gemüse für Suppen.' },
+        { id: 'sellerie', article: 'der', name: 'Sellerie', plural: 'die Selleries', emoji: '🥬', type: 'gemuese', bg: '#ECFCCB', fact: 'Sellerie gibt Suppen und Brühen ein kräftiges Aroma.' },
+        { id: 'radieschen', article: 'das', name: 'Radieschen', plural: 'die Radieschen', emoji: '🥕', type: 'gemuese', bg: '#FFE4E6', fact: 'Das Radieschen ist klein, rot und schmeckt leicht scharf.' },
+        { id: 'rotebete', article: 'die', name: 'Rote Bete', plural: 'die Roten Beten', emoji: '🧅', type: 'gemuese', bg: '#FCE7F3', fact: 'Die Rote Bete färbt alles tiefrot und ist sehr gesund.' },
+        { id: 'spargel', article: 'der', name: 'Spargel', plural: 'die Spargel', emoji: '🥒', type: 'gemuese', bg: '#ECFCCB', fact: 'Spargel ist im Frühling in Deutschland besonders beliebt.' },
+        { id: 'fenchel', article: 'der', name: 'Fenchel', plural: 'die Fenchel', emoji: '🥬', type: 'gemuese', bg: '#DCFCE7', fact: 'Fenchel schmeckt leicht nach Anis und ist gut für den Magen.' },
+        { id: 'ingwer', article: 'der', name: 'Ingwer', plural: 'die Ingwerknollen', emoji: '🫚', type: 'gemuese', bg: '#FEF3C7', fact: 'Ingwer ist eine scharfe Knolle, beliebt in Tee und Currys.' }
       ];
+
+      const EN_VOCAB_ITEMS = [{"unit": "School Life", "word": "obey the rules", "tr": "kurallara uymak"}, {"unit": "School Life", "word": "bookworm", "tr": "kitap kurdu"}, {"unit": "School Life", "word": "facility", "tr": "imkân / tesis"}, {"unit": "School Life", "word": "pass the test", "tr": "sınavı geçmek"}, {"unit": "School Life", "word": "behave fairly", "tr": "adil davranmak"}, {"unit": "School Life", "word": "assignment", "tr": "ödev / görev"}, {"unit": "School Life", "word": "schedule", "tr": "ders programı"}, {"unit": "School Life", "word": "attendance", "tr": "devamlılık"}, {"unit": "School Life", "word": "library", "tr": "kütüphane"}, {"unit": "School Life", "word": "uniform", "tr": "üniforma"}, {"unit": "School Life", "word": "principal", "tr": "okul müdürü"}, {"unit": "School Life", "word": "scholarship", "tr": "burs"}, {"unit": "School Life", "word": "experiment", "tr": "deney"}, {"unit": "School Life", "word": "biology", "tr": "biyoloji"}, {"unit": "School Life", "word": "chemistry", "tr": "kimya"}, {"unit": "School Life", "word": "literature", "tr": "edebiyat"}, {"unit": "School Life", "word": "geography", "tr": "coğrafya"}, {"unit": "School Life", "word": "notice board", "tr": "ilan panosu"}, {"unit": "School Life", "word": "absent", "tr": "devamsız / yok"}, {"unit": "School Life", "word": "study", "tr": "ders çalışmak"}, {"unit": "Plans", "word": "arrangement", "tr": "düzenleme / plan"}, {"unit": "Plans", "word": "leisure", "tr": "boş zaman"}, {"unit": "Plans", "word": "appointment", "tr": "randevu"}, {"unit": "Plans", "word": "calendar", "tr": "takvim"}, {"unit": "Plans", "word": "intention", "tr": "niyet"}, {"unit": "Plans", "word": "achieve", "tr": "başarmak"}, {"unit": "Plans", "word": "opportunity", "tr": "fırsat"}, {"unit": "Plans", "word": "decision", "tr": "karar"}, {"unit": "Plans", "word": "prepare", "tr": "hazırlanmak"}, {"unit": "Plans", "word": "celebration", "tr": "kutlama"}, {"unit": "Plans", "word": "invitation", "tr": "davetiye"}, {"unit": "Plans", "word": "concert", "tr": "konser"}, {"unit": "Plans", "word": "competition", "tr": "yarışma"}, {"unit": "Plans", "word": "career", "tr": "kariyer"}, {"unit": "Plans", "word": "graduate", "tr": "mezun olmak"}, {"unit": "Legendary Figures", "word": "brave", "tr": "cesur"}, {"unit": "Legendary Figures", "word": "courage", "tr": "cesaret"}, {"unit": "Legendary Figures", "word": "honest", "tr": "dürüst"}, {"unit": "Legendary Figures", "word": "patient", "tr": "sabırlı"}, {"unit": "Legendary Figures", "word": "victory", "tr": "zafer"}, {"unit": "Legendary Figures", "word": "leader", "tr": "lider"}, {"unit": "Legendary Figures", "word": "discover", "tr": "keşfetmek"}, {"unit": "Legendary Figures", "word": "invent", "tr": "icat etmek"}, {"unit": "Legendary Figures", "word": "scientist", "tr": "bilim insanı"}, {"unit": "Legendary Figures", "word": "empire", "tr": "imparatorluk"}, {"unit": "Legendary Figures", "word": "battle", "tr": "savaş / muharebe"}, {"unit": "Legendary Figures", "word": "freedom", "tr": "özgürlük"}, {"unit": "Legendary Figures", "word": "statue", "tr": "heykel"}, {"unit": "Legendary Figures", "word": "monument", "tr": "anıt"}, {"unit": "Legendary Figures", "word": "history", "tr": "tarih"}, {"unit": "Traditions", "word": "tradition", "tr": "gelenek"}, {"unit": "Traditions", "word": "custom", "tr": "görenek"}, {"unit": "Traditions", "word": "wedding", "tr": "düğün"}, {"unit": "Traditions", "word": "hospitality", "tr": "misafirperverlik"}, {"unit": "Traditions", "word": "generation", "tr": "nesil / kuşak"}, {"unit": "Traditions", "word": "heritage", "tr": "kültürel miras"}, {"unit": "Traditions", "word": "folk dance", "tr": "halk oyunu"}, {"unit": "Traditions", "word": "carpet", "tr": "halı"}, {"unit": "Traditions", "word": "respect", "tr": "saygı duymak"}, {"unit": "Traditions", "word": "relative", "tr": "akraba"}, {"unit": "Traditions", "word": "elderly", "tr": "yaşlı"}, {"unit": "Traditions", "word": "ceremony", "tr": "tören"}, {"unit": "Traditions", "word": "culture", "tr": "kültür"}, {"unit": "Traditions", "word": "ancient", "tr": "antik / çok eski"}, {"unit": "Traditions", "word": "lantern", "tr": "fener"}, {"unit": "Travel", "word": "accommodation", "tr": "konaklama"}, {"unit": "Travel", "word": "luggage", "tr": "bavul / bagaj"}, {"unit": "Travel", "word": "reservation", "tr": "rezervasyon"}, {"unit": "Travel", "word": "departure", "tr": "kalkış"}, {"unit": "Travel", "word": "arrival", "tr": "varış"}, {"unit": "Travel", "word": "passport", "tr": "pasaport"}, {"unit": "Travel", "word": "boarding pass", "tr": "biniş kartı"}, {"unit": "Travel", "word": "destination", "tr": "varış noktası"}, {"unit": "Travel", "word": "delay", "tr": "gecikme"}, {"unit": "Travel", "word": "ticket", "tr": "bilet"}, {"unit": "Travel", "word": "tourist", "tr": "turist"}, {"unit": "Travel", "word": "souvenir", "tr": "hediyelik eşya"}, {"unit": "Travel", "word": "guidebook", "tr": "rehber kitap"}, {"unit": "Travel", "word": "airport", "tr": "havalimanı"}, {"unit": "Travel", "word": "journey", "tr": "yolculuk"}, {"unit": "Helpful Tips", "word": "advice", "tr": "tavsiye"}, {"unit": "Helpful Tips", "word": "permission", "tr": "izin"}, {"unit": "Helpful Tips", "word": "solution", "tr": "çözüm"}, {"unit": "Helpful Tips", "word": "sore throat", "tr": "boğaz ağrısı"}, {"unit": "Helpful Tips", "word": "headache", "tr": "baş ağrısı"}, {"unit": "Helpful Tips", "word": "medicine", "tr": "ilaç"}, {"unit": "Helpful Tips", "word": "healthy", "tr": "sağlıklı"}, {"unit": "Helpful Tips", "word": "exercise", "tr": "egzersiz yapmak"}, {"unit": "Helpful Tips", "word": "avoid", "tr": "kaçınmak"}, {"unit": "Helpful Tips", "word": "protect", "tr": "korumak"}, {"unit": "Helpful Tips", "word": "warning", "tr": "uyarı"}, {"unit": "Helpful Tips", "word": "safety", "tr": "güvenlik"}, {"unit": "Helpful Tips", "word": "emergency", "tr": "acil durum"}, {"unit": "Helpful Tips", "word": "symptom", "tr": "belirti"}, {"unit": "Helpful Tips", "word": "recover", "tr": "iyileşmek"}, {"unit": "Food & Festivals", "word": "recipe", "tr": "yemek tarifi"}, {"unit": "Food & Festivals", "word": "ingredient", "tr": "malzeme"}, {"unit": "Food & Festivals", "word": "delicious", "tr": "lezzetli"}, {"unit": "Food & Festivals", "word": "spicy", "tr": "baharatlı / acı"}, {"unit": "Food & Festivals", "word": "bitter", "tr": "acı / buruk"}, {"unit": "Food & Festivals", "word": "dessert", "tr": "tatlı"}, {"unit": "Food & Festivals", "word": "feast", "tr": "ziyafet"}, {"unit": "Food & Festivals", "word": "parade", "tr": "geçit töreni"}, {"unit": "Food & Festivals", "word": "fireworks", "tr": "havai fişek"}, {"unit": "Food & Festivals", "word": "costume", "tr": "kostüm"}, {"unit": "Food & Festivals", "word": "decorate", "tr": "süslemek"}, {"unit": "Food & Festivals", "word": "flavor", "tr": "lezzet / tat"}, {"unit": "Food & Festivals", "word": "bake", "tr": "fırında pişirmek"}, {"unit": "Food & Festivals", "word": "boil", "tr": "kaynatmak"}, {"unit": "Food & Festivals", "word": "serve", "tr": "servis etmek"}, {"unit": "Digital Era", "word": "cyberbullying", "tr": "siber zorbalık"}, {"unit": "Digital Era", "word": "privacy", "tr": "gizlilik"}, {"unit": "Digital Era", "word": "password", "tr": "şifre"}, {"unit": "Digital Era", "word": "application", "tr": "uygulama"}, {"unit": "Digital Era", "word": "download", "tr": "indirmek"}, {"unit": "Digital Era", "word": "upload", "tr": "yüklemek"}, {"unit": "Digital Era", "word": "device", "tr": "cihaz"}, {"unit": "Digital Era", "word": "network", "tr": "ağ"}, {"unit": "Digital Era", "word": "virus", "tr": "virüs"}, {"unit": "Digital Era", "word": "update", "tr": "güncellemek"}, {"unit": "Digital Era", "word": "screen", "tr": "ekran"}, {"unit": "Digital Era", "word": "battery", "tr": "pil / batarya"}, {"unit": "Digital Era", "word": "browser", "tr": "tarayıcı"}, {"unit": "Digital Era", "word": "message", "tr": "mesaj"}, {"unit": "Digital Era", "word": "account", "tr": "hesap"}, {"unit": "Modern Heroes", "word": "volunteer", "tr": "gönüllü"}, {"unit": "Modern Heroes", "word": "environment", "tr": "çevre"}, {"unit": "Modern Heroes", "word": "recycle", "tr": "geri dönüştürmek"}, {"unit": "Modern Heroes", "word": "pollution", "tr": "kirlilik"}, {"unit": "Modern Heroes", "word": "donate", "tr": "bağış yapmak"}, {"unit": "Modern Heroes", "word": "charity", "tr": "hayır kurumu"}, {"unit": "Modern Heroes", "word": "support", "tr": "desteklemek"}, {"unit": "Modern Heroes", "word": "rescue", "tr": "kurtarmak"}, {"unit": "Modern Heroes", "word": "earthquake", "tr": "deprem"}, {"unit": "Modern Heroes", "word": "community", "tr": "topluluk"}, {"unit": "Modern Heroes", "word": "wildlife", "tr": "yaban hayatı"}, {"unit": "Modern Heroes", "word": "climate", "tr": "iklim"}, {"unit": "Modern Heroes", "word": "energy", "tr": "enerji"}, {"unit": "Modern Heroes", "word": "kindness", "tr": "nezaket"}, {"unit": "Modern Heroes", "word": "responsibility", "tr": "sorumluluk"}, {"unit": "Shopping", "word": "discount", "tr": "indirim"}, {"unit": "Shopping", "word": "receipt", "tr": "fiş / makbuz"}, {"unit": "Shopping", "word": "refund", "tr": "para iadesi"}, {"unit": "Shopping", "word": "customer", "tr": "müşteri"}, {"unit": "Shopping", "word": "cashier", "tr": "kasiyer"}, {"unit": "Shopping", "word": "bargain", "tr": "pazarlık / kelepir"}, {"unit": "Shopping", "word": "expensive", "tr": "pahalı"}, {"unit": "Shopping", "word": "affordable", "tr": "uygun fiyatlı"}, {"unit": "Shopping", "word": "quality", "tr": "kalite"}, {"unit": "Shopping", "word": "exchange", "tr": "değiştirmek"}];
+      const SHOULD_MUST_QUESTIONS = [{"unit": "School Life", "text": "Students ___ obey the school rules.", "answer": "must", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Okul kuralları kesin zorunluluktur: must."}, {"unit": "School Life", "text": "You ___ cheat during an exam.", "answer": "mustn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Sınavda kopya çekmek kesinlikle yasaktır: mustn’t."}, {"unit": "School Life", "text": "You ___ bring your library card to borrow books.", "answer": "must", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Ödünç kitap almak için şarttır: must."}, {"unit": "School Life", "text": "Students ___ use phones loudly in the library.", "answer": "mustn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Kütüphane kuralı gereği yasaktır: mustn’t."}, {"unit": "School Life", "text": "If you want high grades, you ___ study every day.", "answer": "should", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Başarılı olmak için tavsiye: should."}, {"unit": "School Life", "text": "You ___ be late for the first lesson.", "answer": "shouldn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Olumsuz tavsiye: shouldn’t."}, {"unit": "School Life", "text": "Students ___ wear a uniform in this school.", "answer": "must", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Üniforma kuralı zorunluluktur: must."}, {"unit": "School Life", "text": "You ___ run in the school corridors.", "answer": "mustn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Koridorda koşmak güvenlik açısından yasaktır: mustn’t."}, {"unit": "School Life", "text": "You ___ ask the teacher when you don't understand.", "answer": "should", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Anlamadığında sormak iyi bir öneridir: should."}, {"unit": "School Life", "text": "We ___ damage the classroom desks.", "answer": "mustn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Okul eşyalarına zarar vermek yasaktır: mustn’t."}, {"unit": "Helpful Tips", "text": "You have a sore throat. You ___ drink warm tea.", "answer": "should", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Boğaz ağrısı için tavsiye: should."}, {"unit": "Helpful Tips", "text": "It is late at night. You ___ drink strong coffee.", "answer": "shouldn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Gece kahve içmemek için öneri: shouldn’t."}, {"unit": "Helpful Tips", "text": "You look exhausted. You ___ stay up late tonight.", "answer": "shouldn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Yorgun birine olumsuz tavsiye: shouldn’t."}, {"unit": "Helpful Tips", "text": "You have a toothache. You ___ see a dentist.", "answer": "should", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Dişçiye gitmek doğru tavsiyedir: should."}, {"unit": "Helpful Tips", "text": "We ___ eat too much fast food every day.", "answer": "shouldn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Sağlık için olumsuz öneri: shouldn’t."}, {"unit": "Helpful Tips", "text": "You ___ drink enough water during summer.", "answer": "should", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Bol su içmek sağlık önerisidir: should."}, {"unit": "Helpful Tips", "text": "You ___ touch hot pans without gloves.", "answer": "mustn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Tehlikeli bir durumdan kaçınmak için: mustn’t."}, {"unit": "Helpful Tips", "text": "If you feel dizzy, you ___ sit down and rest.", "answer": "should", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Başın dönüyorsa dinlenmek iyi bir öneridir: should."}, {"unit": "Helpful Tips", "text": "Children ___ play with matches or fire.", "answer": "mustn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Ateşle oynamak kesinlikle yasaktır: mustn’t."}, {"unit": "Helpful Tips", "text": "You ___ wear sunscreen on sunny beach days.", "answer": "should", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Güneş kremi sürmek tavsiye edilir: should."}, {"unit": "Travel", "text": "You ___ show your passport at international gates.", "answer": "must", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Uluslararası kapıda pasaport zorunludur: must."}, {"unit": "Travel", "text": "The traffic light is red. Drivers ___ stop.", "answer": "must", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Kırmızı ışıkta durmak yasal zorunluluktur: must."}, {"unit": "Travel", "text": "Passengers ___ fasten their seat belts during takeoff.", "answer": "must", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Kemer bağlamak güvenlik zorunluluğudur: must."}, {"unit": "Travel", "text": "You ___ smoke on an airplane.", "answer": "mustn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Uçakta sigara içmek kesinlikle yasaktır: mustn’t."}, {"unit": "Travel", "text": "You ___ arrive at the airport two hours early.", "answer": "should", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Erken gitmek iyi bir seyahat tavsiyesidir: should."}, {"unit": "Travel", "text": "Tourists ___ pack too many heavy clothes.", "answer": "shouldn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Ağır valiz yapmamak için öneri: shouldn’t."}, {"unit": "Travel", "text": "You ___ have a valid ticket to board the train.", "answer": "must", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Biletsiz trene binilemez: must."}, {"unit": "Travel", "text": "Drivers ___ text on their phones while driving.", "answer": "mustn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Araç sürerken mesaj yazmak yasaktır: mustn’t."}, {"unit": "Travel", "text": "You ___ check the weather before your trip.", "answer": "should", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Hava durumuna bakmak tavsiye edilir: should."}, {"unit": "Travel", "text": "You ___ leave your luggage unattended at the station.", "answer": "mustn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Bagajı gözetimsiz bırakmak yasaktır: mustn’t."}, {"unit": "Digital Era", "text": "You ___ share your password with strangers.", "answer": "mustn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Şifre paylaşmak güvenlik açısından yasaktır: mustn’t."}, {"unit": "Digital Era", "text": "You ___ update your antivirus software regularly.", "answer": "should", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Güvenlik için öneri: should."}, {"unit": "Digital Era", "text": "We ___ believe every message we see online.", "answer": "shouldn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Her mesaja inanmamak gerekir: shouldn’t."}, {"unit": "Digital Era", "text": "You ___ respect other people's privacy online.", "answer": "must", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Gizliliğe saygı duymak zorunluluktur: must."}, {"unit": "Digital Era", "text": "You ___ post rude comments on social media.", "answer": "shouldn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Kaba yorum yapmamak önerilir: shouldn’t."}, {"unit": "Digital Era", "text": "You ___ download files from unknown websites.", "answer": "mustn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Virüs riski nedeniyle kesin uyarı: mustn’t."}, {"unit": "Digital Era", "text": "You ___ back up your important school files.", "answer": "should", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Dosya yedeklemek iyi bir tavsiyedir: should."}, {"unit": "Digital Era", "text": "Users ___ spend ten hours a day on screens.", "answer": "shouldn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Aşırı ekran süresi için olumsuz öneri: shouldn’t."}, {"unit": "Digital Era", "text": "You ___ accept the terms before creating an account.", "answer": "must", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Hesap açarken şartları kabul etmek şarttır: must."}, {"unit": "Digital Era", "text": "You ___ use a strong password with letters and numbers.", "answer": "should", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Güçlü şifre kullanmak tavsiye edilir: should."}, {"unit": "Shopping & Life", "text": "You ___ compare prices before buying expensive items.", "answer": "should", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Fiyat karşılaştırmak akıllı alışveriş önerisidir: should."}, {"unit": "Shopping & Life", "text": "Customers ___ pay before leaving the store.", "answer": "must", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Ödeme yapmadan çıkmak yasaktır: must."}, {"unit": "Shopping & Life", "text": "You ___ keep the receipt if you want a refund.", "answer": "must", "options": ["must", "should", "mustn't", "shouldn't"], "note": "İade için fiş saklamak şarttır: must."}, {"unit": "Shopping & Life", "text": "You ___ waste money on things you don't need.", "answer": "shouldn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Gereksiz harcama yapmamak önerilir: shouldn’t."}, {"unit": "Shopping & Life", "text": "We ___ recycle plastic bottles and paper.", "answer": "should", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Çevre için olumlu tavsiye: should."}, {"unit": "Shopping & Life", "text": "People ___ throw litter into the sea.", "answer": "mustn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Denize çöp atmak yasaktır: mustn’t."}, {"unit": "Shopping & Life", "text": "You ___ enter the museum without a ticket.", "answer": "mustn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Biletsiz giriş yasaktır: mustn’t."}, {"unit": "Shopping & Life", "text": "Visitors ___ touch the ancient paintings.", "answer": "mustn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Müzede tablolara dokunmak yasaktır: mustn’t."}, {"unit": "Shopping & Life", "text": "You ___ be polite to cashiers and staff.", "answer": "should", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Nazik olmak güzel bir davranıştır: should."}, {"unit": "Shopping & Life", "text": "In an emergency, you ___ call 112 immediately.", "answer": "must", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Acil durumda 112 aranmalıdır: must."}, {"unit": "School Life", "text": "You ___ finish your homework before playing games.", "answer": "should", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Önce ödev bitirmek iyi bir alışkanlıktır: should."}, {"unit": "School Life", "text": "Students ___ leave the exam hall without permission.", "answer": "mustn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "İzinsiz sınav salonundan çıkmak yasaktır: mustn’t."}, {"unit": "School Life", "text": "You ___ wear lab goggles during chemistry experiments.", "answer": "must", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Deneyde koruyucu gözlük güvenlik şartıdır: must."}, {"unit": "School Life", "text": "You ___ listen carefully when the teacher explains.", "answer": "should", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Dersi dikkatli dinlemek tavsiye edilir: should."}, {"unit": "School Life", "text": "We ___ forget to bring our ID cards to the exam.", "answer": "mustn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Sınavda kimlik unutulmamalıdır: mustn’t."}, {"unit": "School Life", "text": "You ___ join a school club to make new friends.", "answer": "should", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Arkadaş edinmek için öneri: should."}, {"unit": "School Life", "text": "Students ___ bully their classmates at school.", "answer": "mustn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Zorbalık kesinlikle yasaktır: mustn’t."}, {"unit": "School Life", "text": "You ___ keep your locker clean and organized.", "answer": "should", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Dolabı düzenli tutmak güzel bir öneridir: should."}, {"unit": "School Life", "text": "Everyone ___ turn off their phones in the auditorium.", "answer": "must", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Konferans salonu kuralı zorunluluktur: must."}, {"unit": "School Life", "text": "You ___ copy essays from the internet.", "answer": "shouldn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Ödevi kopyalamamak gerekir: shouldn’t."}, {"unit": "Helpful Tips", "text": "You have a fever. You ___ stay in bed and rest.", "answer": "should", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Ateşin varken dinlenmek önerilir: should."}, {"unit": "Helpful Tips", "text": "You ___ skip breakfast before a busy school day.", "answer": "shouldn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Kahvaltıyı atlamamak önerilir: shouldn’t."}, {"unit": "Helpful Tips", "text": "People ___ take medicine without a doctor's advice.", "answer": "mustn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Doktor önerisi olmadan ilaç içmek tehlikelidir: mustn’t."}, {"unit": "Helpful Tips", "text": "You ___ stretch before doing heavy exercise.", "answer": "should", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Spor öncesi ısınmak tavsiye edilir: should."}, {"unit": "Helpful Tips", "text": "You ___ wash your hands before every meal.", "answer": "should", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Hijyen için olumlu tavsiye: should."}, {"unit": "Helpful Tips", "text": "You ___ stare at your phone in the dark before sleeping.", "answer": "shouldn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Uyku kalitesi için olumsuz öneri: shouldn’t."}, {"unit": "Helpful Tips", "text": "Drivers ___ drink alcohol before driving.", "answer": "mustn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Alkollü araç kullanmak kesinlikle yasaktır: mustn’t."}, {"unit": "Helpful Tips", "text": "You ___ carry an umbrella because it looks cloudy.", "answer": "should", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Yağmur ihtimaline karşı tavsiye: should."}, {"unit": "Helpful Tips", "text": "You ___ panic during an earthquake drill.", "answer": "shouldn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Panik yapmamak gerekir: shouldn’t."}, {"unit": "Helpful Tips", "text": "Workers ___ wear helmets on the construction site.", "answer": "must", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Şantiyede baret zorunluluktur: must."}, {"unit": "Travel", "text": "You ___ book your hotel early during summer holidays.", "answer": "should", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Erken rezervasyon iyi bir öneridir: should."}, {"unit": "Travel", "text": "Passengers ___ carry dangerous liquids onto the plane.", "answer": "mustn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Uçağa tehlikeli sıvı almak yasaktır: mustn’t."}, {"unit": "Travel", "text": "You ___ keep a copy of your passport when traveling abroad.", "answer": "should", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Yurt dışında pasaport yedeği tavsiye edilir: should."}, {"unit": "Travel", "text": "Travelers ___ respect the local customs and traditions.", "answer": "should", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Yerel kültüre saygı önerilir: should."}, {"unit": "Travel", "text": "You ___ lose your boarding pass at the airport.", "answer": "mustn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Biniş kartı kaybedilmemelidir: mustn’t."}, {"unit": "Travel", "text": "Everyone ___ pass through security screening before flying.", "answer": "must", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Güvenlik kontrolünden geçmek zorunludur: must."}, {"unit": "Travel", "text": "You ___ try the local food when visiting a new city.", "answer": "should", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Yeni yemekler denemek güzel bir öneridir: should."}, {"unit": "Travel", "text": "You ___ cross the street when the pedestrian light is red.", "answer": "mustn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Kırmızı ışıkta geçmek tehlikeli ve yasaktır: mustn’t."}, {"unit": "Travel", "text": "You ___ learn a few basic words before visiting another country.", "answer": "should", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Temel kelimeler öğrenmek faydalı bir öneridir: should."}, {"unit": "Travel", "text": "Cyclists ___ wear reflective vests when riding at night.", "answer": "should", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Gece görünür olmak için tavsiye: should."}, {"unit": "Digital Era", "text": "You ___ click on suspicious links in unknown emails.", "answer": "mustn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Şüpheli linklere tıklamak tehlikelidir: mustn’t."}, {"unit": "Digital Era", "text": "You ___ enable two-factor authentication for safety.", "answer": "should", "options": ["must", "should", "mustn't", "shouldn't"], "note": "İki adımlı doğrulama önerilir: should."}, {"unit": "Digital Era", "text": "Users ___ spread false news on social media.", "answer": "shouldn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Yalan haber yaymamak gerekir: shouldn’t."}, {"unit": "Digital Era", "text": "You ___ log out from public computers after using them.", "answer": "must", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Ortak bilgisayardan çıkış yapmak şarttır: must."}, {"unit": "Digital Era", "text": "You ___ ask permission before posting someone else's photo.", "answer": "should", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Başkasının fotoğrafını izinle paylaşmak önerilir: should."}, {"unit": "Digital Era", "text": "You ___ overcharge your phone battery every single night.", "answer": "shouldn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Pil sağlığı için olumsuz öneri: shouldn’t."}, {"unit": "Digital Era", "text": "Companies ___ protect their users' personal data by law.", "answer": "must", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Kişisel veri koruması yasal zorunluluktur: must."}, {"unit": "Digital Era", "text": "You ___ use different passwords for important accounts.", "answer": "should", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Farklı şifreler kullanmak önerilir: should."}, {"unit": "Digital Era", "text": "You ___ ignore cyberbullying if a friend asks for help.", "answer": "shouldn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Siber zorbalığa sessiz kalınmamalıdır: shouldn’t."}, {"unit": "Digital Era", "text": "Students ___ use AI to lie or cheat on official exams.", "answer": "mustn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Sınavda hile yapmak kesinlikle yasaktır: mustn’t."}, {"unit": "Environment & Life", "text": "We ___ turn off the lights when leaving a room.", "answer": "should", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Enerji tasarrufu için tavsiye: should."}, {"unit": "Environment & Life", "text": "People ___ hunt endangered wild animals.", "answer": "mustn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Nesli tükenen hayvanları avlamak yasaktır: mustn’t."}, {"unit": "Environment & Life", "text": "You ___ bring a reusable bag when going shopping.", "answer": "should", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Bez çanta kullanmak önerilir: should."}, {"unit": "Environment & Life", "text": "We ___ waste clean drinking water.", "answer": "shouldn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Suyu boşa harcamamak gerekir: shouldn’t."}, {"unit": "Environment & Life", "text": "Citizens ___ pay their taxes on time.", "answer": "must", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Vergi ödemek yasal zorunluluktur: must."}, {"unit": "Environment & Life", "text": "You ___ return library books before the due date.", "answer": "must", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Kitabı süresinde iade etmek şarttır: must."}, {"unit": "Environment & Life", "text": "You ___ apologize when you hurt someone's feelings.", "answer": "should", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Özür dilemek güzel bir davranıştır: should."}, {"unit": "Environment & Life", "text": "Drivers ___ park in front of emergency exits.", "answer": "mustn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Acil çıkış önüne park etmek yasaktır: mustn’t."}, {"unit": "Environment & Life", "text": "You ___ save a small part of your pocket money.", "answer": "should", "options": ["must", "should", "mustn't", "shouldn't"], "note": "Birikim yapmak tavsiye edilir: should."}, {"unit": "Environment & Life", "text": "You ___ judge people by their appearance.", "answer": "shouldn't", "options": ["must", "should", "mustn't", "shouldn't"], "note": "İnsanları dış görünüşüne göre yargılamamalıyız: shouldn’t."}];
+      const PUZZLE_WORDS = [{"unit": "School Life", "word": "BOOKWORM", "tr": "kitap kurdu"}, {"unit": "School Life", "word": "FACILITY", "tr": "imkân / tesis"}, {"unit": "School Life", "word": "ASSIGNMENT", "tr": "ödev / görev"}, {"unit": "School Life", "word": "SCHEDULE", "tr": "ders programı"}, {"unit": "School Life", "word": "ATTENDANCE", "tr": "devamlılık"}, {"unit": "School Life", "word": "LIBRARY", "tr": "kütüphane"}, {"unit": "School Life", "word": "UNIFORM", "tr": "üniforma"}, {"unit": "School Life", "word": "PRINCIPAL", "tr": "okul müdürü"}, {"unit": "School Life", "word": "EXPERIMENT", "tr": "deney"}, {"unit": "School Life", "word": "BIOLOGY", "tr": "biyoloji"}, {"unit": "School Life", "word": "CHEMISTRY", "tr": "kimya"}, {"unit": "School Life", "word": "LITERATURE", "tr": "edebiyat"}, {"unit": "School Life", "word": "GEOGRAPHY", "tr": "coğrafya"}, {"unit": "School Life", "word": "ABSENT", "tr": "devamsız / yok"}, {"unit": "School Life", "word": "STUDY", "tr": "ders çalışmak"}, {"unit": "Plans", "word": "LEISURE", "tr": "boş zaman"}, {"unit": "Plans", "word": "CALENDAR", "tr": "takvim"}, {"unit": "Plans", "word": "INTENTION", "tr": "niyet"}, {"unit": "Plans", "word": "ACHIEVE", "tr": "başarmak"}, {"unit": "Plans", "word": "DECISION", "tr": "karar"}, {"unit": "Plans", "word": "PREPARE", "tr": "hazırlanmak"}, {"unit": "Plans", "word": "INVITATION", "tr": "davetiye"}, {"unit": "Plans", "word": "CONCERT", "tr": "konser"}, {"unit": "Plans", "word": "CAREER", "tr": "kariyer"}, {"unit": "Plans", "word": "GRADUATE", "tr": "mezun olmak"}, {"unit": "Legendary Figures", "word": "BRAVE", "tr": "cesur"}, {"unit": "Legendary Figures", "word": "COURAGE", "tr": "cesaret"}, {"unit": "Legendary Figures", "word": "HONEST", "tr": "dürüst"}, {"unit": "Legendary Figures", "word": "PATIENT", "tr": "sabırlı"}, {"unit": "Legendary Figures", "word": "VICTORY", "tr": "zafer"}, {"unit": "Legendary Figures", "word": "LEADER", "tr": "lider"}, {"unit": "Legendary Figures", "word": "DISCOVER", "tr": "keşfetmek"}, {"unit": "Legendary Figures", "word": "INVENT", "tr": "icat etmek"}, {"unit": "Legendary Figures", "word": "SCIENTIST", "tr": "bilim insanı"}, {"unit": "Legendary Figures", "word": "EMPIRE", "tr": "imparatorluk"}, {"unit": "Legendary Figures", "word": "BATTLE", "tr": "savaş / muharebe"}, {"unit": "Legendary Figures", "word": "FREEDOM", "tr": "özgürlük"}, {"unit": "Legendary Figures", "word": "STATUE", "tr": "heykel"}, {"unit": "Legendary Figures", "word": "MONUMENT", "tr": "anıt"}, {"unit": "Legendary Figures", "word": "HISTORY", "tr": "tarih"}, {"unit": "Traditions", "word": "TRADITION", "tr": "gelenek"}, {"unit": "Traditions", "word": "CUSTOM", "tr": "görenek"}, {"unit": "Traditions", "word": "WEDDING", "tr": "düğün"}, {"unit": "Traditions", "word": "GENERATION", "tr": "nesil / kuşak"}, {"unit": "Traditions", "word": "HERITAGE", "tr": "kültürel miras"}, {"unit": "Traditions", "word": "CARPET", "tr": "halı"}, {"unit": "Traditions", "word": "RESPECT", "tr": "saygı duymak"}, {"unit": "Traditions", "word": "RELATIVE", "tr": "akraba"}, {"unit": "Traditions", "word": "ELDERLY", "tr": "yaşlı"}, {"unit": "Traditions", "word": "CEREMONY", "tr": "tören"}, {"unit": "Traditions", "word": "CULTURE", "tr": "kültür"}, {"unit": "Traditions", "word": "ANCIENT", "tr": "antik / çok eski"}, {"unit": "Traditions", "word": "LANTERN", "tr": "fener"}, {"unit": "Travel", "word": "LUGGAGE", "tr": "bavul / bagaj"}, {"unit": "Travel", "word": "DEPARTURE", "tr": "kalkış"}, {"unit": "Travel", "word": "ARRIVAL", "tr": "varış"}, {"unit": "Travel", "word": "PASSPORT", "tr": "pasaport"}, {"unit": "Travel", "word": "DELAY", "tr": "gecikme"}, {"unit": "Travel", "word": "TICKET", "tr": "bilet"}, {"unit": "Travel", "word": "TOURIST", "tr": "turist"}, {"unit": "Travel", "word": "SOUVENIR", "tr": "hediyelik eşya"}, {"unit": "Travel", "word": "GUIDEBOOK", "tr": "rehber kitap"}, {"unit": "Travel", "word": "AIRPORT", "tr": "havalimanı"}, {"unit": "Travel", "word": "JOURNEY", "tr": "yolculuk"}, {"unit": "Helpful Tips", "word": "ADVICE", "tr": "tavsiye"}, {"unit": "Helpful Tips", "word": "PERMISSION", "tr": "izin"}, {"unit": "Helpful Tips", "word": "SOLUTION", "tr": "çözüm"}, {"unit": "Helpful Tips", "word": "HEADACHE", "tr": "baş ağrısı"}, {"unit": "Helpful Tips", "word": "MEDICINE", "tr": "ilaç"}, {"unit": "Helpful Tips", "word": "HEALTHY", "tr": "sağlıklı"}, {"unit": "Helpful Tips", "word": "EXERCISE", "tr": "egzersiz yapmak"}, {"unit": "Helpful Tips", "word": "AVOID", "tr": "kaçınmak"}, {"unit": "Helpful Tips", "word": "PROTECT", "tr": "korumak"}, {"unit": "Helpful Tips", "word": "WARNING", "tr": "uyarı"}, {"unit": "Helpful Tips", "word": "SAFETY", "tr": "güvenlik"}, {"unit": "Helpful Tips", "word": "EMERGENCY", "tr": "acil durum"}, {"unit": "Helpful Tips", "word": "SYMPTOM", "tr": "belirti"}, {"unit": "Helpful Tips", "word": "RECOVER", "tr": "iyileşmek"}, {"unit": "Food & Festivals", "word": "RECIPE", "tr": "yemek tarifi"}, {"unit": "Food & Festivals", "word": "INGREDIENT", "tr": "malzeme"}, {"unit": "Food & Festivals", "word": "DELICIOUS", "tr": "lezzetli"}, {"unit": "Food & Festivals", "word": "SPICY", "tr": "baharatlı / acı"}, {"unit": "Food & Festivals", "word": "BITTER", "tr": "acı / buruk"}, {"unit": "Food & Festivals", "word": "DESSERT", "tr": "tatlı"}, {"unit": "Food & Festivals", "word": "FEAST", "tr": "ziyafet"}, {"unit": "Food & Festivals", "word": "PARADE", "tr": "geçit töreni"}, {"unit": "Food & Festivals", "word": "FIREWORKS", "tr": "havai fişek"}, {"unit": "Food & Festivals", "word": "COSTUME", "tr": "kostüm"}, {"unit": "Food & Festivals", "word": "DECORATE", "tr": "süslemek"}, {"unit": "Food & Festivals", "word": "FLAVOR", "tr": "lezzet / tat"}, {"unit": "Food & Festivals", "word": "BAKE", "tr": "fırında pişirmek"}, {"unit": "Food & Festivals", "word": "BOIL", "tr": "kaynatmak"}, {"unit": "Food & Festivals", "word": "SERVE", "tr": "servis etmek"}, {"unit": "Digital Era", "word": "PRIVACY", "tr": "gizlilik"}, {"unit": "Digital Era", "word": "PASSWORD", "tr": "şifre"}, {"unit": "Digital Era", "word": "DOWNLOAD", "tr": "indirmek"}, {"unit": "Digital Era", "word": "UPLOAD", "tr": "yüklemek"}, {"unit": "Digital Era", "word": "DEVICE", "tr": "cihaz"}, {"unit": "Digital Era", "word": "NETWORK", "tr": "ağ"}, {"unit": "Digital Era", "word": "VIRUS", "tr": "virüs"}, {"unit": "Digital Era", "word": "UPDATE", "tr": "güncellemek"}, {"unit": "Digital Era", "word": "SCREEN", "tr": "ekran"}, {"unit": "Digital Era", "word": "BATTERY", "tr": "pil / batarya"}, {"unit": "Digital Era", "word": "BROWSER", "tr": "tarayıcı"}, {"unit": "Digital Era", "word": "MESSAGE", "tr": "mesaj"}, {"unit": "Digital Era", "word": "ACCOUNT", "tr": "hesap"}, {"unit": "Modern Heroes", "word": "VOLUNTEER", "tr": "gönüllü"}, {"unit": "Modern Heroes", "word": "RECYCLE", "tr": "geri dönüştürmek"}, {"unit": "Modern Heroes", "word": "POLLUTION", "tr": "kirlilik"}, {"unit": "Modern Heroes", "word": "DONATE", "tr": "bağış yapmak"}, {"unit": "Modern Heroes", "word": "CHARITY", "tr": "hayır kurumu"}, {"unit": "Modern Heroes", "word": "SUPPORT", "tr": "desteklemek"}, {"unit": "Modern Heroes", "word": "RESCUE", "tr": "kurtarmak"}, {"unit": "Modern Heroes", "word": "EARTHQUAKE", "tr": "deprem"}, {"unit": "Modern Heroes", "word": "COMMUNITY", "tr": "topluluk"}, {"unit": "Modern Heroes", "word": "WILDLIFE", "tr": "yaban hayatı"}, {"unit": "Modern Heroes", "word": "CLIMATE", "tr": "iklim"}, {"unit": "Modern Heroes", "word": "ENERGY", "tr": "enerji"}, {"unit": "Modern Heroes", "word": "KINDNESS", "tr": "nezaket"}, {"unit": "Shopping", "word": "DISCOUNT", "tr": "indirim"}, {"unit": "Shopping", "word": "RECEIPT", "tr": "fiş / makbuz"}, {"unit": "Shopping", "word": "REFUND", "tr": "para iadesi"}, {"unit": "Shopping", "word": "CUSTOMER", "tr": "müşteri"}, {"unit": "Shopping", "word": "CASHIER", "tr": "kasiyer"}, {"unit": "Shopping", "word": "BARGAIN", "tr": "pazarlık / kelepir"}, {"unit": "Shopping", "word": "EXPENSIVE", "tr": "pahalı"}, {"unit": "Shopping", "word": "AFFORDABLE", "tr": "uygun fiyatlı"}, {"unit": "Shopping", "word": "QUALITY", "tr": "kalite"}, {"unit": "Shopping", "word": "EXCHANGE", "tr": "değiştirmek"}];
 
       const GAME_LABELS = {
         classic: 'Obst oder Gemüse?',
         artikel: 'Artikel-Quiz',
         wort: 'Wort-Quiz',
-        memory: 'Hafıza Oyunu'
+        memory: 'DE Hafıza',
+        should_must: 'Should / Must',
+        en_vocab: 'EN Kelime Quiz',
+        en_memory: 'EN Hafıza',
+        en_puzzle: 'Kelime Bilmece'
       };
 
-      const TOTAL_ROUNDS = 10;
-      const FIREBASE_DB_URL = 'https://almanca-oyunu-default-rtdb.europe-west1.firebasedatabase.app';
-      const STORAGE_NICK = 'og_nickname_v2';
-      const STORAGE_SCORES = 'og_local_scores_v2';
-
       const state = {
-        nick: '',
-        soundOn: true,
-        currentGame: 'classic',
-        deck: [],
-        index: 0,
-        correctCount: 0,
-        points: 0,
-        streak: 0,
-        bestStreak: 0,
-        answered: false,
-        currentItem: null,
-        lbFilter: 'all',
-        // memory state
-        memFlipped: [],
-        memMatched: 0,
-        memMoves: 0,
-        memSeconds: 0,
-        memTimer: null,
-        memLock: false
+        nick: '', lang: 'de', soundOn: true, currentGame: 'classic',
+        enCount: 10, totalRounds: 10,
+        deck: [], index: 0, correctCount: 0, points: 0, streak: 0, bestStreak: 0,
+        answered: false, currentItem: null, lbFilter: 'all', lives: 3, gameOver: false,
+        memFlipped: [], memMatched: 0, memMoves: 0, memSeconds: 0, memTimer: null, memLock: false,
+        adminEntries: [],
+        // puzzle state
+        puzWord: '', puzSlots: [], puzAnswered: false
       };
 
       const screens = {
@@ -1275,31 +826,49 @@
         menu: document.getElementById('screen-menu'),
         quiz: document.getElementById('screen-quiz'),
         memory: document.getElementById('screen-memory'),
+        puzzle: document.getElementById('screen-puzzle'),
         result: document.getElementById('screen-result'),
         lb: document.getElementById('screen-lb'),
+        adminLogin: document.getElementById('screen-admin-login'),
+        admin: document.getElementById('screen-admin'),
         credits: document.getElementById('screen-credits')
       };
 
+      const metaTheme = document.getElementById('meta-theme-color');
+      const brandIcon = document.getElementById('brand-icon');
+      const brandTitle = document.getElementById('brand-title');
       const btnSound = document.getElementById('btn-sound');
       const btnChangeNick = document.getElementById('btn-change-nick');
       const headerNick = document.getElementById('header-nick');
       const menuNick = document.getElementById('menu-nick');
+      const menuSub = document.getElementById('menu-sub');
+      const langDeBtn = document.getElementById('lang-de');
+      const langEnBtn = document.getElementById('lang-en');
+      const gridDe = document.getElementById('grid-de');
+      const wrapEn = document.getElementById('wrap-en');
+
       const nickForm = document.getElementById('nick-form');
       const nickInput = document.getElementById('nick-input');
       const nickError = document.getElementById('nick-error');
 
       const hudProgress = document.getElementById('hud-progress');
       const hudScore = document.getElementById('hud-score');
-      const hudStreak = document.getElementById('hud-streak');
+      const hudLives = document.getElementById('hud-lives');
+      const puzLives = document.getElementById('puz-lives');
       const progressFill = document.getElementById('progress-fill');
       const quizQuestion = document.getElementById('quiz-question');
       const itemCard = document.getElementById('item-card');
+      const deVisualWrap = document.getElementById('de-visual-wrap');
+      const enVisualWrap = document.getElementById('en-visual-wrap');
       const visualStage = document.getElementById('visual-stage');
       const itemEmoji = document.getElementById('item-emoji');
       const itemNameRow = document.getElementById('item-name-row');
       const itemArticle = document.getElementById('item-article');
       const itemName = document.getElementById('item-name');
       const itemPlural = document.getElementById('item-plural');
+      const enUnitBadge = document.getElementById('en-unit-badge');
+      const enPrompt = document.getElementById('en-prompt');
+      const enHint = document.getElementById('en-hint');
       const feedbackBox = document.getElementById('feedback-box');
       const feedbackTitle = document.getElementById('feedback-title');
       const feedbackFact = document.getElementById('feedback-fact');
@@ -1311,6 +880,21 @@
       const memMovesEl = document.getElementById('mem-moves');
       const memPairsEl = document.getElementById('mem-pairs');
       const memTimeEl = document.getElementById('mem-time');
+      const memTitle = document.getElementById('mem-title');
+      const memHint = document.getElementById('mem-hint');
+
+      const puzProgress = document.getElementById('puz-progress');
+      const puzScore = document.getElementById('puz-score');
+      const puzFill = document.getElementById('puz-fill');
+      const puzCard = document.getElementById('puz-card');
+      const puzUnit = document.getElementById('puz-unit');
+      const puzTr = document.getElementById('puz-tr');
+      const puzSlotsEl = document.getElementById('puz-slots');
+      const puzPoolEl = document.getElementById('puz-pool');
+      const puzFeedback = document.getElementById('puz-feedback');
+      const puzFbTitle = document.getElementById('puz-fb-title');
+      const puzFbText = document.getElementById('puz-fb-text');
+      const puzNext = document.getElementById('puz-next');
 
       const resultTrophy = document.getElementById('result-trophy');
       const resultTitle = document.getElementById('result-title');
@@ -1323,6 +907,32 @@
       const lbList = document.getElementById('lb-list');
       const lbStatus = document.getElementById('lb-status');
 
+      const adminLoginForm = document.getElementById('admin-login-form');
+      const adminPassInput = document.getElementById('admin-pass-input');
+      const adminPassError = document.getElementById('admin-pass-error');
+      const adminStatus = document.getElementById('admin-status');
+      const adminList = document.getElementById('admin-list');
+      const adminSearch = document.getElementById('admin-search');
+      const admTotal = document.getElementById('adm-total');
+      const admPlayers = document.getElementById('adm-players');
+      const admTop = document.getElementById('adm-top');
+
+      function setLanguage(lang) {
+        state.lang = lang;
+        const isEn = lang === 'en';
+        document.body.classList.toggle('theme-en', isEn);
+        metaTheme.setAttribute('content', isEn ? '#EFF6FF' : '#FAF7F0');
+        brandIcon.textContent = isEn ? '📘' : '🍎';
+        brandTitle.textContent = isEn ? 'İngilizce' : 'Obst & Gemüse';
+        langDeBtn.className = 'lang-btn' + (!isEn ? ' active-de' : '');
+        langEnBtn.className = 'lang-btn' + (isEn ? ' active-en' : '');
+        gridDe.style.display = isEn ? 'none' : 'grid';
+        wrapEn.style.display = isEn ? 'block' : 'none';
+        menuSub.textContent = isEn
+          ? '250 Soru • 150 Kelime + 100 Should/Must'
+          : 'Bir oyun seç • Sorular ve cevaplar Almanca';
+      }
+
       // Audio
       let audioCtx = null;
       function ensureAudio() {
@@ -1330,54 +940,32 @@
           const AC = window.AudioContext || window.webkitAudioContext;
           if (AC) audioCtx = new AC();
         }
-        if (audioCtx && audioCtx.state === 'suspended') {
-          audioCtx.resume().catch(function () {});
-        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(function () {});
       }
       function playTone(freq, dur, type, delay, vol) {
         if (!state.soundOn || !audioCtx) return;
         try {
           const now = audioCtx.currentTime + (delay || 0);
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = type || 'sine';
-          osc.frequency.setValueAtTime(freq, now);
+          const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+          osc.type = type || 'sine'; osc.frequency.setValueAtTime(freq, now);
           gain.gain.setValueAtTime(0.001, now);
           gain.gain.exponentialRampToValueAtTime(vol || 0.14, now + 0.02);
           gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now);
-          osc.stop(now + dur + 0.02);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now); osc.stop(now + dur + 0.02);
         } catch (e) {}
       }
-      function playCorrect() {
-        ensureAudio();
-        playTone(523.25, 0.13, 'triangle', 0, 0.14);
-        playTone(659.25, 0.15, 'triangle', 0.08, 0.14);
-        playTone(783.99, 0.22, 'triangle', 0.16, 0.16);
-      }
-      function playWrong() {
-        ensureAudio();
-        playTone(250, 0.14, 'sawtooth', 0, 0.08);
-        playTone(195, 0.22, 'sawtooth', 0.11, 0.08);
-      }
-      function playWin() {
-        ensureAudio();
-        playTone(523.25, 0.13, 'triangle', 0, 0.14);
-        playTone(659.25, 0.13, 'triangle', 0.09, 0.14);
-        playTone(783.99, 0.13, 'triangle', 0.18, 0.14);
-        playTone(1046.5, 0.35, 'triangle', 0.27, 0.17);
-      }
+      function playCorrect() { ensureAudio(); playTone(523.25, 0.12, 'triangle', 0, 0.14); playTone(659.25, 0.14, 'triangle', 0.08, 0.14); playTone(783.99, 0.2, 'triangle', 0.16, 0.16); }
+      function playWrong() { ensureAudio(); playTone(250, 0.14, 'sawtooth', 0, 0.08); playTone(195, 0.22, 'sawtooth', 0.11, 0.08); }
+      function playWin() { ensureAudio(); playTone(523.25, 0.12, 'triangle', 0, 0.14); playTone(659.25, 0.12, 'triangle', 0.08, 0.14); playTone(783.99, 0.12, 'triangle', 0.16, 0.14); playTone(1046.5, 0.34, 'triangle', 0.24, 0.17); }
 
-      function speakGerman(text) {
+      function speak(text, langCode) {
         if (!('speechSynthesis' in window)) return;
         try {
           window.speechSynthesis.cancel();
-          const u = new SpeechSynthesisUtterance(text);
-          u.lang = 'de-DE';
-          u.rate = 0.92;
-          const v = window.speechSynthesis.getVoices().find(function (x) { return x.lang && x.lang.toLowerCase().startsWith('de'); });
+          const u = new SpeechSynthesisUtterance(text); u.lang = langCode; u.rate = 0.92;
+          const prefix = langCode.split('-')[0].toLowerCase();
+          const v = window.speechSynthesis.getVoices().find(function (x) { return x.lang && x.lang.toLowerCase().startsWith(prefix); });
           if (v) u.voice = v;
           window.speechSynthesis.speak(u);
         } catch (e) {}
@@ -1385,189 +973,268 @@
 
       function shuffle(arr) {
         const c = arr.slice();
-        for (let i = c.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          const t = c[i]; c[i] = c[j]; c[j] = t;
-        }
+        for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = c[i]; c[i] = c[j]; c[j] = t; }
         return c;
       }
 
-      function stopMemoryTimer() {
-        if (state.memTimer) {
-          clearInterval(state.memTimer);
-          state.memTimer = null;
-        }
+      function formatShortDate(ts) {
+        if (!ts) return '';
+        const d = new Date(ts), now = new Date();
+        const pad = function (n) { return String(n).padStart(2, '0'); };
+        const hm = pad(d.getHours()) + ':' + pad(d.getMinutes());
+        if (d.toDateString() === now.toDateString()) return 'Bugün ' + hm;
+        return d.getDate() + '/' + (d.getMonth() + 1) + ' ' + hm;
       }
 
+      function stopMemoryTimer() { if (state.memTimer) { clearInterval(state.memTimer); state.memTimer = null; } }
       function showScreen(name) {
         if (name !== 'memory') stopMemoryTimer();
-        Object.keys(screens).forEach(function (k) {
-          screens[k].classList.toggle('active', k === name);
-        });
+        Object.keys(screens).forEach(function (k) { screens[k].classList.toggle('active', k === name); });
       }
 
-      // Nickname storage
-      function getSavedNick() {
-        try { return (localStorage.getItem(STORAGE_NICK) || '').trim(); } catch (e) { return ''; }
-      }
+      function getSavedNick() { try { return (localStorage.getItem(STORAGE_NICK) || '').trim(); } catch (e) { return ''; } }
       function setSavedNick(n) {
-        state.nick = n;
-        headerNick.textContent = n;
-        menuNick.textContent = n;
-        btnChangeNick.style.display = 'flex';
+        state.nick = n; headerNick.textContent = n; menuNick.textContent = n; btnChangeNick.style.display = 'flex';
         try { localStorage.setItem(STORAGE_NICK, n); } catch (e) {}
       }
 
-      // Local fallback leaderboard
-      function readLocalScores() {
-        try {
-          const r = localStorage.getItem(STORAGE_SCORES);
-          return r ? JSON.parse(r) : [];
-        } catch (e) { return []; }
-      }
+      function readLocalScores() { try { const r = localStorage.getItem(STORAGE_SCORES); return r ? JSON.parse(r) : []; } catch (e) { return []; } }
       function writeLocalScore(entry) {
-        const list = readLocalScores();
-        list.push(entry);
-        list.sort(function (a, b) { return b.score - a.score; });
-        try { localStorage.setItem(STORAGE_SCORES, JSON.stringify(list.slice(0, 100))); } catch (e) {}
+        const list = readLocalScores(); list.push(entry); sortScores(list);
+        try { localStorage.setItem(STORAGE_SCORES, JSON.stringify(list.slice(0, 120))); } catch (e) {}
+      }
+      function sortScores(list) {
+        return list.sort(function (a, b) { return (b.score - a.score) || ((b.ts || 0) - (a.ts || 0)); });
       }
 
-      // Live 24/7 Firebase Realtime Database score submission
       async function submitScore(game, score, accuracy) {
-        const entry = {
-          name: state.nick || 'Oyuncu',
-          game: game,
-          score: score,
-          accuracy: accuracy,
-          ts: Date.now()
-        };
+        const entry = { name: state.nick || 'Oyuncu', game: game, score: score, accuracy: accuracy, ts: Date.now() };
         writeLocalScore(entry);
         resultSaveNote.textContent = 'Skorun çevrim içi tabloya kaydediliyor...';
         try {
           const res = await fetch(FIREBASE_DB_URL + '/scores.json', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(entry)
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(entry)
           });
-          if (res.ok) {
-            resultSaveNote.textContent = '✅ Skorun herkese açık canlı tabloya eklendi!';
-            return;
-          }
+          if (res.ok) { resultSaveNote.textContent = '✅ Skorun herkese açık canlı tabloya eklendi!'; return; }
         } catch (e) {}
         resultSaveNote.textContent = '📱 Çevrim içi bağlantı kurulamadı; skorun bu cihazda kaydedildi.';
       }
 
-      async function loadLeaderboard(filter) {
-        state.lbFilter = filter || 'all';
-        document.querySelectorAll('#lb-filters .filter-tab').forEach(function (t) {
-          t.classList.toggle('active', t.dataset.filter === state.lbFilter);
-        });
-        lbStatus.textContent = 'Yükleniyor...';
-        lbList.innerHTML = '';
+      const LB_TABS = {
+        de: [
+          { id: 'all', label: 'Genel Toplam' },
+          { id: 'classic', label: 'Obst/Gemüse' },
+          { id: 'artikel', label: 'Artikel' },
+          { id: 'wort', label: 'Wort-Quiz' },
+          { id: 'memory', label: 'DE Hafıza' }
+        ],
+        en: [
+          { id: 'all', label: 'Genel Toplam' },
+          { id: 'should_must', label: 'Should/Must' },
+          { id: 'en_vocab', label: 'Kelime Quiz' },
+          { id: 'en_memory', label: 'EN Hafıza' },
+          { id: 'en_puzzle', label: 'Bilmece' }
+        ]
+      };
+      const DE_GAME_IDS = ['classic', 'artikel', 'wort', 'memory'];
+      const EN_GAME_IDS = ['should_must', 'en_vocab', 'en_memory', 'en_puzzle'];
+      let lbLang = 'de';
 
-        let scores = [];
-        let isShared = false;
+      function renderLbTabs() {
+        const lbLangDe = document.getElementById('lb-lang-de');
+        const lbLangEn = document.getElementById('lb-lang-en');
+        if (lbLangDe && lbLangEn) {
+          lbLangDe.className = 'lang-btn' + (lbLang === 'de' ? ' active-de' : '');
+          lbLangEn.className = 'lang-btn' + (lbLang === 'en' ? ' active-en' : '');
+        }
+        const container = document.getElementById('lb-filters');
+        if (!container) return;
+        container.innerHTML = '';
+        LB_TABS[lbLang].forEach(function (tab) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'filter-tab' + (state.lbFilter === tab.id ? ' active' : '');
+          btn.textContent = tab.label;
+          btn.addEventListener('click', function () { loadLeaderboard(tab.id); });
+          container.appendChild(btn);
+        });
+      }
+
+      async function loadLeaderboard(filter) {
+        if (filter) state.lbFilter = filter;
+        if (DE_GAME_IDS.indexOf(state.lbFilter) >= 0) lbLang = 'de';
+        else if (EN_GAME_IDS.indexOf(state.lbFilter) >= 0) lbLang = 'en';
+        renderLbTabs();
+
+        lbStatus.textContent = 'Yükleniyor...'; lbList.innerHTML = '';
+        let rawScores = [], isShared = false;
         try {
           const res = await fetch(FIREBASE_DB_URL + '/scores.json', { cache: 'no-store' });
           if (res.ok) {
             const data = await res.json();
-            if (data === null) {
-              scores = [];
-              isShared = true;
-            } else if (typeof data === 'object') {
-              scores = Object.values(data).filter(function (item) {
-                return item && typeof item.name === 'string' && typeof item.score === 'number';
-              });
-              if (state.lbFilter !== 'all') {
-                scores = scores.filter(function (s) { return s.game === state.lbFilter; });
-              }
-              scores.sort(function (a, b) {
-                return (b.score - a.score) || ((a.ts || 0) - (b.ts || 0));
-              });
+            if (data === null) { rawScores = []; isShared = true; }
+            else if (typeof data === 'object') {
+              rawScores = Object.values(data).filter(function (i) { return i && typeof i.name === 'string' && typeof i.score === 'number'; });
               isShared = true;
             }
           }
         } catch (e) {}
 
-        if (!isShared) {
-          scores = readLocalScores();
-          if (state.lbFilter !== 'all') {
-            scores = scores.filter(function (s) { return s.game === state.lbFilter; });
+        if (!isShared) rawScores = readLocalScores();
+
+        // Filter to current language games (or specific game tab)
+        const allowedGames = state.lbFilter === 'all'
+          ? (lbLang === 'de' ? DE_GAME_IDS : EN_GAME_IDS)
+          : [state.lbFilter];
+
+        const filtered = rawScores.filter(function (s) {
+          return allowedGames.indexOf(s.game) >= 0;
+        });
+
+        // Aggregate cumulatively by player nickname (case-insensitive)
+        const map = {};
+        filtered.forEach(function (s) {
+          const key = s.name.trim().toLowerCase();
+          if (!map[key]) {
+            map[key] = { name: s.name.trim(), score: 0, plays: 0, ts: 0 };
           }
-          scores.sort(function (a, b) { return b.score - a.score; });
-        }
+          map[key].score += Number(s.score) || 0;
+          map[key].plays += 1;
+          if ((s.ts || 0) > map[key].ts) {
+            map[key].ts = s.ts || 0;
+            map[key].name = s.name.trim();
+          }
+        });
 
-        lbStatus.textContent = isShared
-          ? '🌍 Canlı & Herkese Açık Skor Tablosu (' + scores.length + ' kayıt)'
-          : '📱 Yerel Skor Tablosu (' + scores.length + ' kayıt)';
+        const scores = Object.values(map);
+        sortScores(scores);
 
-        if (scores.length === 0) {
-          const empty = document.createElement('div');
-          empty.className = 'empty-msg';
-          empty.textContent = 'Henüz skor yok. İlk oynayan sen ol!';
-          lbList.appendChild(empty);
-          return;
-        }
+        const scopeLabel = state.lbFilter === 'all'
+          ? (lbLang === 'de' ? 'Almanca Genel Toplam' : 'İngilizce Genel Toplam')
+          : (GAME_LABELS[state.lbFilter] || state.lbFilter);
 
-        scores.slice(0, 50).forEach(function (s, idx) {
+        lbStatus.textContent = (isShared ? '🌍 Canlı • ' : '📱 Yerel • ') +
+          scopeLabel + ' (' + scores.length + ' oyuncu • Puanlar toplanır)';
+
+        if (scores.length === 0) { lbList.innerHTML = '<div class="empty-msg">Bu bölümde henüz skor yok. İlk oynayan sen ol!</div>'; return; }
+
+        scores.slice(0, 80).forEach(function (s, idx) {
           const rank = idx + 1;
           const row = document.createElement('div');
-          row.className = 'lb-row' +
-            (rank <= 3 ? ' rank-' + rank : '') +
-            (s.name === state.nick ? ' me' : '');
-
-          const left = document.createElement('div');
-          left.className = 'lb-left';
-
-          const rEl = document.createElement('div');
-          rEl.className = 'lb-rank';
+          row.className = 'lb-row' + (rank <= 3 ? ' rank-' + rank : '') + (s.name.toLowerCase() === (state.nick || '').toLowerCase() ? ' me' : '');
+          const left = document.createElement('div'); left.className = 'lb-left';
+          const rEl = document.createElement('div'); rEl.className = 'lb-rank';
           rEl.textContent = rank === 1 ? '🥇' : (rank === 2 ? '🥈' : (rank === 3 ? '🥉' : String(rank)));
-
-          const meta = document.createElement('div');
-          meta.className = 'lb-meta';
-
-          const nameEl = document.createElement('div');
-          nameEl.className = 'lb-name';
-          nameEl.textContent = s.name;
-
-          const gameEl = document.createElement('div');
-          gameEl.className = 'lb-game';
-          gameEl.textContent = (GAME_LABELS[s.game] || s.game) + (typeof s.accuracy === 'number' ? ' • %' + s.accuracy : '');
-
-          meta.appendChild(nameEl);
-          meta.appendChild(gameEl);
-          left.appendChild(rEl);
-          left.appendChild(meta);
-
-          const scEl = document.createElement('div');
-          scEl.className = 'lb-score';
-          scEl.textContent = s.score + ' P';
-
-          row.appendChild(left);
-          row.appendChild(scEl);
-          lbList.appendChild(row);
+          const meta = document.createElement('div'); meta.className = 'lb-meta';
+          const nameEl = document.createElement('div'); nameEl.className = 'lb-name'; nameEl.textContent = s.name;
+          const gameEl = document.createElement('div'); gameEl.className = 'lb-game';
+          gameEl.textContent = s.plays + ' oyun' + (s.ts ? ' • Son: ' + formatShortDate(s.ts) : '');
+          meta.appendChild(nameEl); meta.appendChild(gameEl); left.appendChild(rEl); left.appendChild(meta);
+          const scEl = document.createElement('div'); scEl.className = 'lb-score'; scEl.textContent = s.score + ' P';
+          row.appendChild(left); row.appendChild(scEl); lbList.appendChild(row);
         });
       }
 
-      // Start any game
-      function startGame(gameType) {
-        if (!state.nick) {
-          showScreen('nick');
-          return;
-        }
-        ensureAudio();
-        state.currentGame = gameType;
-        state.correctCount = 0;
-        state.points = 0;
-        state.streak = 0;
-        state.bestStreak = 0;
-        state.index = 0;
-        state.answered = false;
+      // ADMIN PANEL
+      async function loadAdminScores() {
+        adminStatus.textContent = 'Canlı skorlar yükleniyor...';
+        adminList.innerHTML = '';
+        let entries = [];
+        try {
+          const res = await fetch(FIREBASE_DB_URL + '/scores.json', { cache: 'no-store' });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && typeof data === 'object') {
+              entries = Object.keys(data).map(function (key) {
+                const v = data[key];
+                if (!v || typeof v.name !== 'string') return null;
+                return { key: key, name: v.name, game: v.game, score: Number(v.score) || 0, accuracy: v.accuracy, ts: v.ts || 0 };
+              }).filter(Boolean);
+            }
+          }
+        } catch (e) { adminStatus.textContent = 'Firebase bağlantısı kurulamadı.'; return; }
 
-        if (gameType === 'memory') {
-          startMemoryGame();
+        sortScores(entries);
+        state.adminEntries = entries;
+        renderAdminList();
+      }
+
+      function renderAdminList() {
+        const q = (adminSearch.value || '').trim().toLowerCase();
+        const all = state.adminEntries;
+        const uniquePlayers = new Set(all.map(function (x) { return x.name.toLowerCase(); })).size;
+        admTotal.textContent = String(all.length);
+        admPlayers.textContent = String(uniquePlayers);
+        admTop.textContent = all.length > 0 ? String(all[0].score) : '0';
+
+        const filtered = q ? all.filter(function (x) {
+          return x.name.toLowerCase().includes(q) || (GAME_LABELS[x.game] || '').toLowerCase().includes(q);
+        }) : all;
+
+        adminStatus.textContent = 'Gösterilen: ' + filtered.length + ' / ' + all.length + ' kayıt';
+        adminList.innerHTML = '';
+        if (filtered.length === 0) { adminList.innerHTML = '<div class="empty-msg">Kayıt bulunamadı.</div>'; return; }
+
+        filtered.forEach(function (item, idx) {
+          const row = document.createElement('div'); row.className = 'lb-row';
+          const left = document.createElement('div'); left.className = 'lb-left';
+          const rEl = document.createElement('div'); rEl.className = 'lb-rank'; rEl.textContent = String(idx + 1);
+          const meta = document.createElement('div'); meta.className = 'lb-meta';
+          const nameEl = document.createElement('div'); nameEl.className = 'lb-name'; nameEl.textContent = item.name + ' • ' + item.score + ' P';
+          const gameEl = document.createElement('div'); gameEl.className = 'lb-game';
+          gameEl.textContent = (GAME_LABELS[item.game] || item.game) + (typeof item.accuracy === 'number' ? ' • %' + item.accuracy : '') + (item.ts ? ' • ' + formatShortDate(item.ts) : '');
+          meta.appendChild(nameEl); meta.appendChild(gameEl); left.appendChild(rEl); left.appendChild(meta);
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button'; delBtn.className = 'del-btn'; delBtn.textContent = '🗑️ Sil';
+          delBtn.addEventListener('click', async function () {
+            delBtn.disabled = true; delBtn.textContent = '...';
+            try {
+              const dr = await fetch(FIREBASE_DB_URL + '/scores/' + encodeURIComponent(item.key) + '.json', { method: 'DELETE' });
+              if (dr.ok) {
+                state.adminEntries = state.adminEntries.filter(function (x) { return x.key !== item.key; });
+                renderAdminList();
+                return;
+              }
+            } catch (e) {}
+            delBtn.disabled = false; delBtn.textContent = 'Hata';
+          });
+          row.appendChild(left); row.appendChild(delBtn); adminList.appendChild(row);
+        });
+      }
+
+      // Start games
+      function startGame(gameType) {
+        if (!state.nick) { showScreen('nick'); return; }
+        ensureAudio();
+        state.currentGame = gameType; state.correctCount = 0; state.points = 0; state.streak = 0; state.bestStreak = 0; state.index = 0; state.answered = false; state.lives = 3; state.gameOver = false;
+
+        if (gameType === 'classic' || gameType === 'artikel' || gameType === 'wort' || gameType === 'memory') setLanguage('de');
+        else setLanguage('en');
+
+        if (gameType === 'memory') { startMemoryGame('de'); }
+        else if (gameType === 'en_memory') { startMemoryGame('en'); }
+        else if (gameType === 'en_puzzle') {
+          state.deck = shuffle(PUZZLE_WORDS);
+          state.totalRounds = Math.min(state.enCount, state.deck.length);
+          state.deck = state.deck.slice(0, state.totalRounds);
+          showScreen('puzzle');
+          renderPuzzle();
+        } else if (gameType === 'should_must') {
+          state.deck = shuffle(SHOULD_MUST_QUESTIONS);
+          state.totalRounds = Math.min(state.enCount, state.deck.length);
+          state.deck = state.deck.slice(0, state.totalRounds);
+          showScreen('quiz');
+          renderQuizQuestion();
+        } else if (gameType === 'en_vocab') {
+          state.deck = shuffle(EN_VOCAB_ITEMS);
+          state.totalRounds = Math.min(state.enCount, state.deck.length);
+          state.deck = state.deck.slice(0, state.totalRounds);
+          showScreen('quiz');
+          renderQuizQuestion();
         } else {
-          state.deck = shuffle(ITEMS).slice(0, TOTAL_ROUNDS);
+          state.totalRounds = DE_ITEMS.length;
+          state.deck = shuffle(DE_ITEMS);
           showScreen('quiz');
           renderQuizQuestion();
         }
@@ -1575,442 +1242,446 @@
 
       function renderQuizQuestion() {
         state.answered = false;
-        const item = state.deck[state.index];
-        state.currentItem = item;
+        const item = state.deck[state.index]; state.currentItem = item;
         const g = state.currentGame;
-
-        hudProgress.textContent = (state.index + 1) + ' / ' + TOTAL_ROUNDS;
+        const isEn = (g === 'should_must' || g === 'en_vocab');
+        hudProgress.textContent = (state.index + 1) + ' / ' + state.totalRounds;
         hudScore.textContent = String(state.points);
-        hudStreak.textContent = String(state.streak);
-        progressFill.style.width = ((state.index / TOTAL_ROUNDS) * 100) + '%';
+        if (hudLives) hudLives.textContent = '❤️'.repeat(Math.max(0, state.lives)) + '🤍'.repeat(Math.max(0, 3 - state.lives));
+        if (puzLives) puzLives.textContent = '❤️'.repeat(Math.max(0, state.lives)) + '🤍'.repeat(Math.max(0, 3 - state.lives));
+        progressFill.style.width = ((state.index / state.totalRounds) * 100) + '%';
 
-        itemCard.className = 'item-card';
-        visualStage.style.setProperty('--bg-color', item.bg);
-        itemEmoji.textContent = item.emoji;
-        feedbackBox.className = 'feedback-box';
+        itemCard.className = 'item-card'; feedbackBox.className = 'feedback-box';
         btnNext.classList.remove('show');
-        btnNext.textContent = (state.index + 1 >= TOTAL_ROUNDS) ? 'Ergebnis ansehen 🏆' : 'Weiter →';
+        btnNext.textContent = (state.index + 1 >= state.totalRounds)
+          ? (isEn ? 'See Results 🏆' : 'Ergebnis ansehen 🏆')
+          : (isEn ? 'Next →' : 'Weiter →');
         choicesContainer.innerHTML = '';
+        deVisualWrap.style.display = isEn ? 'none' : 'block';
+        enVisualWrap.style.display = isEn ? 'block' : 'none';
 
         if (g === 'classic') {
           quizQuestion.textContent = 'Obst oder Gemüse?';
-          itemNameRow.style.display = 'flex';
-          itemArticle.textContent = item.article;
-          itemArticle.className = 'item-article art-' + item.article;
-          itemName.textContent = item.name;
-          itemPlural.style.display = 'block';
-          itemPlural.textContent = 'Plural: ' + item.plural;
-          btnSpeak.style.display = 'flex';
-
-          const grid = document.createElement('div');
-          grid.className = 'choices-2';
-          grid.appendChild(makeChoiceBtn('btn-obst', '🍎', 'Obst', function () { handleQuizAnswer('obst', this); }));
-          grid.appendChild(makeChoiceBtn('btn-gemuese', '🥦', 'Gemüse', function () { handleQuizAnswer('gemuese', this); }));
+          visualStage.style.setProperty('--bg-color', item.bg); itemEmoji.textContent = item.emoji;
+          itemNameRow.style.display = 'flex'; itemArticle.textContent = item.article; itemArticle.className = 'item-article art-' + item.article;
+          itemName.textContent = item.name; itemPlural.style.display = 'block'; itemPlural.textContent = 'Plural: ' + item.plural; btnSpeak.style.display = 'flex';
+          const grid = document.createElement('div'); grid.className = 'choices-2';
+          grid.appendChild(makeChoiceBtn('btn-obst', '🍎', 'Obst', function () { handleAnswer('obst', this); }));
+          grid.appendChild(makeChoiceBtn('btn-gemuese', '🥦', 'Gemüse', function () { handleAnswer('gemuese', this); }));
           choicesContainer.appendChild(grid);
         } else if (g === 'artikel') {
           quizQuestion.textContent = 'Welcher Artikel passt?';
-          itemNameRow.style.display = 'flex';
-          itemArticle.textContent = '___';
-          itemArticle.className = 'item-article art-hidden';
-          itemName.textContent = item.name;
-          itemPlural.style.display = 'block';
-          itemPlural.textContent = 'Plural: ' + item.plural;
-          btnSpeak.style.display = 'flex';
-
-          const grid = document.createElement('div');
-          grid.className = 'choices-3';
-          grid.appendChild(makeChoiceBtn('btn-der', '', 'der', function () { handleQuizAnswer('der', this); }));
-          grid.appendChild(makeChoiceBtn('btn-die', '', 'die', function () { handleQuizAnswer('die', this); }));
-          grid.appendChild(makeChoiceBtn('btn-das', '', 'das', function () { handleQuizAnswer('das', this); }));
+          visualStage.style.setProperty('--bg-color', item.bg); itemEmoji.textContent = item.emoji;
+          itemNameRow.style.display = 'flex'; itemArticle.textContent = '___'; itemArticle.className = 'item-article art-hidden';
+          itemName.textContent = item.name; itemPlural.style.display = 'block'; itemPlural.textContent = 'Plural: ' + item.plural; btnSpeak.style.display = 'flex';
+          const grid = document.createElement('div'); grid.className = 'choices-3';
+          grid.appendChild(makeChoiceBtn('btn-der', '', 'der', function () { handleAnswer('der', this); }));
+          grid.appendChild(makeChoiceBtn('btn-die', '', 'die', function () { handleAnswer('die', this); }));
+          grid.appendChild(makeChoiceBtn('btn-das', '', 'das', function () { handleAnswer('das', this); }));
           choicesContainer.appendChild(grid);
         } else if (g === 'wort') {
           quizQuestion.textContent = 'Wie heißt das auf Deutsch?';
-          itemNameRow.style.display = 'none';
-          itemPlural.style.display = 'none';
-          btnSpeak.style.display = 'none';
-
-          const distractors = shuffle(ITEMS.filter(function (x) { return x.id !== item.id; })).slice(0, 3);
-          const options = shuffle([item].concat(distractors));
-
-          const grid = document.createElement('div');
-          grid.className = 'choices-4';
-          options.forEach(function (opt) {
-            const b = makeChoiceBtn('btn-word', '', opt.article + ' ' + opt.name, function () {
-              handleQuizAnswer(opt.id, b);
-            });
-            b.dataset.value = opt.id;
-            grid.appendChild(b);
-          });
+          visualStage.style.setProperty('--bg-color', item.bg); itemEmoji.textContent = item.emoji;
+          itemNameRow.style.display = 'none'; itemPlural.style.display = 'none'; btnSpeak.style.display = 'none';
+          const opts = shuffle([item].concat(shuffle(DE_ITEMS.filter(function (x) { return x.id !== item.id; })).slice(0, 3)));
+          const grid = document.createElement('div'); grid.className = 'choices-4';
+          opts.forEach(function (o) { const b = makeChoiceBtn('btn-word', '', o.article + ' ' + o.name, function () { handleAnswer(o.id, b); }); b.dataset.value = o.id; grid.appendChild(b); });
+          choicesContainer.appendChild(grid);
+        } else if (g === 'should_must') {
+          quizQuestion.textContent = 'Choose the correct modal verb';
+          enUnitBadge.textContent = item.unit;
+          enPrompt.innerHTML = item.text.replace('___', '<span class="blank">___</span>');
+          enHint.textContent = 'must / mustn’t (zorunluluk) • should / shouldn’t (tavsiye)';
+          btnSpeak.style.display = 'flex';
+          const grid = document.createElement('div'); grid.className = 'choices-4';
+          item.options.forEach(function (opt) { const b = makeChoiceBtn('btn-word', '', opt, function () { handleAnswer(opt, b); }); b.dataset.value = opt; grid.appendChild(b); });
+          choicesContainer.appendChild(grid);
+        } else if (g === 'en_vocab') {
+          quizQuestion.textContent = 'Kelimenin Türkçe anlamı nedir?';
+          enUnitBadge.textContent = item.unit;
+          enPrompt.textContent = item.word;
+          enHint.textContent = 'İngilizce Kelime Bilgisi (150 Kelime Havuzu)';
+          btnSpeak.style.display = 'flex';
+          const distractors = shuffle(EN_VOCAB_ITEMS.filter(function (x) { return x.word !== item.word; })).slice(0, 3);
+          const opts = shuffle([item].concat(distractors));
+          const grid = document.createElement('div'); grid.className = 'choices-4';
+          opts.forEach(function (o) { const b = makeChoiceBtn('btn-word', '', o.tr, function () { handleAnswer(o.tr, b); }); b.dataset.value = o.tr; grid.appendChild(b); });
           choicesContainer.appendChild(grid);
         }
       }
 
       function makeChoiceBtn(cls, emoji, label, handler) {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'choice-btn ' + cls;
-        if (emoji) {
-          const em = document.createElement('span');
-          em.className = 'choice-emoji';
-          em.textContent = emoji;
-          b.appendChild(em);
-        }
-        const tx = document.createElement('span');
-        tx.textContent = label;
-        b.appendChild(tx);
-        b.addEventListener('click', handler);
-        return b;
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'choice-btn ' + cls;
+        if (emoji) { const em = document.createElement('span'); em.className = 'choice-emoji'; em.textContent = emoji; b.appendChild(em); }
+        const tx = document.createElement('span'); tx.textContent = label; b.appendChild(tx);
+        b.addEventListener('click', handler); return b;
       }
 
-      function handleQuizAnswer(chosen, clickedBtn) {
-        if (state.answered) return;
-        state.answered = true;
-        const item = state.currentItem;
-        const g = state.currentGame;
-
-        let expected = '';
-        let correctText = '';
-        if (g === 'classic') {
-          expected = item.type;
-          correctText = item.type === 'obst' ? 'Obst' : 'Gemüse';
-        } else if (g === 'artikel') {
-          expected = item.article;
-          correctText = item.article + ' ' + item.name;
-          itemArticle.textContent = item.article;
-          itemArticle.className = 'item-article art-' + item.article;
-        } else if (g === 'wort') {
-          expected = item.id;
-          correctText = item.article + ' ' + item.name;
-          itemNameRow.style.display = 'flex';
-          itemArticle.textContent = item.article;
-          itemArticle.className = 'item-article art-' + item.article;
-          itemName.textContent = item.name;
-          btnSpeak.style.display = 'flex';
-        }
+      function handleAnswer(chosen, clickedBtn) {
+        if (state.answered) return; state.answered = true;
+        const item = state.currentItem, g = state.currentGame;
+        let expected = '', correctText = '', noteText = '';
+        if (g === 'classic') { expected = item.type; correctText = item.type === 'obst' ? 'Obst' : 'Gemüse'; noteText = item.fact; }
+        else if (g === 'artikel') { expected = item.article; correctText = item.article + ' ' + item.name; noteText = item.fact; itemArticle.textContent = item.article; itemArticle.className = 'item-article art-' + item.article; }
+        else if (g === 'wort') { expected = item.id; correctText = item.article + ' ' + item.name; noteText = item.fact; itemNameRow.style.display = 'flex'; itemArticle.textContent = item.article; itemArticle.className = 'item-article art-' + item.article; itemName.textContent = item.name; btnSpeak.style.display = 'flex'; }
+        else if (g === 'should_must') { expected = item.answer; correctText = item.answer; noteText = item.note; enPrompt.innerHTML = item.text.replace('___', '<span class="blank">' + item.answer + '</span>'); }
+        else if (g === 'en_vocab') { expected = item.tr; correctText = item.tr; noteText = item.word + ' = ' + item.tr; }
 
         const isCorrect = chosen === expected;
         const allBtns = choicesContainer.querySelectorAll('button');
         allBtns.forEach(function (b) { b.disabled = true; });
-
         if (isCorrect) {
-          state.correctCount += 1;
-          state.streak += 1;
-          if (state.streak > state.bestStreak) state.bestStreak = state.streak;
-          const bonus = state.streak >= 3 ? 5 : 0;
-          state.points += 10 + bonus;
-          itemCard.classList.add('state-correct');
-          feedbackBox.className = 'feedback-box show fb-correct';
-          feedbackTitle.textContent = bonus > 0 ? 'Richtig! 🔥 +' + (10 + bonus) + ' Punkte' : 'Richtig! +10 Punkte';
-          feedbackFact.textContent = item.fact;
-          playCorrect();
-          fireConfetti(26);
-          if (g === 'wort') {
-            clickedBtn.classList.add('word-correct');
-          } else {
-            clickedBtn.classList.add('highlighted');
-            allBtns.forEach(function (b) { if (b !== clickedBtn) b.classList.add('dimmed'); });
-          }
+          state.correctCount += 1; state.streak += 1; if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+          const bonus = state.streak >= 3 ? 5 : 0; state.points += 10 + bonus;
+          itemCard.classList.add('state-correct'); feedbackBox.className = 'feedback-box show fb-correct';
+          feedbackTitle.textContent = (g === 'should_must' || g === 'en_vocab' ? 'Correct! ' : 'Richtig! ') + '+' + (10 + bonus) + ' P';
+          feedbackFact.textContent = noteText; playCorrect(); fireConfetti(22);
+          if (g === 'wort' || g === 'should_must' || g === 'en_vocab') clickedBtn.classList.add('word-correct');
+          else { clickedBtn.classList.add('highlighted'); allBtns.forEach(function (b) { if (b !== clickedBtn) b.classList.add('dimmed'); }); }
         } else {
-          state.streak = 0;
-          itemCard.classList.add('state-wrong');
-          feedbackBox.className = 'feedback-box show fb-wrong';
-          feedbackTitle.textContent = 'Leider falsch! Richtig: ' + correctText;
-          feedbackFact.textContent = item.fact;
-          playWrong();
-          if (g === 'wort') {
+          state.streak = 0; state.lives = Math.max(0, state.lives - 1); if (hudLives) hudLives.textContent = '❤️'.repeat(state.lives) + '🤍'.repeat(3 - state.lives); if (state.lives <= 0) state.gameOver = true; itemCard.classList.add('state-wrong'); feedbackBox.className = 'feedback-box show fb-wrong';
+          feedbackTitle.textContent = (g === 'should_must' || g === 'en_vocab' ? 'Wrong! Correct: ' : 'Leider falsch! Richtig: ') + correctText;
+          feedbackFact.textContent = noteText; playWrong();
+          if (g === 'wort' || g === 'should_must' || g === 'en_vocab') {
             clickedBtn.classList.add('word-wrong');
-            allBtns.forEach(function (b) {
-              if (b.dataset.value === expected) b.classList.add('word-correct');
-            });
+            allBtns.forEach(function (b) { if (b.dataset.value === expected) b.classList.add('word-correct'); });
           } else {
             allBtns.forEach(function (b) {
               const txt = b.textContent.trim();
-              const match = (g === 'classic' && ((expected === 'obst' && txt.includes('Obst')) || (expected === 'gemuese' && txt.includes('Gemüse'))))
-                || (g === 'artikel' && txt === expected);
-              if (match) b.classList.add('highlighted');
-              else b.classList.add('dimmed');
+              const match = (g === 'classic' && ((expected === 'obst' && txt.includes('Obst')) || (expected === 'gemuese' && txt.includes('Gemüse')))) || (g === 'artikel' && txt === expected);
+              if (match) b.classList.add('highlighted'); else b.classList.add('dimmed');
             });
           }
         }
-
-        hudScore.textContent = String(state.points);
-        hudStreak.textContent = String(state.streak);
-        progressFill.style.width = (((state.index + 1) / TOTAL_ROUNDS) * 100) + '%';
+        hudScore.textContent = String(state.points); if (hudLives) hudLives.textContent = '❤️'.repeat(Math.max(0, state.lives)) + '🤍'.repeat(Math.max(0, 3 - state.lives));
+        if (puzLives) puzLives.textContent = '❤️'.repeat(Math.max(0, state.lives)) + '🤍'.repeat(Math.max(0, 3 - state.lives));
+        progressFill.style.width = (((state.index + 1) / state.totalRounds) * 100) + '%';
+        btnNext.textContent = state.gameOver ? 'Oyun Bitti! Sonuçları Gör 💔' : ((state.index + 1 >= state.totalRounds) ? (state.lang === 'en' ? 'See Results 🏆' : 'Ergebnis ansehen 🏆') : (state.lang === 'en' ? 'Next →' : 'Weiter →'));
         btnNext.classList.add('show');
       }
 
-      // Memory Game (6 pairs = 12 cards)
-      function startMemoryGame() {
+      // MEMORY GAME (German & English)
+      function startMemoryGame(mode) {
         stopMemoryTimer();
-        state.memFlipped = [];
-        state.memMatched = 0;
-        state.memMoves = 0;
-        state.memSeconds = 0;
-        state.memLock = false;
+        state.memFlipped = []; state.memMatched = 0; state.memMoves = 0; state.memSeconds = 0; state.memLock = false;
+        memMovesEl.textContent = '0'; memPairsEl.textContent = '0'; memTimeEl.textContent = '0s';
+        memTitle.textContent = mode === 'en' ? 'İngilizce Hafıza Oyunu' : 'Finde die Paare!';
+        memHint.textContent = mode === 'en' ? 'İngilizce kelime ile Türkçe anlamını eşleştir!' : 'Ein Bild und das passende deutsche Wort ergeben ein Paar.';
 
-        memMovesEl.textContent = '0';
-        memPairsEl.textContent = '0';
-        memTimeEl.textContent = '0s';
-
-        const chosen = shuffle(ITEMS).slice(0, 6);
         let cards = [];
-        chosen.forEach(function (it) {
-          cards.push({ pairId: it.id, kind: 'emoji', item: it });
-          cards.push({ pairId: it.id, kind: 'word', item: it });
-        });
+        if (mode === 'de') {
+          shuffle(DE_ITEMS).slice(0, 6).forEach(function (it) {
+            cards.push({ pairId: it.id, kind: 'emoji', top: it.emoji, sub: '' });
+            cards.push({ pairId: it.id, kind: 'word', top: it.name, sub: it.article });
+          });
+        } else {
+          shuffle(EN_VOCAB_ITEMS).slice(0, 6).forEach(function (it, idx) {
+            cards.push({ pairId: 'e' + idx, kind: 'word', top: it.word, sub: 'EN' });
+            cards.push({ pairId: 'e' + idx, kind: 'word', top: it.tr, sub: 'TR' });
+          });
+        }
         cards = shuffle(cards);
-
         memoryGrid.innerHTML = '';
         cards.forEach(function (c) {
-          const el = document.createElement('button');
-          el.type = 'button';
-          el.className = 'mem-card';
-          el.dataset.pair = c.pairId;
-
-          const back = document.createElement('span');
-          back.className = 'mem-back';
-          back.textContent = '?';
-
-          const front = document.createElement('span');
-          front.className = 'mem-front';
+          const el = document.createElement('button'); el.type = 'button'; el.className = 'mem-card'; el.dataset.pair = c.pairId;
+          const back = document.createElement('span'); back.className = 'mem-back'; back.textContent = '?';
+          const front = document.createElement('span'); front.className = 'mem-front';
           if (c.kind === 'emoji') {
-            const em = document.createElement('span');
-            em.className = 'mem-emoji';
-            em.textContent = c.item.emoji;
-            front.appendChild(em);
+            const em = document.createElement('span'); em.className = 'mem-emoji'; em.textContent = c.top; front.appendChild(em);
           } else {
-            const art = document.createElement('span');
-            art.className = 'mem-art';
-            art.textContent = c.item.article;
-            const wd = document.createElement('span');
-            wd.className = 'mem-word';
-            wd.textContent = c.item.name;
-            front.appendChild(art);
-            front.appendChild(wd);
+            if (c.sub) { const s = document.createElement('span'); s.className = 'mem-art'; s.textContent = c.sub; front.appendChild(s); }
+            const w = document.createElement('span'); w.className = 'mem-word'; w.textContent = c.top; front.appendChild(w);
           }
-
-          el.appendChild(back);
-          el.appendChild(front);
+          el.appendChild(back); el.appendChild(front);
           el.addEventListener('click', function () { handleMemClick(el); });
           memoryGrid.appendChild(el);
         });
-
         showScreen('memory');
-        state.memTimer = setInterval(function () {
-          state.memSeconds += 1;
-          memTimeEl.textContent = state.memSeconds + 's';
-        }, 1000);
+        state.memTimer = setInterval(function () { state.memSeconds += 1; memTimeEl.textContent = state.memSeconds + 's'; }, 1000);
       }
 
       function handleMemClick(el) {
         if (state.memLock || el.classList.contains('flipped') || el.classList.contains('matched')) return;
-        ensureAudio();
-        el.classList.add('flipped');
-        state.memFlipped.push(el);
-        playTone(440, 0.06, 'sine', 0, 0.08);
-
+        ensureAudio(); el.classList.add('flipped'); state.memFlipped.push(el);
         if (state.memFlipped.length === 2) {
-          state.memLock = true;
-          state.memMoves += 1;
-          memMovesEl.textContent = String(state.memMoves);
-          const a = state.memFlipped[0];
-          const b = state.memFlipped[1];
+          state.memLock = true; state.memMoves += 1; memMovesEl.textContent = String(state.memMoves);
+          const a = state.memFlipped[0], b = state.memFlipped[1];
           if (a.dataset.pair === b.dataset.pair) {
-            a.classList.add('matched');
-            b.classList.add('matched');
-            state.memFlipped = [];
-            state.memMatched += 1;
-            memPairsEl.textContent = String(state.memMatched);
-            state.memLock = false;
+            a.classList.add('matched'); b.classList.add('matched');
+            state.memFlipped = []; state.memMatched += 1; memPairsEl.textContent = String(state.memMatched); state.memLock = false;
             playCorrect();
             if (state.memMatched === 6) {
               stopMemoryTimer();
-              const score = Math.max(20, 150 - (state.memMoves - 6) * 8 - Math.floor(state.memSeconds / 3));
-              state.points = score;
-              state.correctCount = 6;
-              state.bestStreak = 6;
+              state.points = Math.max(20, 150 - (state.memMoves - 6) * 8 - Math.floor(state.memSeconds / 3));
+              state.correctCount = 6; state.bestStreak = 6;
               setTimeout(function () { finishGame(100); }, 450);
             }
           } else {
             playWrong();
-            setTimeout(function () {
-              a.classList.remove('flipped');
-              b.classList.remove('flipped');
-              state.memFlipped = [];
-              state.memLock = false;
-            }, 700);
+            setTimeout(function () { a.classList.remove('flipped'); b.classList.remove('flipped'); state.memFlipped = []; state.memLock = false; }, 700);
           }
         }
       }
 
-      function finishGame(customAcc) {
-        const acc = typeof customAcc === 'number'
-          ? customAcc
-          : Math.round((state.correctCount / TOTAL_ROUNDS) * 100);
+      // WORD PUZZLE (Kelime Bilmece - Drag & Drop + Tap)
+      function renderPuzzle() {
+        const item = state.deck[state.index]; state.currentItem = item;
+        state.puzWord = item.word.toUpperCase(); state.puzAnswered = false;
+        puzProgress.textContent = (state.index + 1) + ' / ' + state.totalRounds;
+        puzScore.textContent = String(state.points);
+        if (puzLives) puzLives.textContent = '❤️'.repeat(Math.max(0, state.lives)) + '🤍'.repeat(Math.max(0, 3 - state.lives));
+        puzFill.style.width = ((state.index / state.totalRounds) * 100) + '%';
+        puzCard.className = 'item-card'; puzFeedback.className = 'feedback-box'; puzNext.classList.remove('show');
+        puzNext.textContent = (state.index + 1 >= state.totalRounds) ? 'Sonuçları Gör 🏆' : 'Sonraki Kelime →';
+        puzUnit.textContent = item.unit; puzTr.textContent = item.tr;
 
-        statPoints.textContent = String(state.points);
-        statAccuracy.textContent = '%' + acc;
-        statStreak.textContent = String(state.bestStreak);
+        // Hide ~45% of letters (at least 2, at most 4, prefer ending/middle letters like STU__)
+        const len = state.puzWord.length;
+        const hideCount = Math.min(4, Math.max(2, Math.floor(len * 0.45)));
+        const hideIndices = new Set();
+        for (let k = len - 1; k >= 1 && hideIndices.size < hideCount; k--) {
+          if (Math.random() < 0.65 || k >= len - hideCount) hideIndices.add(k);
+        }
+        while (hideIndices.size < hideCount) hideIndices.add(Math.floor(Math.random() * len));
 
-        if (acc >= 90) {
-          resultTrophy.textContent = '🏆';
-          resultTitle.textContent = 'Mükemmel!';
-          resultSub.textContent = 'Harika bir Almanca performansı!';
-          playWin();
-          fireConfetti(65);
-        } else if (acc >= 60) {
-          resultTrophy.textContent = '🎉';
-          resultTitle.textContent = 'Tebrikler!';
-          resultSub.textContent = 'Çok iyi gidiyorsun, devam et!';
-          playWin();
-          fireConfetti(35);
-        } else {
-          resultTrophy.textContent = '💪';
-          resultTitle.textContent = 'Güzel Deneme!';
-          resultSub.textContent = 'Bir tur daha oynarsan rekor kırarsın!';
+        state.puzSlots = [];
+        puzSlotsEl.innerHTML = '';
+        const missingChars = [];
+        for (let i = 0; i < len; i++) {
+          const ch = state.puzWord[i];
+          const box = document.createElement('div');
+          if (hideIndices.has(i)) {
+            box.className = 'slot-box slot-empty';
+            box.dataset.slotIndex = String(i);
+            missingChars.push(ch);
+            box.addEventListener('click', function () {
+              if (state.puzAnswered) return;
+              const slotObj = state.puzSlots.find(function (s) { return s.el === box; });
+              if (slotObj && slotObj.tile) {
+                slotObj.tile.classList.remove('used');
+                slotObj.tile = null; slotObj.char = '';
+                box.textContent = ''; box.classList.remove('filled');
+              }
+            });
+            state.puzSlots.push({ idx: i, expected: ch, char: '', tile: null, el: box });
+          } else {
+            box.className = 'slot-box slot-fixed';
+            box.textContent = ch;
+          }
+          puzSlotsEl.appendChild(box);
         }
 
+        // Add 2 extra distractor letters for challenge
+        const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        const poolChars = missingChars.slice();
+        while (poolChars.length < missingChars.length + 2) {
+          poolChars.push(alphabet[Math.floor(Math.random() * alphabet.length)]);
+        }
+        const shuffledPool = shuffle(poolChars);
+        puzPoolEl.innerHTML = '';
+        shuffledPool.forEach(function (ch) {
+          const tile = document.createElement('button');
+          tile.type = 'button'; tile.className = 'letter-tile'; tile.textContent = ch;
+          attachTileInteractions(tile, ch);
+          puzPoolEl.appendChild(tile);
+        });
+      }
+
+      function placeTileInSlot(tile, ch, targetSlot) {
+        if (state.puzAnswered || tile.classList.contains('used')) return;
+        const slot = targetSlot || state.puzSlots.find(function (s) { return !s.tile; });
+        if (!slot) return;
+        ensureAudio();
+        if (slot.tile) { slot.tile.classList.remove('used'); }
+        slot.tile = tile; slot.char = ch;
+        slot.el.textContent = ch; slot.el.classList.add('filled');
+        tile.classList.add('used');
+        playTone(480, 0.06, 'sine', 0, 0.09);
+
+        if (state.puzSlots.every(function (s) { return Boolean(s.tile); })) {
+          checkPuzzleAnswer();
+        }
+      }
+
+      function attachTileInteractions(tile, ch) {
+        let startX = 0, startY = 0, dragging = false, ghost = null;
+        tile.addEventListener('pointerdown', function (e) {
+          if (state.puzAnswered || tile.classList.contains('used')) return;
+          startX = e.clientX; startY = e.clientY; dragging = false;
+          tile.setPointerCapture(e.pointerId);
+        });
+        tile.addEventListener('pointermove', function (e) {
+          if (!tile.hasPointerCapture || !tile.hasPointerCapture(e.pointerId)) return;
+          const dist = Math.hypot(e.clientX - startX, e.clientY - startY);
+          if (dist > 8 && !dragging) {
+            dragging = true;
+            ghost = tile.cloneNode(true);
+            ghost.classList.add('dragging');
+            ghost.style.left = (e.clientX - 23) + 'px';
+            ghost.style.top = (e.clientY - 25) + 'px';
+            document.body.appendChild(ghost);
+          }
+          if (dragging && ghost) {
+            ghost.style.left = (e.clientX - 23) + 'px';
+            ghost.style.top = (e.clientY - 25) + 'px';
+            state.puzSlots.forEach(function (s) {
+              const r = s.el.getBoundingClientRect();
+              const over = e.clientX >= r.left - 8 && e.clientX <= r.right + 8 && e.clientY >= r.top - 8 && e.clientY <= r.bottom + 8;
+              s.el.classList.toggle('drag-over', over && !s.tile);
+            });
+          }
+        });
+        tile.addEventListener('pointerup', function (e) {
+          if (dragging && ghost) {
+            ghost.remove(); ghost = null;
+            let matchedSlot = null;
+            state.puzSlots.forEach(function (s) {
+              s.el.classList.remove('drag-over');
+              const r = s.el.getBoundingClientRect();
+              if (e.clientX >= r.left - 12 && e.clientX <= r.right + 12 && e.clientY >= r.top - 12 && e.clientY <= r.bottom + 12 && !s.tile) {
+                matchedSlot = s;
+              }
+            });
+            if (matchedSlot) placeTileInSlot(tile, ch, matchedSlot);
+            else placeTileInSlot(tile, ch, null);
+          } else {
+            placeTileInSlot(tile, ch, null);
+          }
+          dragging = false;
+        });
+        tile.addEventListener('pointercancel', function () {
+          if (ghost) { ghost.remove(); ghost = null; }
+          dragging = false;
+        });
+      }
+
+      function checkPuzzleAnswer() {
+        state.puzAnswered = true;
+        const ok = state.puzSlots.every(function (s) { return s.char === s.expected; });
+        state.puzSlots.forEach(function (s) { s.el.classList.add(s.char === s.expected ? 'correct' : 'wrong'); });
+        if (ok) {
+          state.correctCount += 1; state.streak += 1; if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+          state.points += 15; puzCard.classList.add('state-correct');
+          puzFeedback.className = 'feedback-box show fb-correct';
+          puzFbTitle.textContent = 'Doğru! +15 Puan';
+          puzFbText.textContent = state.puzWord + ' = ' + state.currentItem.tr;
+          playCorrect(); fireConfetti(26);
+        } else {
+          state.streak = 0; state.lives = Math.max(0, state.lives - 1); if (puzLives) puzLives.textContent = '❤️'.repeat(state.lives) + '🤍'.repeat(3 - state.lives); if (state.lives <= 0) state.gameOver = true; puzCard.classList.add('state-wrong');
+          puzFeedback.className = 'feedback-box show fb-wrong';
+          puzFbTitle.textContent = 'Yanlış! Doğrusu: ' + state.puzWord;
+          puzFbText.textContent = state.puzWord + ' = ' + state.currentItem.tr;
+          playWrong();
+        }
+        puzScore.textContent = String(state.points);
+        if (puzLives) puzLives.textContent = '❤️'.repeat(Math.max(0, state.lives)) + '🤍'.repeat(Math.max(0, 3 - state.lives));
+        puzFill.style.width = (((state.index + 1) / state.totalRounds) * 100) + '%';
+        puzNext.textContent = state.gameOver ? 'Oyun Bitti! Sonuçları Gör 💔' : ((state.index + 1 >= state.totalRounds) ? 'Sonuçları Gör 🏆' : 'Sonraki Kelime →');
+        puzNext.classList.add('show');
+      }
+
+      function finishGame(customAcc) {
+        const answeredTotal = Math.max(1, state.gameOver ? state.index + 1 : state.totalRounds);
+        const acc = typeof customAcc === 'number' ? customAcc : Math.round((state.correctCount / answeredTotal) * 100);
+        statPoints.textContent = String(state.points); statAccuracy.textContent = '%' + acc; statStreak.textContent = String(state.bestStreak);
+        if (state.gameOver) { resultTrophy.textContent = '💔'; resultTitle.textContent = 'Oyun Bitti!'; resultSub.textContent = '3 can hakkın da tükendi. Tekrar dene!'; playWrong(); }
+        else if (acc >= 90) { resultTrophy.textContent = '🏆'; resultTitle.textContent = 'Mükemmel!'; resultSub.textContent = 'Harika bir performans!'; playWin(); fireConfetti(60); }
+        else if (acc >= 60) { resultTrophy.textContent = '🎉'; resultTitle.textContent = 'Tebrikler!'; resultSub.textContent = 'Çok iyi gidiyorsun!'; playWin(); fireConfetti(32); }
+        else { resultTrophy.textContent = '💪'; resultTitle.textContent = 'Güzel Deneme!'; resultSub.textContent = 'Bir tur daha oynarsan rekor kırarsın!'; }
         showScreen('result');
         submitScore(state.currentGame, state.points, acc);
       }
 
       // Confetti
-      const canvas = document.getElementById('confetti-canvas');
-      const ctx = canvas.getContext('2d');
-      let pieces = [];
-      let rafId = null;
-      function resizeCanvas() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-      }
-      window.addEventListener('resize', resizeCanvas);
-      resizeCanvas();
-
+      const canvas = document.getElementById('confetti-canvas'), ctx = canvas.getContext('2d');
+      let pieces = [], rafId = null;
+      function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+      window.addEventListener('resize', resizeCanvas); resizeCanvas();
       function fireConfetti(n) {
-        const cols = ['#F97316', '#22C55E', '#EAB308', '#EF4444', '#3B82F6', '#EC4899'];
+        const cols = state.lang === 'en' ? ['#2563EB', '#4F46E5', '#38BDF8', '#22C55E', '#EAB308'] : ['#F97316', '#22C55E', '#EAB308', '#EF4444', '#3B82F6'];
         for (let i = 0; i < n; i++) {
-          pieces.push({
-            x: canvas.width * (0.2 + Math.random() * 0.6),
-            y: canvas.height * 0.3,
-            vx: (Math.random() - 0.5) * 11,
-            vy: -Math.random() * 10 - 3,
-            size: 6 + Math.random() * 6,
-            color: cols[Math.floor(Math.random() * cols.length)],
-            rot: Math.random() * 360,
-            vrot: (Math.random() - 0.5) * 14,
-            alpha: 1
-          });
+          pieces.push({ x: canvas.width * (0.2 + Math.random() * 0.6), y: canvas.height * 0.3, vx: (Math.random() - 0.5) * 11, vy: -Math.random() * 10 - 3, size: 6 + Math.random() * 6, color: cols[Math.floor(Math.random() * cols.length)], rot: Math.random() * 360, vrot: (Math.random() - 0.5) * 14, alpha: 1 });
         }
         if (!rafId) loopConfetti();
       }
       function loopConfetti() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         for (let i = pieces.length - 1; i >= 0; i--) {
-          const p = pieces[i];
-          p.vy += 0.32;
-          p.x += p.vx;
-          p.y += p.vy;
-          p.rot += p.vrot;
-          p.alpha -= 0.015;
-          if (p.alpha <= 0 || p.y > canvas.height + 20) {
-            pieces.splice(i, 1);
-            continue;
-          }
-          ctx.save();
-          ctx.globalAlpha = Math.max(0, p.alpha);
-          ctx.translate(p.x, p.y);
-          ctx.rotate((p.rot * Math.PI) / 180);
-          ctx.fillStyle = p.color;
-          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
-          ctx.restore();
+          const p = pieces[i]; p.vy += 0.32; p.x += p.vx; p.y += p.vy; p.rot += p.vrot; p.alpha -= 0.015;
+          if (p.alpha <= 0 || p.y > canvas.height + 20) { pieces.splice(i, 1); continue; }
+          ctx.save(); ctx.globalAlpha = Math.max(0, p.alpha); ctx.translate(p.x, p.y); ctx.rotate((p.rot * Math.PI) / 180); ctx.fillStyle = p.color; ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65); ctx.restore();
         }
-        if (pieces.length > 0) rafId = requestAnimationFrame(loopConfetti);
-        else { rafId = null; ctx.clearRect(0, 0, canvas.width, canvas.height); }
+        if (pieces.length > 0) rafId = requestAnimationFrame(loopConfetti); else { rafId = null; ctx.clearRect(0, 0, canvas.width, canvas.height); }
       }
 
       // Events
       nickForm.addEventListener('submit', function (e) {
+        e.preventDefault(); const val = nickInput.value.trim();
+        if (val.length < 2) { nickError.textContent = 'Lütfen en az 2 harfli bir takma ad yaz.'; return; }
+        nickError.textContent = ''; setSavedNick(val); ensureAudio(); showScreen('menu');
+      });
+      btnChangeNick.addEventListener('click', function () { nickInput.value = state.nick; nickError.textContent = ''; showScreen('nick'); });
+      document.getElementById('brand-home').addEventListener('click', function () { showScreen(state.nick ? 'menu' : 'nick'); });
+      btnSound.addEventListener('click', function () { state.soundOn = !state.soundOn; btnSound.textContent = state.soundOn ? '🔊' : '🔇'; btnSound.classList.toggle('muted', !state.soundOn); });
+
+      document.getElementById('btn-admin-orb').addEventListener('click', function () {
+        adminPassInput.value = ''; adminPassError.textContent = ''; showScreen('adminLogin');
+      });
+      adminLoginForm.addEventListener('submit', function (e) {
         e.preventDefault();
-        const val = nickInput.value.trim();
-        if (val.length < 2) {
-          nickError.textContent = 'Lütfen en az 2 harfli bir takma ad yaz.';
-          return;
-        }
-        nickError.textContent = '';
-        setSavedNick(val);
-        ensureAudio();
-        showScreen('menu');
+        if (adminPassInput.value === ADMIN_PASS) { adminPassError.textContent = ''; showScreen('admin'); loadAdminScores(); }
+        else adminPassError.textContent = 'Hatalı şifre!';
+      });
+      adminSearch.addEventListener('input', renderAdminList);
+      document.getElementById('admin-refresh').addEventListener('click', loadAdminScores);
+
+      langDeBtn.addEventListener('click', function () { setLanguage('de'); });
+      langEnBtn.addEventListener('click', function () { setLanguage('en'); });
+      document.querySelectorAll('[data-qcount]').forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          state.enCount = Number(pill.dataset.qcount);
+          document.querySelectorAll('[data-qcount]').forEach(function (p) { p.classList.toggle('active', p === pill); });
+        });
       });
 
-      btnChangeNick.addEventListener('click', function () {
-        nickInput.value = state.nick;
-        nickError.textContent = '';
-        showScreen('nick');
-      });
-
-      document.getElementById('brand-home').addEventListener('click', function () {
-        showScreen(state.nick ? 'menu' : 'nick');
-      });
-
-      btnSound.addEventListener('click', function () {
-        state.soundOn = !state.soundOn;
-        btnSound.textContent = state.soundOn ? '🔊' : '🔇';
-        btnSound.classList.toggle('muted', !state.soundOn);
-      });
-
-      document.querySelectorAll('[data-start]').forEach(function (btn) {
-        btn.addEventListener('click', function () { startGame(btn.dataset.start); });
-      });
-
+      document.querySelectorAll('[data-start]').forEach(function (btn) { btn.addEventListener('click', function () { startGame(btn.dataset.start); }); });
       document.getElementById('quiz-back').addEventListener('click', function () { showScreen('menu'); });
       document.getElementById('mem-back').addEventListener('click', function () { showScreen('menu'); });
+      document.getElementById('puz-back').addEventListener('click', function () { showScreen('menu'); });
       document.getElementById('lb-back').addEventListener('click', function () { showScreen('menu'); });
       document.getElementById('credits-back').addEventListener('click', function () { showScreen('menu'); });
       document.getElementById('credits-home-btn').addEventListener('click', function () { showScreen('menu'); });
+      document.getElementById('admin-login-back').addEventListener('click', function () { showScreen('menu'); });
+      document.getElementById('admin-back').addEventListener('click', function () { showScreen('menu'); });
 
-      document.getElementById('btn-open-lb').addEventListener('click', function () {
-        showScreen('lb');
-        loadLeaderboard('all');
-      });
-      document.getElementById('btn-open-credits').addEventListener('click', function () {
-        showScreen('credits');
-      });
-
-      document.getElementById('lb-refresh').addEventListener('click', function () {
-        loadLeaderboard(state.lbFilter);
-      });
-
-      document.querySelectorAll('#lb-filters .filter-tab').forEach(function (tab) {
-        tab.addEventListener('click', function () { loadLeaderboard(tab.dataset.filter); });
-      });
+      document.getElementById('btn-open-lb').addEventListener('click', function () { lbLang = state.lang; showScreen('lb'); loadLeaderboard('all'); });
+      document.getElementById('btn-open-credits').addEventListener('click', function () { showScreen('credits'); });
+      document.getElementById('lb-refresh').addEventListener('click', function () { loadLeaderboard(state.lbFilter); });
+      document.getElementById('lb-lang-de').addEventListener('click', function () { lbLang = 'de'; loadLeaderboard('all'); });
+      document.getElementById('lb-lang-en').addEventListener('click', function () { lbLang = 'en'; loadLeaderboard('all'); });
 
       btnNext.addEventListener('click', function () {
-        if (state.index + 1 >= TOTAL_ROUNDS) finishGame();
-        else {
-          state.index += 1;
-          renderQuizQuestion();
-        }
+        if (state.gameOver || state.index + 1 >= state.totalRounds) finishGame();
+        else { state.index += 1; renderQuizQuestion(); }
       });
-
+      puzNext.addEventListener('click', function () {
+        if (state.gameOver || state.index + 1 >= state.totalRounds) finishGame();
+        else { state.index += 1; renderPuzzle(); }
+      });
       btnSpeak.addEventListener('click', function () {
-        if (state.currentItem) speakGerman(state.currentItem.article + ' ' + state.currentItem.name);
+        const it = state.currentItem; if (!it) return;
+        if (state.currentGame === 'should_must') speak(it.text.replace('___', it.answer), 'en-US');
+        else if (state.currentGame === 'en_vocab') speak(it.word, 'en-US');
+        else speak(it.article + ' ' + it.name, 'de-DE');
       });
 
       document.getElementById('btn-replay').addEventListener('click', function () { startGame(state.currentGame); });
-      document.getElementById('btn-result-lb').addEventListener('click', function () {
-        showScreen('lb');
-        loadLeaderboard(state.currentGame);
-      });
+      document.getElementById('btn-result-lb').addEventListener('click', function () { showScreen('lb'); loadLeaderboard(state.currentGame); });
       document.getElementById('btn-result-menu').addEventListener('click', function () { showScreen('menu'); });
 
-      // Init
+      setLanguage('de');
       const existingNick = getSavedNick();
-      if (existingNick) {
-        setSavedNick(existingNick);
-        showScreen('menu');
-      } else {
-        showScreen('nick');
-      }
+      if (existingNick) { setSavedNick(existingNick); showScreen('menu'); } else showScreen('nick');
     })();
   </script>
 </body>
