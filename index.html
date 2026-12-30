@@ -1,0 +1,2006 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Obst & Gemüse">
+  <meta name="theme-color" content="#FAF7F0">
+  <meta name="format-detection" content="telephone=no">
+  <title>Obst &amp; Gemüse – Almanca Meyve Sebze Oyunları</title>
+  <style>
+    :root {
+      --bg: #FAF7F0;
+      --bg-accent-1: #FEEBC8;
+      --bg-accent-2: #DCFCE7;
+      --surface: #FFFFFF;
+      --surface-soft: #F3EFE6;
+      --text: #1B2E22;
+      --text-muted: #5C6E63;
+      --obst: #EA580C;
+      --obst-dark: #C2410C;
+      --obst-bg: #FFF7ED;
+      --obst-border: #FDBA74;
+      --gemuese: #16A34A;
+      --gemuese-dark: #15803D;
+      --gemuese-bg: #F0FDF4;
+      --gemuese-border: #86EFAC;
+      --blue: #2563EB;
+      --blue-bg: #EFF6FF;
+      --purple: #7C3AED;
+      --purple-bg: #F5F3FF;
+      --gold: #D97706;
+      --gold-bg: #FEF3C7;
+      --correct: #16A34A;
+      --correct-bg: #DCFCE7;
+      --wrong: #DC2626;
+      --wrong-bg: #FEE2E2;
+      --shadow-sm: 0 2px 8px rgba(27, 46, 34, 0.06);
+      --shadow-md: 0 10px 30px rgba(27, 46, 34, 0.09);
+      --shadow-lg: 0 18px 42px rgba(27, 46, 34, 0.12);
+      --radius-lg: 26px;
+      --radius-md: 18px;
+      --radius-sm: 13px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body, button, .card, .mem-card {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    input {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: max(12px, env(safe-area-inset-top));
+      padding-bottom: max(18px, env(safe-area-inset-bottom));
+      padding-left: max(14px, env(safe-area-inset-left));
+      padding-right: max(14px, env(safe-area-inset-right));
+      background-image:
+        radial-gradient(circle at 12% 10%, var(--bg-accent-1) 0%, transparent 42%),
+        radial-gradient(circle at 90% 85%, var(--bg-accent-2) 0%, transparent 45%);
+      background-attachment: fixed;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 500px;
+      min-height: calc(100dvh - max(12px, env(safe-area-inset-top)) - max(18px, env(safe-area-inset-bottom)));
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Topbar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 900;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #FDBA74, #86EFAC);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .nick-chip {
+      background: var(--surface);
+      border: 1.5px solid rgba(27, 46, 34, 0.08);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      max-width: 140px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(27, 46, 34, 0.08);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      touch-action: manipulation;
+      transition: transform 0.14s ease;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:active { transform: scale(0.92); }
+    .icon-btn.muted { opacity: 0.52; }
+
+    /* Screens */
+    .screen {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .screen.active {
+      display: flex;
+      animation: fadeSlideUp 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 22px 18px;
+      box-shadow: var(--shadow-md);
+      border: 1.5px solid rgba(27, 46, 34, 0.05);
+    }
+
+    /* Nickname Screen */
+    .nick-card {
+      text-align: center;
+      margin-top: auto;
+      margin-bottom: auto;
+      padding: 28px 22px;
+    }
+
+    .hero-emojis {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .hero-bubble {
+      width: 58px;
+      height: 58px;
+      border-radius: 19px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: var(--shadow-sm);
+      animation: floatBob 3.2s ease-in-out infinite;
+    }
+
+    .hero-bubble:nth-child(1) { background: var(--obst-bg); border: 2px solid var(--obst-border); }
+    .hero-bubble:nth-child(2) { width: 70px; height: 70px; font-size: 2.5rem; background: #FEFCE8; border: 2px solid #FDE047; animation-delay: 0.4s; }
+    .hero-bubble:nth-child(3) { background: var(--gemuese-bg); border: 2px solid var(--gemuese-border); animation-delay: 0.8s; }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .nick-title {
+      font-size: 1.65rem;
+      font-weight: 900;
+      margin: 0 0 8px;
+      letter-spacing: -0.025em;
+    }
+
+    .nick-sub {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin: 0 0 18px;
+      line-height: 1.45;
+    }
+
+    .nick-input {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      text-align: center;
+      border-radius: 16px;
+      border: 2px solid rgba(27, 46, 34, 0.14);
+      background: var(--surface-soft);
+      color: var(--text);
+      outline: none;
+      margin-bottom: 8px;
+      font-family: inherit;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .nick-input:focus {
+      border-color: var(--gemuese);
+      background: #FFFFFF;
+    }
+
+    .nick-error {
+      min-height: 18px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--wrong);
+      margin-bottom: 10px;
+    }
+
+    /* Buttons */
+    .primary-btn {
+      width: 100%;
+      padding: 15px 22px;
+      border-radius: 17px;
+      border: none;
+      background: linear-gradient(135deg, #16A34A, #15803D);
+      color: #FFFFFF;
+      font-size: 1.08rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.28);
+      touch-action: manipulation;
+      font-family: inherit;
+      transition: transform 0.14s ease;
+    }
+
+    .primary-btn:active { transform: scale(0.97); }
+
+    .secondary-btn {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 15px;
+      border: 2px solid rgba(27, 46, 34, 0.1);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      font-family: inherit;
+    }
+
+    .secondary-btn:active { background: var(--surface-soft); }
+
+    /* Menu Screen */
+    .menu-greeting {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .menu-greeting h1 {
+      font-size: 1.65rem;
+      font-weight: 900;
+      margin: 0 0 4px;
+      letter-spacing: -0.025em;
+    }
+
+    .menu-greeting p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin: 0;
+      font-weight: 600;
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+      margin-bottom: 14px;
+    }
+
+    .game-tile {
+      background: var(--surface);
+      border-radius: 22px;
+      padding: 16px 12px;
+      border: 2px solid rgba(27, 46, 34, 0.06);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      touch-action: manipulation;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .game-tile:active { transform: scale(0.95); }
+
+    .game-tile-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 2px;
+    }
+
+    .tile-classic .game-tile-icon { background: var(--obst-bg); }
+    .tile-classic { border-color: rgba(234, 88, 12, 0.18); }
+
+    .tile-artikel .game-tile-icon { background: var(--blue-bg); }
+    .tile-artikel { border-color: rgba(37, 99, 235, 0.18); }
+
+    .tile-wort .game-tile-icon { background: var(--purple-bg); }
+    .tile-wort { border-color: rgba(124, 58, 237, 0.18); }
+
+    .tile-memory .game-tile-icon { background: var(--gold-bg); }
+    .tile-memory { border-color: rgba(217, 119, 6, 0.18); }
+
+    .game-tile-title {
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .game-tile-desc {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .menu-nav-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .menu-nav-btn {
+      background: var(--surface);
+      border: 1.5px solid rgba(27, 46, 34, 0.08);
+      border-radius: 16px;
+      padding: 13px 10px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      touch-action: manipulation;
+      font-family: inherit;
+    }
+
+    .menu-nav-btn:active { transform: scale(0.96); }
+
+    .mini-footer {
+      margin-top: auto;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding-top: 8px;
+    }
+
+    /* HUD */
+    .hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+
+    .hud-chip {
+      background: var(--surface);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(27, 46, 34, 0.05);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .hud-back {
+      background: var(--surface);
+      border: 1px solid rgba(27, 46, 34, 0.08);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(27, 46, 34, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 13px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--obst), #EAB308, var(--gemuese));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .question-banner {
+      text-align: center;
+      font-size: 1.28rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+
+    /* Quiz Item Card */
+    .item-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 20px 18px 18px;
+      box-shadow: var(--shadow-lg);
+      border: 2.5px solid rgba(27, 46, 34, 0.05);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      margin-bottom: 14px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .item-card.state-correct {
+      border-color: var(--correct);
+      background: #F0FDF4;
+      animation: popSuccess 0.34s ease;
+    }
+
+    .item-card.state-wrong {
+      border-color: var(--wrong);
+      background: #FEF2F2;
+      animation: shakeWrong 0.35s ease;
+    }
+
+    @keyframes popSuccess {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes shakeWrong {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      45% { transform: translateX(8px); }
+      70% { transform: translateX(-4px); }
+      90% { transform: translateX(4px); }
+    }
+
+    .visual-stage {
+      width: 152px;
+      height: 152px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #FFFFFF, var(--bg-color, #FEF9C3));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.04), 0 8px 20px rgba(27, 46, 34, 0.08);
+    }
+
+    .item-emoji {
+      font-size: 5.7rem;
+      line-height: 1;
+      font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.12));
+    }
+
+    .audio-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(27, 46, 34, 0.09);
+      background: var(--surface-soft);
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .item-name-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .item-article {
+      font-size: 1.05rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 8px;
+    }
+
+    .art-der { background: #DBEAFE; color: #1D4ED8; }
+    .art-die { background: #FCE7F3; color: #BE185D; }
+    .art-das { background: #DCFCE7; color: #15803D; }
+    .art-hidden { background: #E5E7EB; color: #4B5563; }
+
+    .item-name {
+      font-size: 1.62rem;
+      font-weight: 900;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .item-plural {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .feedback-box {
+      display: none;
+      margin-top: 12px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      width: 100%;
+      font-size: 0.88rem;
+      line-height: 1.4;
+      font-weight: 600;
+    }
+
+    .feedback-box.show { display: block; }
+    .feedback-box.fb-correct { background: var(--correct-bg); color: #14532D; }
+    .feedback-box.fb-wrong { background: var(--wrong-bg); color: #7F1D1D; }
+    .feedback-title { font-weight: 900; display: block; margin-bottom: 2px; }
+
+    /* Answer Choices */
+    .choices-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+      margin-bottom: 12px;
+    }
+
+    .choices-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .choices-4 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .choice-btn {
+      border: none;
+      border-radius: 19px;
+      padding: 16px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      touch-action: manipulation;
+      font-family: inherit;
+      color: #FFFFFF;
+      font-weight: 900;
+      font-size: 1.12rem;
+      transition: transform 0.14s ease, opacity 0.2s ease;
+    }
+
+    .choice-btn .choice-emoji {
+      font-size: 1.85rem;
+      line-height: 1;
+      font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+    }
+
+    .btn-obst { background: linear-gradient(155deg, #FB923C, #EA580C); box-shadow: 0 7px 18px rgba(234, 88, 12, 0.28); }
+    .btn-gemuese { background: linear-gradient(155deg, #22C55E, #15803D); box-shadow: 0 7px 18px rgba(22, 163, 74, 0.28); }
+    .btn-der { background: linear-gradient(155deg, #3B82F6, #1D4ED8); box-shadow: 0 7px 16px rgba(37, 99, 235, 0.26); }
+    .btn-die { background: linear-gradient(155deg, #EC4899, #BE185D); box-shadow: 0 7px 16px rgba(219, 39, 119, 0.26); }
+    .btn-das { background: linear-gradient(155deg, #10B981, #047857); box-shadow: 0 7px 16px rgba(5, 150, 105, 0.26); }
+    .btn-word {
+      background: var(--surface);
+      color: var(--text);
+      border: 2px solid rgba(27, 46, 34, 0.12);
+      box-shadow: var(--shadow-sm);
+      font-size: 0.98rem;
+      padding: 15px 10px;
+    }
+    .btn-word.word-correct { background: var(--correct); color: #FFFFFF; border-color: var(--correct); }
+    .btn-word.word-wrong { background: var(--wrong); color: #FFFFFF; border-color: var(--wrong); }
+
+    .choice-btn:active:not(:disabled) { transform: scale(0.95); }
+    .choice-btn.dimmed { opacity: 0.36; box-shadow: none; }
+    .choice-btn.highlighted { outline: 3px solid var(--text); outline-offset: 2px; transform: scale(1.03); }
+
+    .next-btn {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 17px;
+      border: none;
+      background: var(--text);
+      color: #FFFFFF;
+      font-size: 1.04rem;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: var(--shadow-md);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-family: inherit;
+    }
+
+    .next-btn.show { display: flex; }
+
+    /* Memory Game */
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .mem-card {
+      aspect-ratio: 1 / 1.08;
+      border-radius: 16px;
+      border: 2px solid rgba(27, 46, 34, 0.08);
+      background: linear-gradient(145deg, #16A34A, #15803D);
+      color: #FFFFFF;
+      font-weight: 900;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      touch-action: manipulation;
+      transition: transform 0.18s ease, background-color 0.18s ease;
+    }
+
+    .mem-card .mem-back { font-size: 1.5rem; }
+    .mem-card .mem-front { display: none; width: 100%; word-break: break-word; }
+
+    .mem-card.flipped, .mem-card.matched {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--gemuese);
+      transform: scale(1.02);
+    }
+
+    .mem-card.matched {
+      background: #DCFCE7;
+      border-color: var(--correct);
+      opacity: 0.92;
+      cursor: default;
+    }
+
+    .mem-card.flipped .mem-back, .mem-card.matched .mem-back { display: none; }
+    .mem-card.flipped .mem-front, .mem-card.matched .mem-front { display: block; }
+
+    .mem-emoji { font-size: 2.2rem; line-height: 1; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+    .mem-word { font-size: 0.72rem; font-weight: 800; line-height: 1.15; }
+    .mem-art { font-size: 0.65rem; font-weight: 700; color: var(--text-muted); display: block; }
+
+    /* Leaderboard */
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .filter-tab {
+      white-space: nowrap;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(27, 46, 34, 0.1);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      font-family: inherit;
+    }
+
+    .filter-tab.active {
+      background: var(--text);
+      color: #FFFFFF;
+      border-color: var(--text);
+    }
+
+    .lb-status {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .lb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 55vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-bottom: 14px;
+    }
+
+    .lb-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 15px;
+      background: var(--surface-soft);
+      font-size: 0.9rem;
+    }
+
+    .lb-row.rank-1 { background: #FEF3C7; border: 1.5px solid #F59E0B; }
+    .lb-row.rank-2 { background: #F1F5F9; border: 1.5px solid #94A3B8; }
+    .lb-row.rank-3 { background: #FFEDD5; border: 1.5px solid #FB923C; }
+    .lb-row.me { box-shadow: inset 0 0 0 2px var(--gemuese); }
+
+    .lb-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .lb-rank {
+      font-size: 1rem;
+      font-weight: 900;
+      min-width: 24px;
+      text-align: center;
+    }
+
+    .lb-meta {
+      min-width: 0;
+    }
+
+    .lb-name {
+      font-weight: 900;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 170px;
+    }
+
+    .lb-game {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .lb-score {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--gemuese-dark);
+      white-space: nowrap;
+    }
+
+    /* Credits */
+    .credits-card {
+      text-align: center;
+      padding: 26px 20px;
+    }
+
+    .credits-badge {
+      display: inline-block;
+      background: var(--gold-bg);
+      color: var(--gold);
+      font-size: 0.76rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .credits-lead {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--text);
+      margin: 0 0 22px;
+      letter-spacing: -0.02em;
+    }
+
+    .credits-divider {
+      height: 1px;
+      background: rgba(27, 46, 34, 0.08);
+      margin: 14px 0 18px;
+    }
+
+    .contrib-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 22px;
+    }
+
+    .contrib-item {
+      background: var(--surface-soft);
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    /* Result Screen */
+    .result-card {
+      text-align: center;
+    }
+
+    .result-trophy { font-size: 3.6rem; line-height: 1; margin-bottom: 8px; }
+    .result-title { font-size: 1.55rem; font-weight: 900; margin: 0 0 4px; }
+    .result-sub { font-size: 0.92rem; color: var(--text-muted); margin: 0 0 16px; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: var(--surface-soft);
+      border-radius: 13px;
+      padding: 10px 6px;
+    }
+
+    .stat-value { font-size: 1.35rem; font-weight: 900; }
+    .stat-label { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); margin-top: 2px; }
+
+    .result-save-note {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gemuese-dark);
+      background: var(--gemuese-bg);
+      padding: 8px 12px;
+      border-radius: 11px;
+      margin-bottom: 14px;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 28px 12px;
+    }
+
+    @media (max-height: 700px) {
+      .visual-stage { width: 124px; height: 124px; }
+      .item-emoji { font-size: 4.5rem; }
+      .item-card { padding: 14px 14px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand" id="brand-home" role="button" tabindex="0">
+        <div class="brand-icon">🍎</div>
+        <span>Obst &amp; Gemüse</span>
+      </div>
+      <div class="topbar-right">
+        <button class="nick-chip" id="btn-change-nick" type="button" style="display:none;" title="Kullanıcı adını değiştir">
+          <span>👤</span><span id="header-nick">Oyuncu</span>
+        </button>
+        <button class="icon-btn" id="btn-sound" type="button" aria-label="Sesi aç veya kapat">🔊</button>
+      </div>
+    </header>
+
+    <!-- 1. NICKNAME SCREEN (Mandatory before entering) -->
+    <main class="screen active" id="screen-nick">
+      <div class="card nick-card">
+        <div class="hero-emojis">
+          <div class="hero-bubble">🍓</div>
+          <div class="hero-bubble">🥕</div>
+          <div class="hero-bubble">🥦</div>
+        </div>
+        <h1 class="nick-title">Hoş Geldin!</h1>
+        <p class="nick-sub">
+          Almanca meyve &amp; sebze oyunlarına başlamak ve herkese açık skor tablosunda yer almak için takma adını (nickname) yaz.
+        </p>
+        <form id="nick-form" novalidate>
+          <input
+            type="text"
+            id="nick-input"
+            class="nick-input"
+            placeholder="Takma adın (örn. Sefa55)"
+            maxlength="20"
+            autocomplete="off"
+            autocapitalize="words"
+          >
+          <div class="nick-error" id="nick-error"></div>
+          <button type="submit" class="primary-btn">Oyuna Giriş Yap →</button>
+        </form>
+      </div>
+    </main>
+
+    <!-- 2. MAIN MENU (Turkish) -->
+    <main class="screen" id="screen-menu">
+      <div class="menu-greeting">
+        <h1>Merhaba, <span id="menu-nick">Oyuncu</span>!</h1>
+        <p>Bir oyun seç • Sorular ve cevaplar Almanca</p>
+      </div>
+
+      <div class="games-grid">
+        <button class="game-tile tile-classic" type="button" data-start="classic">
+          <div class="game-tile-icon">🍎</div>
+          <div class="game-tile-title">Obst oder Gemüse?</div>
+          <div class="game-tile-desc">Meyve mi, sebze mi?<br>10 Soru</div>
+        </button>
+
+        <button class="game-tile tile-artikel" type="button" data-start="artikel">
+          <div class="game-tile-icon">📘</div>
+          <div class="game-tile-title">Artikel-Quiz</div>
+          <div class="game-tile-desc">Doğru artikeli bul:<br>der / die / das</div>
+        </button>
+
+        <button class="game-tile tile-wort" type="button" data-start="wort">
+          <div class="game-tile-icon">🔤</div>
+          <div class="game-tile-title">Wort-Quiz</div>
+          <div class="game-tile-desc">Görsele göre doğru<br>Almanca kelimeyi seç</div>
+        </button>
+
+        <button class="game-tile tile-memory" type="button" data-start="memory">
+          <div class="game-tile-icon">🃏</div>
+          <div class="game-tile-title">Hafıza Oyunu</div>
+          <div class="game-tile-desc">Görsel ve Almanca<br>kelime eşleştir</div>
+        </button>
+      </div>
+
+      <div class="menu-nav-row">
+        <button class="menu-nav-btn" id="btn-open-lb" type="button">🏆 Skor Tablosu</button>
+        <button class="menu-nav-btn" id="btn-open-credits" type="button">🎬 Yapımcılar</button>
+      </div>
+
+      <div class="mini-footer">
+        Baş Yapımcı: <strong>Sefa Kaya Ülkü</strong>
+      </div>
+    </main>
+
+    <!-- 3. QUIZ GAME SCREEN (German Q&A) -->
+    <main class="screen" id="screen-quiz">
+      <div class="hud">
+        <button class="hud-back" id="quiz-back" type="button">← Menü</button>
+        <div class="hud-chip" id="hud-progress">1 / 10</div>
+        <div class="hud-chip">⭐ <span id="hud-score">0</span></div>
+        <div class="hud-chip">🔥 <span id="hud-streak">0</span></div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <h2 class="question-banner" id="quiz-question">Obst oder Gemüse?</h2>
+
+      <section class="item-card" id="item-card">
+        <button class="audio-btn" id="btn-speak" type="button" aria-label="Vorlesen">🔈</button>
+
+        <div class="visual-stage" id="visual-stage">
+          <div class="item-emoji" id="item-emoji">🍎</div>
+        </div>
+
+        <div class="item-name-row" id="item-name-row">
+          <span class="item-article art-der" id="item-article">der</span>
+          <h3 class="item-name" id="item-name">Apfel</h3>
+        </div>
+        <div class="item-plural" id="item-plural">Plural: die Äpfel</div>
+
+        <div class="feedback-box" id="feedback-box" role="status" aria-live="polite">
+          <span class="feedback-title" id="feedback-title">Richtig!</span>
+          <span id="feedback-fact"></span>
+        </div>
+      </section>
+
+      <div id="choices-container"></div>
+
+      <button class="next-btn" id="btn-next" type="button">Weiter →</button>
+    </main>
+
+    <!-- 4. MEMORY GAME SCREEN -->
+    <main class="screen" id="screen-memory">
+      <div class="hud">
+        <button class="hud-back" id="mem-back" type="button">← Menü</button>
+        <div class="hud-chip">🔄 <span id="mem-moves">0</span></div>
+        <div class="hud-chip">✅ <span id="mem-pairs">0</span>/6</div>
+        <div class="hud-chip">⏱️ <span id="mem-time">0s</span></div>
+      </div>
+
+      <h2 class="question-banner">Finde die Paare!</h2>
+      <div class="memory-grid" id="memory-grid"></div>
+      <div class="mini-footer">Ein Bild und das passende deutsche Wort ergeben ein Paar.</div>
+    </main>
+
+    <!-- 5. RESULT SCREEN -->
+    <main class="screen" id="screen-result">
+      <div class="card result-card">
+        <div class="result-trophy" id="result-trophy">🏆</div>
+        <h2 class="result-title" id="result-title">Tebrikler!</h2>
+        <p class="result-sub" id="result-sub">Harika bir tur tamamladın!</p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-value" id="stat-points">100</div>
+            <div class="stat-label">Toplam Puan</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="stat-accuracy">80%</div>
+            <div class="stat-label">Başarı</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="stat-streak">5</div>
+            <div class="stat-label">En İyi Seri</div>
+          </div>
+        </div>
+
+        <div class="result-save-note" id="result-save-note">Skorun herkese açık tabloya kaydediliyor...</div>
+
+        <div class="result-actions">
+          <button class="primary-btn" id="btn-replay" type="button">Tekrar Oyna ↻</button>
+          <button class="secondary-btn" id="btn-result-lb" type="button">🏆 Skor Tablosunu Gör</button>
+          <button class="secondary-btn" id="btn-result-menu" type="button">Ana Menüye Dön</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- 6. LEADERBOARD SCREEN -->
+    <main class="screen" id="screen-lb">
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <button class="hud-back" id="lb-back" type="button">← Menü</button>
+          <h2 style="margin:0;font-size:1.2rem;font-weight:900;">🏆 Skor Tablosu</h2>
+          <button class="icon-btn" id="lb-refresh" type="button" title="Yenile">🔄</button>
+        </div>
+
+        <div class="filter-tabs" id="lb-filters">
+          <button class="filter-tab active" type="button" data-filter="all">Tümü</button>
+          <button class="filter-tab" type="button" data-filter="classic">Obst/Gemüse</button>
+          <button class="filter-tab" type="button" data-filter="artikel">Artikel</button>
+          <button class="filter-tab" type="button" data-filter="wort">Wort-Quiz</button>
+          <button class="filter-tab" type="button" data-filter="memory">Hafıza</button>
+        </div>
+
+        <div class="lb-status" id="lb-status">Yükleniyor...</div>
+        <div class="lb-list" id="lb-list"></div>
+      </div>
+    </main>
+
+    <!-- 7. CREDITS SCREEN -->
+    <main class="screen" id="screen-credits">
+      <div class="card credits-card">
+        <div style="display:flex;justify-content:flex-start;margin-bottom:10px;">
+          <button class="hud-back" id="credits-back" type="button">← Menü</button>
+        </div>
+
+        <div style="font-size:2.8rem;margin-bottom:8px;">🎬</div>
+        <div class="credits-badge">Baş Yapımcı</div>
+        <h2 class="credits-lead">Sefa Kaya Ülkü</h2>
+
+        <div class="credits-divider"></div>
+
+        <div class="credits-badge" style="background:var(--gemuese-bg);color:var(--gemuese-dark);">Emeği Geçenler</div>
+        <div class="contrib-list">
+          <div class="contrib-item">Yusuf Ürer</div>
+          <div class="contrib-item">Berkay Gül</div>
+          <div class="contrib-item">Sadık Çınar Gül</div>
+          <div class="contrib-item">Sabahattin Efe Kurtbay</div>
+        </div>
+
+        <button class="primary-btn" id="credits-home-btn" type="button">Ana Menüye Dön</button>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const ITEMS = [
+        // OBST (13)
+        { id: 'apfel', article: 'der', name: 'Apfel', plural: 'die Äpfel', emoji: '🍎', type: 'obst', bg: '#FEE2E2', fact: 'Der Apfel ist ein knackiges Obst und wächst an Bäumen.' },
+        { id: 'banane', article: 'die', name: 'Banane', plural: 'die Bananen', emoji: '🍌', type: 'obst', bg: '#FEF9C3', fact: 'Die Banane ist süß, gelb und gibt schnell Energie.' },
+        { id: 'erdbeere', article: 'die', name: 'Erdbeere', plural: 'die Erdbeeren', emoji: '🍓', type: 'obst', bg: '#FFE4E6', fact: 'Die Erdbeere ist rot, süß und im Sommer sehr beliebt.' },
+        { id: 'orange', article: 'die', name: 'Orange', plural: 'die Orangen', emoji: '🍊', type: 'obst', bg: '#FFEDD5', fact: 'Die Orange ist eine saftige Zitrusfrucht mit viel Vitamin C.' },
+        { id: 'traube', article: 'die', name: 'Traube', plural: 'die Trauben', emoji: '🍇', type: 'obst', bg: '#F3E8FF', fact: 'Trauben sind kleine, süße Früchte, die in Büscheln wachsen.' },
+        { id: 'birne', article: 'die', name: 'Birne', plural: 'die Birnen', emoji: '🍐', type: 'obst', bg: '#ECFCCB', fact: 'Die Birne ist weich, saftig und oft grün oder gelb.' },
+        { id: 'kirsche', article: 'die', name: 'Kirsche', plural: 'die Kirschen', emoji: '🍒', type: 'obst', bg: '#FEE2E2', fact: 'Kirschen sind klein, rot und wachsen oft paarweise am Baum.' },
+        { id: 'wassermelone', article: 'die', name: 'Wassermelone', plural: 'die Wassermelonen', emoji: '🍉', type: 'obst', bg: '#FCE7F3', fact: 'Die Wassermelone ist innen rot und im Sommer herrlich erfrischend.' },
+        { id: 'zitrone', article: 'die', name: 'Zitrone', plural: 'die Zitronen', emoji: '🍋', type: 'obst', bg: '#FEF08A', fact: 'Die Zitrone ist eine gelbe Zitrusfrucht und sehr sauer.' },
+        { id: 'ananas', article: 'die', name: 'Ananas', plural: 'die Ananas', emoji: '🍍', type: 'obst', bg: '#FEF3C7', fact: 'Die Ananas ist eine süße, tropische Frucht mit stacheliger Schale.' },
+        { id: 'pfirsich', article: 'der', name: 'Pfirsich', plural: 'die Pfirsiche', emoji: '🍑', type: 'obst', bg: '#FFEDD5', fact: 'Der Pfirsich hat eine samtige Schale und süßes Fruchtfleisch.' },
+        { id: 'kiwi', article: 'die', name: 'Kiwi', plural: 'die Kiwis', emoji: '🥝', type: 'obst', bg: '#DCFCE7', fact: 'Die Kiwi ist außen braun und innen leuchtend grün.' },
+        { id: 'mango', article: 'die', name: 'Mango', plural: 'die Mangos', emoji: '🥭', type: 'obst', bg: '#FEF3C7', fact: 'Die Mango ist eine tropische Frucht mit einem großen Kern.' },
+
+        // GEMÜSE (13)
+        { id: 'karotte', article: 'die', name: 'Karotte', plural: 'die Karotten', emoji: '🥕', type: 'gemuese', bg: '#FFEDD5', fact: 'Die Karotte (auch Möhre) ist ein orangefarbenes Wurzelgemüse.' },
+        { id: 'brokkoli', article: 'der', name: 'Brokkoli', plural: 'die Brokkoli', emoji: '🥦', type: 'gemuese', bg: '#DCFCE7', fact: 'Brokkoli ist ein gesundes grünes Gemüse, das wie ein kleiner Baum aussieht.' },
+        { id: 'gurke', article: 'die', name: 'Gurke', plural: 'die Gurken', emoji: '🥒', type: 'gemuese', bg: '#D1FAE5', fact: 'Die Gurke ist grün, knackig und besteht fast vollständig aus Wasser.' },
+        { id: 'kartoffel', article: 'die', name: 'Kartoffel', plural: 'die Kartoffeln', emoji: '🥔', type: 'gemuese', bg: '#F5F0E1', fact: 'Die Kartoffel wächst unter der Erde und ist ein Klassiker in der Küche.' },
+        { id: 'zwiebel', article: 'die', name: 'Zwiebel', plural: 'die Zwiebeln', emoji: '🧅', type: 'gemuese', bg: '#F3E8FF', fact: 'Die Zwiebel bringt beim Schneiden oft die Augen zum Tränen.' },
+        { id: 'knoblauch', article: 'der', name: 'Knoblauch', plural: 'die Knoblauchzehen', emoji: '🧄', type: 'gemuese', bg: '#F3F4F6', fact: 'Knoblauch ist ein sehr aromatisches Gemüse beim Kochen.' },
+        { id: 'paprika', article: 'die', name: 'Paprika', plural: 'die Paprikas', emoji: '🫑', type: 'gemuese', bg: '#DCFCE7', fact: 'Paprika gibt es in Grün, Gelb und Rot – lecker roh oder gekocht.' },
+        { id: 'mais', article: 'der', name: 'Mais', plural: 'die Maiskolben', emoji: '🌽', type: 'gemuese', bg: '#FEF9C3', fact: 'Mais wächst in gelben Körnern an großen Kolben.' },
+        { id: 'aubergine', article: 'die', name: 'Aubergine', plural: 'die Auberginen', emoji: '🍆', type: 'gemuese', bg: '#EDE9FE', fact: 'Die Aubergine hat eine glänzende violette Schale.' },
+        { id: 'salat', article: 'der', name: 'Salat', plural: 'die Salate', emoji: '🥬', type: 'gemuese', bg: '#DCFCE7', fact: 'Blattsalat ist leicht, frisch und Basis vieler Gemüsesalate.' },
+        { id: 'chili', article: 'die', name: 'Chili', plural: 'die Chilis', emoji: '🌶️', type: 'gemuese', bg: '#FEE2E2', fact: 'Die Chili ist ein kleines rotes Gemüse – Vorsicht, scharf!' },
+        { id: 'kuerbis', article: 'der', name: 'Kürbis', plural: 'die Kürbisse', emoji: '🎃', type: 'gemuese', bg: '#FFEDD5', fact: 'Der Kürbis ist ein großes Herbstgemüse, perfekt für Suppen.' },
+        { id: 'suesskartoffel', article: 'die', name: 'Süßkartoffel', plural: 'die Süßkartoffeln', emoji: '🍠', type: 'gemuese', bg: '#FCE7F3', fact: 'Die Süßkartoffel schmeckt mild-süß, ist aber eindeutig ein Gemüse.' }
+      ];
+
+      const GAME_LABELS = {
+        classic: 'Obst oder Gemüse?',
+        artikel: 'Artikel-Quiz',
+        wort: 'Wort-Quiz',
+        memory: 'Hafıza Oyunu'
+      };
+
+      const TOTAL_ROUNDS = 10;
+      const STORAGE_NICK = 'og_nickname_v2';
+      const STORAGE_SCORES = 'og_local_scores_v2';
+
+      const state = {
+        nick: '',
+        soundOn: true,
+        currentGame: 'classic',
+        deck: [],
+        index: 0,
+        correctCount: 0,
+        points: 0,
+        streak: 0,
+        bestStreak: 0,
+        answered: false,
+        currentItem: null,
+        lbFilter: 'all',
+        // memory state
+        memFlipped: [],
+        memMatched: 0,
+        memMoves: 0,
+        memSeconds: 0,
+        memTimer: null,
+        memLock: false
+      };
+
+      const screens = {
+        nick: document.getElementById('screen-nick'),
+        menu: document.getElementById('screen-menu'),
+        quiz: document.getElementById('screen-quiz'),
+        memory: document.getElementById('screen-memory'),
+        result: document.getElementById('screen-result'),
+        lb: document.getElementById('screen-lb'),
+        credits: document.getElementById('screen-credits')
+      };
+
+      const btnSound = document.getElementById('btn-sound');
+      const btnChangeNick = document.getElementById('btn-change-nick');
+      const headerNick = document.getElementById('header-nick');
+      const menuNick = document.getElementById('menu-nick');
+      const nickForm = document.getElementById('nick-form');
+      const nickInput = document.getElementById('nick-input');
+      const nickError = document.getElementById('nick-error');
+
+      const hudProgress = document.getElementById('hud-progress');
+      const hudScore = document.getElementById('hud-score');
+      const hudStreak = document.getElementById('hud-streak');
+      const progressFill = document.getElementById('progress-fill');
+      const quizQuestion = document.getElementById('quiz-question');
+      const itemCard = document.getElementById('item-card');
+      const visualStage = document.getElementById('visual-stage');
+      const itemEmoji = document.getElementById('item-emoji');
+      const itemNameRow = document.getElementById('item-name-row');
+      const itemArticle = document.getElementById('item-article');
+      const itemName = document.getElementById('item-name');
+      const itemPlural = document.getElementById('item-plural');
+      const feedbackBox = document.getElementById('feedback-box');
+      const feedbackTitle = document.getElementById('feedback-title');
+      const feedbackFact = document.getElementById('feedback-fact');
+      const choicesContainer = document.getElementById('choices-container');
+      const btnNext = document.getElementById('btn-next');
+      const btnSpeak = document.getElementById('btn-speak');
+
+      const memoryGrid = document.getElementById('memory-grid');
+      const memMovesEl = document.getElementById('mem-moves');
+      const memPairsEl = document.getElementById('mem-pairs');
+      const memTimeEl = document.getElementById('mem-time');
+
+      const resultTrophy = document.getElementById('result-trophy');
+      const resultTitle = document.getElementById('result-title');
+      const resultSub = document.getElementById('result-sub');
+      const statPoints = document.getElementById('stat-points');
+      const statAccuracy = document.getElementById('stat-accuracy');
+      const statStreak = document.getElementById('stat-streak');
+      const resultSaveNote = document.getElementById('result-save-note');
+
+      const lbList = document.getElementById('lb-list');
+      const lbStatus = document.getElementById('lb-status');
+
+      // Audio
+      let audioCtx = null;
+      function ensureAudio() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(function () {});
+        }
+      }
+      function playTone(freq, dur, type, delay, vol) {
+        if (!state.soundOn || !audioCtx) return;
+        try {
+          const now = audioCtx.currentTime + (delay || 0);
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type || 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(vol || 0.14, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + dur + 0.02);
+        } catch (e) {}
+      }
+      function playCorrect() {
+        ensureAudio();
+        playTone(523.25, 0.13, 'triangle', 0, 0.14);
+        playTone(659.25, 0.15, 'triangle', 0.08, 0.14);
+        playTone(783.99, 0.22, 'triangle', 0.16, 0.16);
+      }
+      function playWrong() {
+        ensureAudio();
+        playTone(250, 0.14, 'sawtooth', 0, 0.08);
+        playTone(195, 0.22, 'sawtooth', 0.11, 0.08);
+      }
+      function playWin() {
+        ensureAudio();
+        playTone(523.25, 0.13, 'triangle', 0, 0.14);
+        playTone(659.25, 0.13, 'triangle', 0.09, 0.14);
+        playTone(783.99, 0.13, 'triangle', 0.18, 0.14);
+        playTone(1046.5, 0.35, 'triangle', 0.27, 0.17);
+      }
+
+      function speakGerman(text) {
+        if (!('speechSynthesis' in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'de-DE';
+          u.rate = 0.92;
+          const v = window.speechSynthesis.getVoices().find(function (x) { return x.lang && x.lang.toLowerCase().startsWith('de'); });
+          if (v) u.voice = v;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+
+      function shuffle(arr) {
+        const c = arr.slice();
+        for (let i = c.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const t = c[i]; c[i] = c[j]; c[j] = t;
+        }
+        return c;
+      }
+
+      function stopMemoryTimer() {
+        if (state.memTimer) {
+          clearInterval(state.memTimer);
+          state.memTimer = null;
+        }
+      }
+
+      function showScreen(name) {
+        if (name !== 'memory') stopMemoryTimer();
+        Object.keys(screens).forEach(function (k) {
+          screens[k].classList.toggle('active', k === name);
+        });
+      }
+
+      // Nickname storage
+      function getSavedNick() {
+        try { return (localStorage.getItem(STORAGE_NICK) || '').trim(); } catch (e) { return ''; }
+      }
+      function setSavedNick(n) {
+        state.nick = n;
+        headerNick.textContent = n;
+        menuNick.textContent = n;
+        btnChangeNick.style.display = 'flex';
+        try { localStorage.setItem(STORAGE_NICK, n); } catch (e) {}
+      }
+
+      // Local fallback leaderboard
+      function readLocalScores() {
+        try {
+          const r = localStorage.getItem(STORAGE_SCORES);
+          return r ? JSON.parse(r) : [];
+        } catch (e) { return []; }
+      }
+      function writeLocalScore(entry) {
+        const list = readLocalScores();
+        list.push(entry);
+        list.sort(function (a, b) { return b.score - a.score; });
+        try { localStorage.setItem(STORAGE_SCORES, JSON.stringify(list.slice(0, 100))); } catch (e) {}
+      }
+
+      // Shared API score submission (works with server.py in Termux)
+      async function submitScore(game, score, accuracy) {
+        const entry = {
+          name: state.nick || 'Oyuncu',
+          game: game,
+          score: score,
+          accuracy: accuracy,
+          ts: Date.now()
+        };
+        writeLocalScore(entry);
+        resultSaveNote.textContent = 'Skorun kaydediliyor...';
+        try {
+          const res = await fetch('/api/scores', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(entry)
+          });
+          if (res.ok) {
+            resultSaveNote.textContent = '✅ Skorun herkese açık tabloya eklendi!';
+            return;
+          }
+        } catch (e) {}
+        resultSaveNote.textContent = '📱 Skorun bu cihazda kaydedildi.';
+      }
+
+      async function loadLeaderboard(filter) {
+        state.lbFilter = filter || 'all';
+        document.querySelectorAll('#lb-filters .filter-tab').forEach(function (t) {
+          t.classList.toggle('active', t.dataset.filter === state.lbFilter);
+        });
+        lbStatus.textContent = 'Yükleniyor...';
+        lbList.innerHTML = '';
+
+        let scores = [];
+        let isShared = false;
+        try {
+          const url = '/api/scores' + (state.lbFilter !== 'all' ? '?game=' + encodeURIComponent(state.lbFilter) : '');
+          const res = await fetch(url, { cache: 'no-store' });
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data)) {
+              scores = data;
+              isShared = true;
+            }
+          }
+        } catch (e) {}
+
+        if (!isShared) {
+          scores = readLocalScores();
+          if (state.lbFilter !== 'all') {
+            scores = scores.filter(function (s) { return s.game === state.lbFilter; });
+          }
+          scores.sort(function (a, b) { return b.score - a.score; });
+        }
+
+        lbStatus.textContent = isShared
+          ? '🌍 Canlı & Herkese Açık Skor Tablosu (' + scores.length + ' kayıt)'
+          : '📱 Yerel Skor Tablosu (' + scores.length + ' kayıt)';
+
+        if (scores.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-msg';
+          empty.textContent = 'Henüz skor yok. İlk oynayan sen ol!';
+          lbList.appendChild(empty);
+          return;
+        }
+
+        scores.slice(0, 50).forEach(function (s, idx) {
+          const rank = idx + 1;
+          const row = document.createElement('div');
+          row.className = 'lb-row' +
+            (rank <= 3 ? ' rank-' + rank : '') +
+            (s.name === state.nick ? ' me' : '');
+
+          const left = document.createElement('div');
+          left.className = 'lb-left';
+
+          const rEl = document.createElement('div');
+          rEl.className = 'lb-rank';
+          rEl.textContent = rank === 1 ? '🥇' : (rank === 2 ? '🥈' : (rank === 3 ? '🥉' : String(rank)));
+
+          const meta = document.createElement('div');
+          meta.className = 'lb-meta';
+
+          const nameEl = document.createElement('div');
+          nameEl.className = 'lb-name';
+          nameEl.textContent = s.name;
+
+          const gameEl = document.createElement('div');
+          gameEl.className = 'lb-game';
+          gameEl.textContent = (GAME_LABELS[s.game] || s.game) + (typeof s.accuracy === 'number' ? ' • %' + s.accuracy : '');
+
+          meta.appendChild(nameEl);
+          meta.appendChild(gameEl);
+          left.appendChild(rEl);
+          left.appendChild(meta);
+
+          const scEl = document.createElement('div');
+          scEl.className = 'lb-score';
+          scEl.textContent = s.score + ' P';
+
+          row.appendChild(left);
+          row.appendChild(scEl);
+          lbList.appendChild(row);
+        });
+      }
+
+      // Start any game
+      function startGame(gameType) {
+        if (!state.nick) {
+          showScreen('nick');
+          return;
+        }
+        ensureAudio();
+        state.currentGame = gameType;
+        state.correctCount = 0;
+        state.points = 0;
+        state.streak = 0;
+        state.bestStreak = 0;
+        state.index = 0;
+        state.answered = false;
+
+        if (gameType === 'memory') {
+          startMemoryGame();
+        } else {
+          state.deck = shuffle(ITEMS).slice(0, TOTAL_ROUNDS);
+          showScreen('quiz');
+          renderQuizQuestion();
+        }
+      }
+
+      function renderQuizQuestion() {
+        state.answered = false;
+        const item = state.deck[state.index];
+        state.currentItem = item;
+        const g = state.currentGame;
+
+        hudProgress.textContent = (state.index + 1) + ' / ' + TOTAL_ROUNDS;
+        hudScore.textContent = String(state.points);
+        hudStreak.textContent = String(state.streak);
+        progressFill.style.width = ((state.index / TOTAL_ROUNDS) * 100) + '%';
+
+        itemCard.className = 'item-card';
+        visualStage.style.setProperty('--bg-color', item.bg);
+        itemEmoji.textContent = item.emoji;
+        feedbackBox.className = 'feedback-box';
+        btnNext.classList.remove('show');
+        btnNext.textContent = (state.index + 1 >= TOTAL_ROUNDS) ? 'Ergebnis ansehen 🏆' : 'Weiter →';
+        choicesContainer.innerHTML = '';
+
+        if (g === 'classic') {
+          quizQuestion.textContent = 'Obst oder Gemüse?';
+          itemNameRow.style.display = 'flex';
+          itemArticle.textContent = item.article;
+          itemArticle.className = 'item-article art-' + item.article;
+          itemName.textContent = item.name;
+          itemPlural.style.display = 'block';
+          itemPlural.textContent = 'Plural: ' + item.plural;
+          btnSpeak.style.display = 'flex';
+
+          const grid = document.createElement('div');
+          grid.className = 'choices-2';
+          grid.appendChild(makeChoiceBtn('btn-obst', '🍎', 'Obst', function () { handleQuizAnswer('obst', this); }));
+          grid.appendChild(makeChoiceBtn('btn-gemuese', '🥦', 'Gemüse', function () { handleQuizAnswer('gemuese', this); }));
+          choicesContainer.appendChild(grid);
+        } else if (g === 'artikel') {
+          quizQuestion.textContent = 'Welcher Artikel passt?';
+          itemNameRow.style.display = 'flex';
+          itemArticle.textContent = '___';
+          itemArticle.className = 'item-article art-hidden';
+          itemName.textContent = item.name;
+          itemPlural.style.display = 'block';
+          itemPlural.textContent = 'Plural: ' + item.plural;
+          btnSpeak.style.display = 'flex';
+
+          const grid = document.createElement('div');
+          grid.className = 'choices-3';
+          grid.appendChild(makeChoiceBtn('btn-der', '', 'der', function () { handleQuizAnswer('der', this); }));
+          grid.appendChild(makeChoiceBtn('btn-die', '', 'die', function () { handleQuizAnswer('die', this); }));
+          grid.appendChild(makeChoiceBtn('btn-das', '', 'das', function () { handleQuizAnswer('das', this); }));
+          choicesContainer.appendChild(grid);
+        } else if (g === 'wort') {
+          quizQuestion.textContent = 'Wie heißt das auf Deutsch?';
+          itemNameRow.style.display = 'none';
+          itemPlural.style.display = 'none';
+          btnSpeak.style.display = 'none';
+
+          const distractors = shuffle(ITEMS.filter(function (x) { return x.id !== item.id; })).slice(0, 3);
+          const options = shuffle([item].concat(distractors));
+
+          const grid = document.createElement('div');
+          grid.className = 'choices-4';
+          options.forEach(function (opt) {
+            const b = makeChoiceBtn('btn-word', '', opt.article + ' ' + opt.name, function () {
+              handleQuizAnswer(opt.id, b);
+            });
+            b.dataset.value = opt.id;
+            grid.appendChild(b);
+          });
+          choicesContainer.appendChild(grid);
+        }
+      }
+
+      function makeChoiceBtn(cls, emoji, label, handler) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'choice-btn ' + cls;
+        if (emoji) {
+          const em = document.createElement('span');
+          em.className = 'choice-emoji';
+          em.textContent = emoji;
+          b.appendChild(em);
+        }
+        const tx = document.createElement('span');
+        tx.textContent = label;
+        b.appendChild(tx);
+        b.addEventListener('click', handler);
+        return b;
+      }
+
+      function handleQuizAnswer(chosen, clickedBtn) {
+        if (state.answered) return;
+        state.answered = true;
+        const item = state.currentItem;
+        const g = state.currentGame;
+
+        let expected = '';
+        let correctText = '';
+        if (g === 'classic') {
+          expected = item.type;
+          correctText = item.type === 'obst' ? 'Obst' : 'Gemüse';
+        } else if (g === 'artikel') {
+          expected = item.article;
+          correctText = item.article + ' ' + item.name;
+          itemArticle.textContent = item.article;
+          itemArticle.className = 'item-article art-' + item.article;
+        } else if (g === 'wort') {
+          expected = item.id;
+          correctText = item.article + ' ' + item.name;
+          itemNameRow.style.display = 'flex';
+          itemArticle.textContent = item.article;
+          itemArticle.className = 'item-article art-' + item.article;
+          itemName.textContent = item.name;
+          btnSpeak.style.display = 'flex';
+        }
+
+        const isCorrect = chosen === expected;
+        const allBtns = choicesContainer.querySelectorAll('button');
+        allBtns.forEach(function (b) { b.disabled = true; });
+
+        if (isCorrect) {
+          state.correctCount += 1;
+          state.streak += 1;
+          if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+          const bonus = state.streak >= 3 ? 5 : 0;
+          state.points += 10 + bonus;
+          itemCard.classList.add('state-correct');
+          feedbackBox.className = 'feedback-box show fb-correct';
+          feedbackTitle.textContent = bonus > 0 ? 'Richtig! 🔥 +' + (10 + bonus) + ' Punkte' : 'Richtig! +10 Punkte';
+          feedbackFact.textContent = item.fact;
+          playCorrect();
+          fireConfetti(26);
+          if (g === 'wort') {
+            clickedBtn.classList.add('word-correct');
+          } else {
+            clickedBtn.classList.add('highlighted');
+            allBtns.forEach(function (b) { if (b !== clickedBtn) b.classList.add('dimmed'); });
+          }
+        } else {
+          state.streak = 0;
+          itemCard.classList.add('state-wrong');
+          feedbackBox.className = 'feedback-box show fb-wrong';
+          feedbackTitle.textContent = 'Leider falsch! Richtig: ' + correctText;
+          feedbackFact.textContent = item.fact;
+          playWrong();
+          if (g === 'wort') {
+            clickedBtn.classList.add('word-wrong');
+            allBtns.forEach(function (b) {
+              if (b.dataset.value === expected) b.classList.add('word-correct');
+            });
+          } else {
+            allBtns.forEach(function (b) {
+              const txt = b.textContent.trim();
+              const match = (g === 'classic' && ((expected === 'obst' && txt.includes('Obst')) || (expected === 'gemuese' && txt.includes('Gemüse'))))
+                || (g === 'artikel' && txt === expected);
+              if (match) b.classList.add('highlighted');
+              else b.classList.add('dimmed');
+            });
+          }
+        }
+
+        hudScore.textContent = String(state.points);
+        hudStreak.textContent = String(state.streak);
+        progressFill.style.width = (((state.index + 1) / TOTAL_ROUNDS) * 100) + '%';
+        btnNext.classList.add('show');
+      }
+
+      // Memory Game (6 pairs = 12 cards)
+      function startMemoryGame() {
+        stopMemoryTimer();
+        state.memFlipped = [];
+        state.memMatched = 0;
+        state.memMoves = 0;
+        state.memSeconds = 0;
+        state.memLock = false;
+
+        memMovesEl.textContent = '0';
+        memPairsEl.textContent = '0';
+        memTimeEl.textContent = '0s';
+
+        const chosen = shuffle(ITEMS).slice(0, 6);
+        let cards = [];
+        chosen.forEach(function (it) {
+          cards.push({ pairId: it.id, kind: 'emoji', item: it });
+          cards.push({ pairId: it.id, kind: 'word', item: it });
+        });
+        cards = shuffle(cards);
+
+        memoryGrid.innerHTML = '';
+        cards.forEach(function (c) {
+          const el = document.createElement('button');
+          el.type = 'button';
+          el.className = 'mem-card';
+          el.dataset.pair = c.pairId;
+
+          const back = document.createElement('span');
+          back.className = 'mem-back';
+          back.textContent = '?';
+
+          const front = document.createElement('span');
+          front.className = 'mem-front';
+          if (c.kind === 'emoji') {
+            const em = document.createElement('span');
+            em.className = 'mem-emoji';
+            em.textContent = c.item.emoji;
+            front.appendChild(em);
+          } else {
+            const art = document.createElement('span');
+            art.className = 'mem-art';
+            art.textContent = c.item.article;
+            const wd = document.createElement('span');
+            wd.className = 'mem-word';
+            wd.textContent = c.item.name;
+            front.appendChild(art);
+            front.appendChild(wd);
+          }
+
+          el.appendChild(back);
+          el.appendChild(front);
+          el.addEventListener('click', function () { handleMemClick(el); });
+          memoryGrid.appendChild(el);
+        });
+
+        showScreen('memory');
+        state.memTimer = setInterval(function () {
+          state.memSeconds += 1;
+          memTimeEl.textContent = state.memSeconds + 's';
+        }, 1000);
+      }
+
+      function handleMemClick(el) {
+        if (state.memLock || el.classList.contains('flipped') || el.classList.contains('matched')) return;
+        ensureAudio();
+        el.classList.add('flipped');
+        state.memFlipped.push(el);
+        playTone(440, 0.06, 'sine', 0, 0.08);
+
+        if (state.memFlipped.length === 2) {
+          state.memLock = true;
+          state.memMoves += 1;
+          memMovesEl.textContent = String(state.memMoves);
+          const a = state.memFlipped[0];
+          const b = state.memFlipped[1];
+          if (a.dataset.pair === b.dataset.pair) {
+            a.classList.add('matched');
+            b.classList.add('matched');
+            state.memFlipped = [];
+            state.memMatched += 1;
+            memPairsEl.textContent = String(state.memMatched);
+            state.memLock = false;
+            playCorrect();
+            if (state.memMatched === 6) {
+              stopMemoryTimer();
+              const score = Math.max(20, 150 - (state.memMoves - 6) * 8 - Math.floor(state.memSeconds / 3));
+              state.points = score;
+              state.correctCount = 6;
+              state.bestStreak = 6;
+              setTimeout(function () { finishGame(100); }, 450);
+            }
+          } else {
+            playWrong();
+            setTimeout(function () {
+              a.classList.remove('flipped');
+              b.classList.remove('flipped');
+              state.memFlipped = [];
+              state.memLock = false;
+            }, 700);
+          }
+        }
+      }
+
+      function finishGame(customAcc) {
+        const acc = typeof customAcc === 'number'
+          ? customAcc
+          : Math.round((state.correctCount / TOTAL_ROUNDS) * 100);
+
+        statPoints.textContent = String(state.points);
+        statAccuracy.textContent = '%' + acc;
+        statStreak.textContent = String(state.bestStreak);
+
+        if (acc >= 90) {
+          resultTrophy.textContent = '🏆';
+          resultTitle.textContent = 'Mükemmel!';
+          resultSub.textContent = 'Harika bir Almanca performansı!';
+          playWin();
+          fireConfetti(65);
+        } else if (acc >= 60) {
+          resultTrophy.textContent = '🎉';
+          resultTitle.textContent = 'Tebrikler!';
+          resultSub.textContent = 'Çok iyi gidiyorsun, devam et!';
+          playWin();
+          fireConfetti(35);
+        } else {
+          resultTrophy.textContent = '💪';
+          resultTitle.textContent = 'Güzel Deneme!';
+          resultSub.textContent = 'Bir tur daha oynarsan rekor kırarsın!';
+        }
+
+        showScreen('result');
+        submitScore(state.currentGame, state.points, acc);
+      }
+
+      // Confetti
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      let pieces = [];
+      let rafId = null;
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function fireConfetti(n) {
+        const cols = ['#F97316', '#22C55E', '#EAB308', '#EF4444', '#3B82F6', '#EC4899'];
+        for (let i = 0; i < n; i++) {
+          pieces.push({
+            x: canvas.width * (0.2 + Math.random() * 0.6),
+            y: canvas.height * 0.3,
+            vx: (Math.random() - 0.5) * 11,
+            vy: -Math.random() * 10 - 3,
+            size: 6 + Math.random() * 6,
+            color: cols[Math.floor(Math.random() * cols.length)],
+            rot: Math.random() * 360,
+            vrot: (Math.random() - 0.5) * 14,
+            alpha: 1
+          });
+        }
+        if (!rafId) loopConfetti();
+      }
+      function loopConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = pieces.length - 1; i >= 0; i--) {
+          const p = pieces[i];
+          p.vy += 0.32;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          p.alpha -= 0.015;
+          if (p.alpha <= 0 || p.y > canvas.height + 20) {
+            pieces.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          ctx.restore();
+        }
+        if (pieces.length > 0) rafId = requestAnimationFrame(loopConfetti);
+        else { rafId = null; ctx.clearRect(0, 0, canvas.width, canvas.height); }
+      }
+
+      // Events
+      nickForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const val = nickInput.value.trim();
+        if (val.length < 2) {
+          nickError.textContent = 'Lütfen en az 2 harfli bir takma ad yaz.';
+          return;
+        }
+        nickError.textContent = '';
+        setSavedNick(val);
+        ensureAudio();
+        showScreen('menu');
+      });
+
+      btnChangeNick.addEventListener('click', function () {
+        nickInput.value = state.nick;
+        nickError.textContent = '';
+        showScreen('nick');
+      });
+
+      document.getElementById('brand-home').addEventListener('click', function () {
+        showScreen(state.nick ? 'menu' : 'nick');
+      });
+
+      btnSound.addEventListener('click', function () {
+        state.soundOn = !state.soundOn;
+        btnSound.textContent = state.soundOn ? '🔊' : '🔇';
+        btnSound.classList.toggle('muted', !state.soundOn);
+      });
+
+      document.querySelectorAll('[data-start]').forEach(function (btn) {
+        btn.addEventListener('click', function () { startGame(btn.dataset.start); });
+      });
+
+      document.getElementById('quiz-back').addEventListener('click', function () { showScreen('menu'); });
+      document.getElementById('mem-back').addEventListener('click', function () { showScreen('menu'); });
+      document.getElementById('lb-back').addEventListener('click', function () { showScreen('menu'); });
+      document.getElementById('credits-back').addEventListener('click', function () { showScreen('menu'); });
+      document.getElementById('credits-home-btn').addEventListener('click', function () { showScreen('menu'); });
+
+      document.getElementById('btn-open-lb').addEventListener('click', function () {
+        showScreen('lb');
+        loadLeaderboard('all');
+      });
+      document.getElementById('btn-open-credits').addEventListener('click', function () {
+        showScreen('credits');
+      });
+
+      document.getElementById('lb-refresh').addEventListener('click', function () {
+        loadLeaderboard(state.lbFilter);
+      });
+
+      document.querySelectorAll('#lb-filters .filter-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () { loadLeaderboard(tab.dataset.filter); });
+      });
+
+      btnNext.addEventListener('click', function () {
+        if (state.index + 1 >= TOTAL_ROUNDS) finishGame();
+        else {
+          state.index += 1;
+          renderQuizQuestion();
+        }
+      });
+
+      btnSpeak.addEventListener('click', function () {
+        if (state.currentItem) speakGerman(state.currentItem.article + ' ' + state.currentItem.name);
+      });
+
+      document.getElementById('btn-replay').addEventListener('click', function () { startGame(state.currentGame); });
+      document.getElementById('btn-result-lb').addEventListener('click', function () {
+        showScreen('lb');
+        loadLeaderboard(state.currentGame);
+      });
+      document.getElementById('btn-result-menu').addEventListener('click', function () { showScreen('menu'); });
+
+      // Init
+      const existingNick = getSavedNick();
+      if (existingNick) {
+        setSavedNick(existingNick);
+        showScreen('menu');
+      } else {
+        showScreen('nick');
+      }
+    })();
+  </script>
+</body>
+</html>
